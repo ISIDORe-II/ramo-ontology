@@ -1,0 +1,34 @@
+name: Validate RAMO staging
+on:
+  push:
+    branches: [staging]
+permissions:
+  contents: read
+jobs:
+  alpha:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Rebuild reviewed source (offline)
+        run: |
+          mkdir -p "$RUNNER_TEMP/ramo-build"
+          docker run --rm --network none --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD:/src:ro" -v "$RUNNER_TEMP/ramo-build:/out" evoratools/schemasheets@sha256:d26f2f2a0f5c42dd256f7613ded282c53746fb6b1db5596e7cd3a8b91e387986 python -B /src/scripts/build.py /src/model/ramo.linkml.json /out
+      - name: Validate published candidate against rebuilt RDF and access examples
+        run: |
+          python -m venv "$RUNNER_TEMP/ramo-qa"
+          "$RUNNER_TEMP/ramo-qa/bin/pip" install 'pyshacl==0.30.1'
+          "$RUNNER_TEMP/ramo-qa/bin/python" qa/test_alpha.py ontology
+          "$RUNNER_TEMP/ramo-qa/bin/python" qa/compare.py ontology "$RUNNER_TEMP/ramo-build"
+      - name: Verify authoring Sheet against the committed source when configured
+        env:
+          SHEET_ID: ${{ vars.RAMO_SHEET_ID }}
+        run: |
+          if [ -z "$SHEET_ID" ]; then echo "::notice::Native Sheet comparison not configured. Only the committed source was validated."; exit 0; fi
+          [[ "$SHEET_ID" =~ ^[a-zA-Z0-9_-]+$ ]] || exit 1
+          work="$RUNNER_TEMP/ramo-sheet"
+          mkdir -p "$work"
+          curl --fail --silent --show-error --location --max-time 60 "https://docs.google.com/spreadsheets/d/$SHEET_ID/export?format=xlsx" -o "$work/source.xlsx"
+          if ! docker run --rm --network none --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD/scripts:/scripts:ro" -v "$work:/in" -w /in evoratools/schemasheets@sha256:d26f2f2a0f5c42dd256f7613ded282c53746fb6b1db5596e7cd3a8b91e387986 python -B /scripts/import_sheet.py >"$work/import.log" 2>&1; then echo "::error::Private source failed schema import. Inspect locally; no authoring rows published."; exit 1; fi
+          python qa/compare_source.py model/ramo.linkml.json "$work/ramo.linkml.json"

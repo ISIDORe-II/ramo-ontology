@@ -1,0 +1,783 @@
+@prefix cav: <http://data.europa.eu/2sa/cav#> .
+@prefix cv: <http://data.europa.eu/m8g/> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix evorao: <https://w3id.org/evorao/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix frapo: <http://purl.org/cerif/frapo/> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix ramo: <https://w3id.org/ramo/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix sioc: <http://rdfs.org/sioc/ns#> .
+@prefix sioca: <http://rdfs.org/sioc/access#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/ramo/shapes/AccessChannel> a sh:NodeShape ;
+    sh:node <https://w3id.org/ramo/shapes/Thing> ;
+    sh:property [ sh:class skos:Concept ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path ramo:channelType ],
+        [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path ramo:endpointURL ],
+        [ sh:nodeKind sh:IRI ;
+            sh:path ramo:exchangeProfile ],
+        [ sh:maxCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path ramo:interfaceDescription ],
+        [ sh:class foaf:Agent ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path ramo:operatedBy ] ;
+    sh:targetClass ramo:AccessChannel .
+
+<https://w3id.org/ramo/shapes/AccessDecision> a sh:NodeShape ;
+    sh:node <https://w3id.org/ramo/shapes/Decision> ;
+    sh:property [ sh:class ramo:Decision ;
+            sh:path ramo:basedOnDecision ],
+        [ sh:class ramo:Revision ;
+            sh:maxCount 1 ;
+            sh:path ramo:consideredVersion ],
+        [ sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:path ramo:decisionCondition ],
+        [ sh:class ramo:AccessEvaluation ;
+            sh:path ramo:informedByEvaluation ],
+        [ sh:class skos:Concept ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path ramo:outcome ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path ramo:rationale ],
+        [ sh:datatype xsd:dateTime ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path ramo:recordedAt ],
+        [ sh:class foaf:Agent ;
+            sh:minCount 1 ;
+            sh:path ramo:responsibleAgent ],
+        [ sh:minCount 1 ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:path ramo:scope ] ;
+    sh:targetClass ramo:AccessDecision .
+
+<https://w3id.org/ramo/shapes/AccessEvaluation> a sh:NodeShape ;
+    sh:node <https://w3id.org/ramo/shapes/Thing> ;
+    sh:or ( [ sh:property [ sh:maxCount 0 ;
+                        sh:path dct:issued ] ] [ sh:property [ sh:minCount 1 ;
+                        sh:path ramo:issuedBy ] ] ) ;
+    sh:property [ sh:class evorao:File ;
+            sh:node <https://w3id.org/ramo/shapes/File> ;
+            sh:path ramo:attachment ],
+        [ sh:class ramo:AccessEvaluation ;
+            sh:path ramo:basedOnEvaluation ],
+        [ sh:class skos:Concept ;
+            sh:maxCount 1 ;
+            sh:path ramo:conclusion ],
+        [ sh:class skos:Concept ;
+            sh:maxCount 1 ;
+            sh:path ramo:conclusionMethod ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path ramo:conclusionMethodText ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path ramo:conclusionText ],
+        [ sh:class ramo:Revision ;
+            sh:maxCount 1 ;
+            sh:path ramo:consideredVersion ],
+        [ sh:class cv:Criterion ;
+            sh:node <https://w3id.org/ramo/shapes/Criterion> ;
+            sh:path ramo:considersCriterion ],
+        [ sh:class ramo:CriterionAssessment ;
+            sh:path ramo:criterionAssessment ],
+        [ sh:datatype xsd:dateTime ;
+            sh:maxCount 1 ;
+            sh:path dct:issued ],
+        [ sh:minCount 1 ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:path ramo:evaluates ],
+        [ sh:class ramo:EvaluationPanel ;
+            sh:maxCount 1 ;
+            sh:path ramo:evaluationPanel ],
+        [ sh:class cv:Evidence ;
+            sh:path ramo:evidenceConsidered ],
+        [ sh:class evorao:FundingSource ;
+            sh:maxCount 1 ;
+            sh:path ramo:fundingSourceUnderReview ],
+        [ sh:class sioc:UserAccount ;
+            sh:maxCount 1 ;
+            sh:node <https://w3id.org/ramo/shapes/UserAccount> ;
+            sh:path ramo:issuedBy ],
+        [ sh:class ramo:Message ;
+            sh:path ramo:message ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path ramo:rationale ] ;
+    sh:targetClass ramo:AccessEvaluation .
+
+<https://w3id.org/ramo/shapes/AccessProvision> a sh:NodeShape ;
+    sh:node <https://w3id.org/ramo/shapes/Thing> ;
+    sh:property [ sh:class ramo:AccessRequest ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path ramo:accessRequest ],
+        [ sh:class ramo:CostComponent ;
+            sh:path ramo:actualCostLine ],
+        [ sh:class time:Interval ;
+            sh:maxCount 1 ;
+            sh:node <https://w3id.org/ramo/shapes/Interval> ;
+            sh:path ramo:actualPeriod ],
+        [ sh:class ramo:Agreement ;
+            sh:path ramo:agreement ],
+        [ sh:class ramo:CostComponent ;
+            sh:path ramo:costComponent ],
+        [ sh:class ramo:Output ;
+            sh:path ramo:deliveredOutput ],
+        [ sh:class ramo:RequestedItem ;
+            sh:minCount 1 ;
+            sh:path ramo:fulfilledItem ],
+        [ sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:path ramo:materialConcerned ],
+        [ sh:datatype xsd:string ;
+            sh:path ramo:materialDescription ],
+        [ sh:class evorao:File ;
+            sh:node <https://w3id.org/ramo/shapes/File> ;
+            sh:path ramo:proofOfDelivery ],
+        [ sh:class evorao:Provider ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path ramo:provider ],
+        [ sh:class ramo:ProviderFeedback ;
+            sh:path ramo:providerFeedback ],
+        [ sh:class evorao:Doi ;
+            sh:path ramo:resultingPublication ],
+        [ sh:class skos:Concept ;
+            sh:path ramo:status ] ;
+    sh:targetClass ramo:AccessProvision .
+
+<https://w3id.org/ramo/shapes/AccessRequest> a sh:NodeShape ;
+    sh:node <https://w3id.org/ramo/shapes/Thing> ;
+    sh:property [ sh:class ramo:AccessChannel ;
+            sh:maxCount 1 ;
+            sh:path ramo:accessChannel ],
+        [ sh:class ramo:Agreement ;
+            sh:path ramo:agreement ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path ramo:applicationMotivation ],
+        [ sh:class evorao:FundingSource ;
+            sh:path ramo:assignedFundingSource ],
+        [ sh:class evorao:File ;
+            sh:node <https://w3id.org/ramo/shapes/File> ;
+            sh:path ramo:attachment ],
+        [ sh:class ramo:CostComponent ;
+            sh:path ramo:costComponent ],
+        [ sh:datatype xsd:dateTime ;
+            sh:maxCount 1 ;
+            sh:path dct:created ],
+        [ sh:class skos:Concept ;
+            sh:in ( ramo:continueWithoutFunding ramo:withdrawIfNotFunded ) ;
+            sh:maxCount 1 ;
+            sh:path ramo:fundingFallback ],
+        [ sh:datatype xsd:boolean ;
+            sh:maxCount 1 ;
+            sh:path ramo:fundingRequested ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path dct:identifier ],
+        [ sh:class frapo:Invoice ;
+            sh:node <https://w3id.org/ramo/shapes/Invoice> ;
+            sh:path ramo:invoice ],
+        [ sh:class ramo:Message ;
+            sh:path ramo:message ],
+        [ sh:datatype xsd:dateTime ;
+            sh:maxCount 1 ;
+            sh:path dct:modified ],
+        [ sh:class sioc:UserAccount ;
+            sh:maxCount 1 ;
+            sh:node <https://w3id.org/ramo/shapes/UserAccount> ;
+            sh:path ramo:modifiedBy ],
+        [ sh:class ramo:AccessRequest ;
+            sh:maxCount 1 ;
+            sh:path ramo:parentRequest ],
+        [ sh:class evorao:FundingSource ;
+            sh:path ramo:preferredFundingSource ],
+        [ sh:class time:Interval ;
+            sh:maxCount 1 ;
+            sh:node <https://w3id.org/ramo/shapes/Interval> ;
+            sh:path ramo:preferredPeriod ],
+        [ sh:class ramo:ProjectContext ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path ramo:projectContext ],
+        [ sh:class evorao:File ;
+            sh:node <https://w3id.org/ramo/shapes/File> ;
+            sh:path ramo:proofOfDelivery ],
+        [ sh:class evorao:Provider ;
+            sh:minCount 1 ;
+            sh:path ramo:provider ],
+        [ sh:class evorao:File ;
+            sh:node <https://w3id.org/ramo/shapes/File> ;
+            sh:path ramo:qualificationDocument ],
+        [ sh:class frapo:Quotation ;
+            sh:node <https://w3id.org/ramo/shapes/Quotation> ;
+            sh:path ramo:quotation ],
+        [ sh:class ramo:RequestedItem ;
+            sh:minCount 1 ;
+            sh:path ramo:requestedItem ],
+        [ sh:class ramo:Revision ;
+            sh:path ramo:revisionHistory ],
+        [ sh:class skos:Concept ;
+            sh:maxCount 1 ;
+            sh:path ramo:status ],
+        [ sh:class ramo:AccessRequest ;
+            sh:path ramo:subRequest ],
+        [ sh:datatype xsd:dateTime ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path dct:dateSubmitted ],
+        [ sh:class sioc:UserAccount ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:node <https://w3id.org/ramo/shapes/UserAccount> ;
+            sh:path ramo:userAccount ] ;
+    sh:targetClass ramo:AccessRequest .
+
+<https://w3id.org/ramo/shapes/Agent> a sh:NodeShape .
+
+<https://w3id.org/ramo/shapes/Agreement> a sh:NodeShape ;
+    sh:node <https://w3id.org/ramo/shapes/Thing> ;
+    sh:property [ sh:class evorao:File ;
+            sh:node <https://w3id.org/ramo/shapes/File> ;
+            sh:path ramo:agreementDocument ],
+        [ sh:class time:Interval ;
+            sh:maxCount 1 ;
+            sh:node <https://w3id.org/ramo/shapes/Interval> ;
+            sh:path ramo:agreementPeriod ],
+        [ sh:class skos:Concept ;
+            sh:maxCount 1 ;
+            sh:path ramo:agreementType ],
+        [ sh:class foaf:Person ;
+            sh:node <https://w3id.org/ramo/shapes/Person> ;
+            sh:path ramo:contactPerson ],
+        [ sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:path ramo:coveredRecord ],
+        [ sh:datatype xsd:date ;
+            sh:maxCount 1 ;
+            sh:path ramo:effectiveDate ],
+        [ sh:datatype xsd:string ;
+            sh:path ramo:otherCoveredObject ],
+        [ sh:class evorao:File ;
+            sh:node <https://w3id.org/ramo/shapes/File> ;
+            sh:path ramo:qualificationDocument ],
+        [ sh:class foaf:Agent ;
+            sh:maxCount 1 ;
+            sh:path ramo:receivingParty ],
+        [ sh:class ramo:Revision ;
+            sh:path ramo:revisionHistory ],
+        [ sh:class skos:Concept ;
+            sh:maxCount 1 ;
+            sh:path ramo:status ],
+        [ sh:class foaf:Agent ;
+            sh:maxCount 1 ;
+            sh:path ramo:supplyingParty ],
+        [ sh:class evorao:File ;
+            sh:maxCount 1 ;
+            sh:node <https://w3id.org/ramo/shapes/File> ;
+            sh:path ramo:templateUsed ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path dcat:version ] ;
+    sh:targetClass ramo:Agreement .
+
+<https://w3id.org/ramo/shapes/AlternateName> a sh:NodeShape .
+
+<https://w3id.org/ramo/shapes/Concept> a sh:NodeShape .
+
+<https://w3id.org/ramo/shapes/Constraint> a sh:NodeShape .
+
+<https://w3id.org/ramo/shapes/CostComponent> a sh:NodeShape ;
+    sh:node <https://w3id.org/ramo/shapes/Thing> ;
+    sh:property [ sh:datatype xsd:decimal ;
+            sh:maxCount 1 ;
+            sh:path ramo:amount ],
+        [ sh:class skos:Concept ;
+            sh:maxCount 1 ;
+            sh:path ramo:costBasis ],
+        [ sh:class skos:Concept ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path ramo:costType ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path frapo:hasCurrencyCode ],
+        [ sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:path ramo:scope ] ;
+    sh:targetClass ramo:CostComponent .
+
+<https://w3id.org/ramo/shapes/CriterionAssessment> a sh:NodeShape ;
+    sh:node <https://w3id.org/ramo/shapes/Thing> ;
+    sh:property [ sh:datatype xsd:boolean ;
+            sh:maxCount 1 ;
+            sh:path ramo:booleanResult ],
+        [ sh:class cv:Criterion ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:node <https://w3id.org/ramo/shapes/Criterion> ;
+            sh:path cav:assignedTo ],
+        [ sh:datatype xsd:decimal ;
+            sh:maxCount 1 ;
+            sh:path ramo:numericResult ] ;
+    sh:targetClass ramo:CriterionAssessment .
+
+<https://w3id.org/ramo/shapes/Doi> a sh:NodeShape .
+
+<https://w3id.org/ramo/shapes/EvaluationPanel> a sh:NodeShape ;
+    sh:node <https://w3id.org/ramo/shapes/Thing> ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path dct:identifier ],
+        [ sh:class sioc:UserAccount ;
+            sh:minCount 1 ;
+            sh:node <https://w3id.org/ramo/shapes/UserAccount> ;
+            sh:path ramo:member ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path dct:title ] ;
+    sh:targetClass ramo:EvaluationPanel .
+
+<https://w3id.org/ramo/shapes/Evidence> a sh:NodeShape .
+
+<https://w3id.org/ramo/shapes/ExternalRelatedReference> a sh:NodeShape .
+
+<https://w3id.org/ramo/shapes/FundingDecision> a sh:NodeShape ;
+    sh:node <https://w3id.org/ramo/shapes/Decision> ;
+    sh:property [ sh:datatype xsd:decimal ;
+            sh:maxCount 1 ;
+            sh:path ramo:amountAwarded ],
+        [ sh:class ramo:Decision ;
+            sh:path ramo:basedOnDecision ],
+        [ sh:class ramo:Revision ;
+            sh:maxCount 1 ;
+            sh:path ramo:consideredVersion ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path frapo:hasCurrencyCode ],
+        [ sh:datatype xsd:dateTime ;
+            sh:maxCount 1 ;
+            sh:path dct:issued ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path ramo:externalApprovalReference ],
+        [ sh:class evorao:FundingSource ;
+            sh:maxCount 1 ;
+            sh:path ramo:fundingSource ],
+        [ sh:class ramo:AccessEvaluation ;
+            sh:path ramo:informedByEvaluation ],
+        [ sh:class skos:Concept ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path ramo:outcome ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path ramo:rationale ],
+        [ sh:class foaf:Agent ;
+            sh:maxCount 1 ;
+            sh:path ramo:referenceIssuer ],
+        [ sh:minCount 1 ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:path ramo:scope ] ;
+    sh:targetClass ramo:FundingDecision .
+
+<https://w3id.org/ramo/shapes/FundingSource> a sh:NodeShape .
+
+<https://w3id.org/ramo/shapes/InformationRequirement> a sh:NodeShape .
+
+<https://w3id.org/ramo/shapes/Message> a sh:NodeShape ;
+    sh:node <https://w3id.org/ramo/shapes/Thing> ;
+    sh:property [ sh:class evorao:File ;
+            sh:node <https://w3id.org/ramo/shapes/File> ;
+            sh:path ramo:attachment ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path ramo:body ],
+        [ sh:class sioc:UserAccount ;
+            sh:node <https://w3id.org/ramo/shapes/UserAccount> ;
+            sh:path ramo:recipient ],
+        [ sh:class sioc:UserAccount ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:node <https://w3id.org/ramo/shapes/UserAccount> ;
+            sh:path ramo:sender ],
+        [ sh:datatype xsd:dateTime ;
+            sh:maxCount 1 ;
+            sh:path ramo:sentAt ] ;
+    sh:targetClass ramo:Message .
+
+<https://w3id.org/ramo/shapes/Organization> a sh:NodeShape .
+
+<https://w3id.org/ramo/shapes/Output> a sh:NodeShape ;
+    sh:node <https://w3id.org/ramo/shapes/Thing> ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path ramo:content ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path dct:description ],
+        [ sh:nodeKind sh:IRI ;
+            sh:path ramo:externalReferenceIRI ],
+        [ sh:class evorao:ExternalRelatedReference ;
+            sh:path ramo:externalReferenceRecord ],
+        [ sh:class evorao:File ;
+            sh:node <https://w3id.org/ramo/shapes/File> ;
+            sh:path ramo:file ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path dct:title ] ;
+    sh:targetClass ramo:Output .
+
+<https://w3id.org/ramo/shapes/ProjectContext> a sh:NodeShape ;
+    sh:node <https://w3id.org/ramo/shapes/Thing> ;
+    sh:property [ sh:class evorao:AlternateName ;
+            sh:path evorao:alternateName ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path dct:description ],
+        [ sh:class skos:Concept ;
+            sh:path ramo:intendedUse ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path ramo:intendedUseDetails ],
+        [ sh:datatype xsd:anyURI ;
+            sh:path evorao:iri ],
+        [ sh:class foaf:Organization ;
+            sh:path ramo:participatingOrganisation ],
+        [ sh:class evorao:FundingSource ;
+            sh:path ramo:projectFunding ],
+        [ sh:class foaf:Person ;
+            sh:maxCount 1 ;
+            sh:node <https://w3id.org/ramo/shapes/Person> ;
+            sh:path ramo:projectLead ],
+        [ sh:class time:Interval ;
+            sh:maxCount 1 ;
+            sh:node <https://w3id.org/ramo/shapes/Interval> ;
+            sh:path ramo:projectPeriod ],
+        [ sh:class evorao:Doi ;
+            sh:path ramo:relatedPublication ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path dct:title ] ;
+    sh:targetClass ramo:ProjectContext .
+
+<https://w3id.org/ramo/shapes/Provider> a sh:NodeShape .
+
+<https://w3id.org/ramo/shapes/ProviderFeedback> a sh:NodeShape ;
+    sh:node <https://w3id.org/ramo/shapes/Thing> ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path ramo:body ],
+        [ sh:datatype xsd:dateTime ;
+            sh:maxCount 1 ;
+            sh:path ramo:recordedAt ],
+        [ sh:class sioc:UserAccount ;
+            sh:maxCount 1 ;
+            sh:node <https://w3id.org/ramo/shapes/UserAccount> ;
+            sh:path ramo:reviewAuthor ] ;
+    sh:targetClass ramo:ProviderFeedback .
+
+<https://w3id.org/ramo/shapes/RequestedItem> a sh:NodeShape ;
+    sh:node <https://w3id.org/ramo/shapes/Thing> ;
+    sh:property [ sh:class ramo:Agreement ;
+            sh:path ramo:agreement ],
+        [ sh:datatype xsd:decimal ;
+            sh:maxCount 1 ;
+            sh:path ramo:amountPayable ],
+        [ sh:class evorao:FundingSource ;
+            sh:path ramo:assignedFundingSource ],
+        [ sh:class evorao:Provider ;
+            sh:path ramo:assignedProvider ],
+        [ sh:class ramo:CostComponent ;
+            sh:path ramo:costComponent ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path frapo:hasCurrencyCode ],
+        [ sh:datatype xsd:decimal ;
+            sh:maxCount 1 ;
+            sh:path ramo:estimatedCost ],
+        [ sh:datatype xsd:decimal ;
+            sh:maxCount 1 ;
+            sh:path ramo:finalCost ],
+        [ sh:datatype xsd:decimal ;
+            sh:maxCount 1 ;
+            sh:path ramo:fundedAmount ],
+        [ sh:class skos:Concept ;
+            sh:in ( ramo:continueWithoutFunding ramo:withdrawIfNotFunded ) ;
+            sh:maxCount 1 ;
+            sh:path ramo:fundingFallback ],
+        [ sh:datatype xsd:boolean ;
+            sh:maxCount 1 ;
+            sh:path ramo:fundingRequested ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path ramo:offerDescriptionAtSubmission ],
+        [ sh:maxCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path ramo:offerVersionAtSubmission ],
+        [ sh:class evorao:FundingSource ;
+            sh:path ramo:preferredFundingSource ],
+        [ sh:class evorao:File ;
+            sh:node <https://w3id.org/ramo/shapes/File> ;
+            sh:path ramo:proofOfDelivery ],
+        [ sh:datatype xsd:decimal ;
+            sh:maxCount 1 ;
+            sh:path ramo:quantity ],
+        [ sh:class cv:InformationRequirement ;
+            sh:path ramo:requestSpecificRequirement ],
+        [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path ramo:requestedResource ],
+        [ sh:datatype xsd:string ;
+            sh:path ramo:specificNeed ],
+        [ sh:class skos:Concept ;
+            sh:path ramo:status ] ;
+    sh:targetClass ramo:RequestedItem .
+
+<https://w3id.org/ramo/shapes/Revision> a sh:NodeShape ;
+    sh:node <https://w3id.org/ramo/shapes/Thing> ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path ramo:changeSummary ],
+        [ sh:datatype xsd:dateTime ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path dct:modified ],
+        [ sh:class sioc:UserAccount ;
+            sh:maxCount 1 ;
+            sh:node <https://w3id.org/ramo/shapes/UserAccount> ;
+            sh:path ramo:modifiedBy ],
+        [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:path ramo:preservedState ],
+        [ sh:class ramo:Revision ;
+            sh:maxCount 1 ;
+            sh:path dcat:previousVersion ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path dcat:version ] ;
+    sh:targetClass ramo:Revision .
+
+<https://w3id.org/ramo/shapes/UserFeedback> a sh:NodeShape ;
+    sh:node <https://w3id.org/ramo/shapes/Thing> ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path ramo:body ],
+        [ sh:minCount 1 ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:path ramo:feedbackTarget ],
+        [ sh:class sioc:UserAccount ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:node <https://w3id.org/ramo/shapes/UserAccount> ;
+            sh:path ramo:reviewAuthor ],
+        [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:or ( [ sh:datatype xsd:date ] [ sh:datatype xsd:dateTime ] ) ;
+            sh:path ramo:reviewDate ] ;
+    sh:targetClass ramo:UserFeedback .
+
+<https://w3id.org/ramo/shapes/UserProfile> a sh:NodeShape ;
+    sh:node <https://w3id.org/ramo/shapes/Thing> ;
+    sh:property [ sh:class evorao:File ;
+            sh:node <https://w3id.org/ramo/shapes/File> ;
+            sh:path ramo:attachment ],
+        [ sh:class evorao:File ;
+            sh:node <https://w3id.org/ramo/shapes/File> ;
+            sh:path ramo:qualificationDocument ],
+        [ sh:class skos:Concept ;
+            sh:maxCount 1 ;
+            sh:path ramo:researcherStatus ],
+        [ sh:class skos:Concept ;
+            sh:path ramo:scientificBackground ] ;
+    sh:targetClass ramo:UserProfile .
+
+<https://w3id.org/ramo/shapes/Invoice> a sh:NodeShape ;
+    sh:property [ sh:minCount 1 ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:path ramo:billedItemOrProvision ],
+        [ sh:class foaf:Agent ;
+            sh:maxCount 1 ;
+            sh:path ramo:billedParty ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path frapo:hasCurrencyCode ],
+        [ sh:class ramo:CostComponent ;
+            sh:minCount 1 ;
+            sh:path ramo:finalCostLine ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path dct:identifier ],
+        [ sh:datatype xsd:date ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path dct:issued ],
+        [ sh:class foaf:Agent ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path ramo:issuer ] .
+
+<https://w3id.org/ramo/shapes/Permission> a sh:NodeShape ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path dct:description ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path rdfs:label ] .
+
+<https://w3id.org/ramo/shapes/Quotation> a sh:NodeShape ;
+    sh:property [ sh:class ramo:Revision ;
+            sh:maxCount 1 ;
+            sh:path ramo:consideredVersion ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path frapo:hasCurrencyCode ],
+        [ sh:class ramo:CostComponent ;
+            sh:minCount 1 ;
+            sh:path ramo:estimatedCostLine ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path dct:identifier ],
+        [ sh:class foaf:Agent ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path ramo:issuer ],
+        [ sh:class ramo:RequestedItem ;
+            sh:minCount 1 ;
+            sh:path ramo:requestedItem ],
+        [ sh:class ramo:Revision ;
+            sh:path ramo:revisionHistory ],
+        [ sh:class time:Interval ;
+            sh:maxCount 1 ;
+            sh:node <https://w3id.org/ramo/shapes/Interval> ;
+            sh:path ramo:validityPeriod ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path dcat:version ] .
+
+<https://w3id.org/ramo/shapes/Role> a sh:NodeShape ;
+    sh:property [ sh:class sioca:Permission ;
+            sh:minCount 1 ;
+            sh:node <https://w3id.org/ramo/shapes/Permission> ;
+            sh:path sioca:has_permission ],
+        [ sh:minCount 1 ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:path ramo:scope ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path dct:title ] .
+
+<https://w3id.org/ramo/shapes/Criterion> a sh:NodeShape ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path ramo:criterionLabelAndDefinition ],
+        [ sh:class skos:Concept ;
+            sh:maxCount 1 ;
+            sh:path ramo:responseFormat ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path ramo:responseGuidance ] .
+
+<https://w3id.org/ramo/shapes/Decision> a sh:NodeShape ;
+    sh:node <https://w3id.org/ramo/shapes/Thing> ;
+    sh:property [ sh:class ramo:Decision ;
+            sh:path ramo:basedOnDecision ],
+        [ sh:class ramo:Revision ;
+            sh:maxCount 1 ;
+            sh:path ramo:consideredVersion ],
+        [ sh:class ramo:AccessEvaluation ;
+            sh:path ramo:informedByEvaluation ],
+        [ sh:class skos:Concept ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path ramo:outcome ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path ramo:rationale ],
+        [ sh:minCount 1 ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:path ramo:scope ] ;
+    sh:targetClass ramo:Decision .
+
+<https://w3id.org/ramo/shapes/Instant> a sh:NodeShape ;
+    sh:property [ sh:datatype xsd:date ;
+            sh:maxCount 1 ;
+            sh:path time:inXSDDate ],
+        [ sh:datatype xsd:dateTimeStamp ;
+            sh:maxCount 1 ;
+            sh:path time:inXSDDateTimeStamp ] .
+
+<https://w3id.org/ramo/shapes/Person> a sh:NodeShape ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path foaf:firstName ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path foaf:lastName ],
+        [ sh:class foaf:Organization ;
+            sh:path org:memberOf ] .
+
+<https://w3id.org/ramo/shapes/Interval> a sh:NodeShape ;
+    sh:property [ sh:class time:Instant ;
+            sh:maxCount 1 ;
+            sh:node <https://w3id.org/ramo/shapes/Instant> ;
+            sh:path time:hasBeginning ],
+        [ sh:class time:Instant ;
+            sh:maxCount 1 ;
+            sh:node <https://w3id.org/ramo/shapes/Instant> ;
+            sh:path time:hasEnd ] .
+
+<https://w3id.org/ramo/shapes/UserAccount> a sh:NodeShape ;
+    sh:property [ sh:class foaf:Person ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:node <https://w3id.org/ramo/shapes/Person> ;
+            sh:path sioc:account_of ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path evorao:email ],
+        [ sh:class sioc:Role ;
+            sh:node <https://w3id.org/ramo/shapes/Role> ;
+            sh:path sioc:has_function ],
+        [ sh:class skos:Concept ;
+            sh:in ( ramo:active ramo:blocked ) ;
+            sh:maxCount 1 ;
+            sh:path ramo:status ],
+        [ sh:class ramo:UserProfile ;
+            sh:maxCount 1 ;
+            sh:path ramo:userProfile ] .
+
+<https://w3id.org/ramo/shapes/File> a sh:NodeShape ;
+    sh:property [ sh:class foaf:Agent ;
+            sh:path ramo:qualificationHolder ] .
+
+<https://w3id.org/ramo/shapes/Thing> a sh:NodeShape .
