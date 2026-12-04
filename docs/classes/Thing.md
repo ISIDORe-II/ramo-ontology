@@ -115,6 +115,10 @@ URI: [owl:Thing](http://www.w3.org/2002/07/owl#Thing)
 
 
 
+## See Also
+
+* [https://www.w3.org/2002/07/owl](https://www.w3.org/2002/07/owl)
+
 ## Identifier and Mapping Information
 
 
@@ -156,6 +160,8 @@ name: Thing
 description: The class of OWL individuals.
 title: Thing
 from_schema: https://w3id.org/ramo/
+see_also:
+- https://www.w3.org/2002/07/owl
 class_uri: owl:Thing
 
 ```
@@ -169,6 +175,8 @@ name: Thing
 description: The class of OWL individuals.
 title: Thing
 from_schema: https://w3id.org/ramo/
+see_also:
+- https://www.w3.org/2002/07/owl
 class_uri: owl:Thing
 
 ```

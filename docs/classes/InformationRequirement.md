@@ -3,7 +3,7 @@
 # Class: InformationRequirement (InformationRequirement) 
 
 
-_A requirement for information._
+_Requested data that is to be proven by Evidence._
 
 
 
@@ -49,6 +49,10 @@ URI: [cv:InformationRequirement](http://data.europa.eu/m8g/InformationRequiremen
 
 
 
+## See Also
+
+* [https://raw.githubusercontent.com/SEMICeu/CCCEV/5c89a40598f574e4e0c62b54c6c71b02c536de4f/releases/2.2.0/voc/cccev-ap.ttl](https://raw.githubusercontent.com/SEMICeu/CCCEV/5c89a40598f574e4e0c62b54c6c71b02c536de4f/releases/2.2.0/voc/cccev-ap.ttl)
+
 ## Identifier and Mapping Information
 
 
@@ -87,9 +91,11 @@ URI: [cv:InformationRequirement](http://data.europa.eu/m8g/InformationRequiremen
 <details>
 ```yaml
 name: InformationRequirement
-description: A requirement for information.
+description: Requested data that is to be proven by Evidence.
 title: InformationRequirement
 from_schema: https://w3id.org/ramo/
+see_also:
+- https://raw.githubusercontent.com/SEMICeu/CCCEV/5c89a40598f574e4e0c62b54c6c71b02c536de4f/releases/2.2.0/voc/cccev-ap.ttl
 class_uri: cv:InformationRequirement
 
 ```
@@ -100,9 +106,11 @@ class_uri: cv:InformationRequirement
 <details>
 ```yaml
 name: InformationRequirement
-description: A requirement for information.
+description: Requested data that is to be proven by Evidence.
 title: InformationRequirement
 from_schema: https://w3id.org/ramo/
+see_also:
+- https://raw.githubusercontent.com/SEMICeu/CCCEV/5c89a40598f574e4e0c62b54c6c71b02c536de4f/releases/2.2.0/voc/cccev-ap.ttl
 class_uri: cv:InformationRequirement
 
 ```

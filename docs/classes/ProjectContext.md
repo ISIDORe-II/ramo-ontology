@@ -112,7 +112,7 @@ URI: [ramo:ProjectContext](https://w3id.org/ramo/ProjectContext)
 | Name | Cardinality and Range | Description | Inheritance |
 | ---  | --- | --- | --- |
 | [title](../slots/title.md) | 1 <br/> [String](../types/String.md) | A name given to the resource | direct |
-| [description](../slots/description.md) | 1 <br/> [String](../types/String.md) | An account of the nature or content of the resource | direct |
+| [description](../slots/description.md) | 1 <br/> [String](../types/String.md) | An account of the resource | direct |
 | [participatingOrganisation](../slots/participatingOrganisation.md) | * <br/> [Organization](../classes/Organization.md) | Organisation responsible for, or participating in, the project | direct |
 | [projectPeriod](../slots/projectPeriod.md) | 0..1 <br/> [Interval](../classes/Interval.md) | The planned or actual time interval of the project | direct |
 | [projectFunding](../slots/projectFunding.md) | * <br/> [FundingSource](../classes/FundingSource.md) | A source funding the applicant's project, distinct from funding requested for... | direct |
@@ -120,8 +120,8 @@ URI: [ramo:ProjectContext](https://w3id.org/ramo/ProjectContext)
 | [projectLead](../slots/projectLead.md) | 0..1 <br/> [Person](../classes/Person.md) | Person responsible for the project | direct |
 | [intendedUse](../slots/intendedUse.md) | * <br/> [Concept](../classes/Concept.md) | The purpose for which access is requested, including the research or applicat... | direct |
 | [intendedUseDetails](../slots/intendedUseDetails.md) | 0..1 <br/> [String](../types/String.md) | Detail to accompany a term or explain an intended use not yet in the vocabula... | direct |
-| [alternateName](../slots/alternateName.md) | * <br/> [AlternateName](../classes/AlternateName.md) | An alternative name for the resource, such as an acronym | direct |
-| [iri](../slots/iri.md) | * <br/> [Uri](../types/Uri.md) | Identifiers or links that refer to this same project, rather than to a differ... | direct |
+| [alternateName](../slots/alternateName.md) | * <br/> [AlternateName](../classes/AlternateName.md) | Any other name under which the entity can be known | direct |
+| [iri](../slots/iri.md) | * <br/> [Uri](../types/Uri.md) | International Resource Identifier (IRI) that uniquely identifies or refers to... | direct |
 
 
 
@@ -324,6 +324,8 @@ attributes:
     description: A name given to the resource.
     title: title
     from_schema: https://w3id.org/ramo/
+    see_also:
+    - https://www.dublincore.org/specifications/dublin-core/dcmi-terms/dublin_core_terms.ttl
     rank: 1000
     slot_uri: dct:title
     alias: title
@@ -332,15 +334,20 @@ attributes:
     - ProjectContext
     - Role
     - EvaluationPanel
+    - FundingSource
     - Output
+    - Doi
+    - AlternateName
     range: string
     required: true
     multivalued: false
   description:
     name: description
-    description: An account of the nature or content of the resource.
+    description: An account of the resource.
     title: description
     from_schema: https://w3id.org/ramo/
+    see_also:
+    - https://www.dublincore.org/specifications/dublin-core/dcmi-terms/dublin_core_terms.ttl
     rank: 1000
     slot_uri: dct:description
     alias: description
@@ -348,6 +355,8 @@ attributes:
     domain_of:
     - ProjectContext
     - Permission
+    - FundingSource
+    - File
     - Output
     range: string
     required: true
@@ -456,9 +465,11 @@ attributes:
     multivalued: false
   alternateName:
     name: alternateName
-    description: An alternative name for the resource, such as an acronym.
+    description: Any other name under which the entity can be known.
     title: alternate name
     from_schema: https://w3id.org/ramo/
+    see_also:
+    - https://github.com/EVORA-project/evora-ontology/blob/5a1c6f4a0700581d9d539a29ab3576bed6cd504e/models/evora_schema.yaml
     rank: 1000
     slot_uri: evorao:alternateName
     alias: alternateName
@@ -470,10 +481,12 @@ attributes:
     multivalued: true
   iri:
     name: iri
-    description: Identifiers or links that refer to this same project, rather than
-      to a different project or funder.
+    description: International Resource Identifier (IRI) that uniquely identifies
+      or refers to the resource. IRIs include URIs, and URIs include URLs.
     title: iri
     from_schema: https://w3id.org/ramo/
+    see_also:
+    - https://github.com/EVORA-project/evora-ontology/blob/5a1c6f4a0700581d9d539a29ab3576bed6cd504e/models/evora_schema.yaml
     rank: 1000
     slot_uri: evorao:iri
     alias: iri

@@ -53,7 +53,7 @@ URI: [ramo:CriterionAssessment](https://w3id.org/ramo/CriterionAssessment)
 
 | Name | Cardinality and Range | Description | Inheritance |
 | ---  | --- | --- | --- |
-| [criterion](../slots/criterion.md) | 1 <br/> [Criterion](../classes/Criterion.md) | Reference to the question or rule being assessed | direct |
+| [criterion](../slots/criterion.md) | 1 <br/> [Criterion](../classes/Criterion.md) | See the official CAV definition at the source linked below | direct |
 | [booleanResult](../slots/booleanResult.md) | 0..1 <br/> [Boolean](../types/Boolean.md) | True or false as defined by the criterion | direct |
 | [numericResult](../slots/numericResult.md) | 0..1 <br/> [Decimal](../types/Decimal.md) | Number on the scale defined for the criterion | direct |
 
@@ -172,9 +172,11 @@ slot_usage:
 attributes:
   criterion:
     name: criterion
-    description: Reference to the question or rule being assessed.
+    description: See the official CAV definition at the source linked below.
     title: criterion
     from_schema: https://w3id.org/ramo/
+    see_also:
+    - https://github.com/isa-camss/CAV/blob/2e7b05d3f64342800fe79938202dff5d92dd4f67/cav_tbox.ttl#L59-L65
     rank: 1000
     slot_uri: cav:assignedTo
     alias: criterion

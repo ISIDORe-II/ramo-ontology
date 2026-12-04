@@ -37,6 +37,8 @@ classes:
     class_uri: owl:Thing
     title: Thing
     description: The class of OWL individuals.
+    see_also:
+    - https://www.w3.org/2002/07/owl
   AccessRequest:
     class_uri: ramo:AccessRequest
     title: Access request
@@ -427,11 +429,13 @@ classes:
   Agent:
     class_uri: foaf:Agent
     title: Agent
-    description: An agent acting in the recorded context.
+    description: An agent (eg. person, group, software or physical artifact).
+    see_also:
+    - https://xmlns.com/foaf/spec/index.rdf
   Person:
     class_uri: foaf:Person
     title: Person
-    description: The person who holds an account or acts in a case.
+    description: A person.
     slots:
     - firstName
     - lastName
@@ -449,18 +453,24 @@ classes:
         range: Organization
         required: false
         multivalued: true
+    see_also:
+    - https://xmlns.com/foaf/spec/index.rdf
   Organization:
     class_uri: foaf:Organization
     title: Organization
-    description: An organisation linked to the person or access case.
+    description: An organization.
+    see_also:
+    - https://xmlns.com/foaf/spec/index.rdf
   Provider:
     class_uri: evorao:Provider
     title: Provider
-    description: An organisation providing catalogue products or services.
+    description: A provider of products or services, as a specific organization.
+    see_also:
+    - https://github.com/EVORA-project/evora-ontology/blob/5a1c6f4a0700581d9d539a29ab3576bed6cd504e/models/evora_schema.yaml
   UserAccount:
     class_uri: sioc:UserAccount
     title: User account
-    description: A SIOC user account.
+    description: A user account in an online community site.
     slots:
     - accountHolder
     - role
@@ -488,6 +498,8 @@ classes:
         range: string
         required: false
         multivalued: false
+    see_also:
+    - https://rdfs.org/sioc/ns
   UserProfile:
     class_uri: ramo:UserProfile
     title: User profile
@@ -519,7 +531,8 @@ classes:
   Role:
     class_uri: sioc:Role
     title: Role
-    description: What an account may do, within a stated scope.
+    description: A Role is a function of a UserAccount within a scope of a particular
+      Forum, Site, etc.
     slots:
     - title
     - permission
@@ -537,10 +550,13 @@ classes:
         range: Thing
         required: true
         multivalued: true
+    see_also:
+    - https://rdfs.org/sioc/ns
   Permission:
     class_uri: sioca:Permission
     title: Permission
-    description: An action allowed by a Role, such as read, submit or update.
+    description: A Permission describes a type of action that can be performed on
+      an object that is within the scope of a Role, e.g. a Site, Forum, etc.
     slots:
     - label
     - description
@@ -553,6 +569,8 @@ classes:
         range: string
         required: true
         multivalued: false
+    see_also:
+    - https://rdfs.org/sioc/access
   EvaluationPanel:
     class_uri: ramo:EvaluationPanel
     title: Evaluation panel
@@ -671,8 +689,7 @@ classes:
   Criterion:
     class_uri: cv:Criterion
     title: Criterion
-    description: A question or rule used to assess something; not the result of assessing
-      it.
+    description: Condition for evaluation or assessment.
     slots:
     - criterionLabelAndDefinition
     - responseFormat
@@ -690,6 +707,8 @@ classes:
         range: string
         required: false
         multivalued: false
+    see_also:
+    - https://raw.githubusercontent.com/SEMICeu/CCCEV/5c89a40598f574e4e0c62b54c6c71b02c536de4f/releases/2.2.0/voc/cccev-ap.ttl
   CriterionAssessment:
     class_uri: ramo:CriterionAssessment
     title: Criterion assessment
@@ -717,15 +736,21 @@ classes:
   Evidence:
     class_uri: cv:Evidence
     title: Evidence
-    description: Evidence used to substantiate whether a requirement is met.
+    description: Proof that a Requirement is met.
+    see_also:
+    - https://raw.githubusercontent.com/SEMICeu/CCCEV/5c89a40598f574e4e0c62b54c6c71b02c536de4f/releases/2.2.0/voc/cccev-ap.ttl
   InformationRequirement:
     class_uri: cv:InformationRequirement
     title: InformationRequirement
-    description: A requirement for information.
+    description: Requested data that is to be proven by Evidence.
+    see_also:
+    - https://raw.githubusercontent.com/SEMICeu/CCCEV/5c89a40598f574e4e0c62b54c6c71b02c536de4f/releases/2.2.0/voc/cccev-ap.ttl
   Constraint:
     class_uri: cv:Constraint
     title: Constraint
-    description: A constraint on an information concept.
+    description: Limitation applied to an Information Concept.
+    see_also:
+    - https://raw.githubusercontent.com/SEMICeu/CCCEV/5c89a40598f574e4e0c62b54c6c71b02c536de4f/releases/2.2.0/voc/cccev-ap.ttl
   Decision:
     class_uri: ramo:Decision
     title: Decision
@@ -889,11 +914,45 @@ classes:
   FundingSource:
     class_uri: evorao:FundingSource
     title: FundingSource
-    description: Reference to a source of financial support.
+    description: A program, grant, or project providing financial support for the
+      access or use of a product or service, either fully or partially.
+    slots:
+    - title
+    - description
+    - grantNumber
+    - funder
+    - eligibilityCriteria
+    slot_usage:
+      title:
+        range: string
+        required: true
+        multivalued: false
+      description:
+        range: string
+        required: false
+        multivalued: false
+        recommended: true
+      grantNumber:
+        range: string
+        required: false
+        multivalued: false
+      funder:
+        range: Organization
+        required: false
+        multivalued: false
+      eligibilityCriteria:
+        range: string
+        required: false
+        multivalued: false
+    see_also:
+    - https://github.com/EVORA-project/evora-ontology/blob/5a1c6f4a0700581d9d539a29ab3576bed6cd504e/models/evora_schema.yaml
   Quotation:
     class_uri: frapo:Quotation
     title: Quotation
-    description: A quotation for goods or services.
+    description: A formal statement of promise (usually provided in response to a
+      request for quotation) by potential supplier to supply goods or services at
+      specified prices and within a specified period. Acceptance of the quotation
+      by the buyer constitutes an agreement binding on both parties.
     slots:
     - requestedItem
     - estimatedCostLine
@@ -942,6 +1001,8 @@ classes:
         range: Revision
         required: false
         multivalued: true
+    see_also:
+    - https://raw.githubusercontent.com/SPAROntologies/frapo/66bc66793f9db45eb1e9326e0ad539aecbbfe398/docs/current/frapo.ttl
   CostComponent:
     class_uri: ramo:CostComponent
     title: Cost component
@@ -978,7 +1039,7 @@ classes:
   Invoice:
     class_uri: frapo:Invoice
     title: Invoice
-    description: An invoice for goods or services.
+    description: An invoice for payment of goods or services.
     slots:
     - identifier
     - billedItemOrProvision
@@ -1017,6 +1078,8 @@ classes:
         range: Agent
         required: true
         multivalued: false
+    see_also:
+    - https://raw.githubusercontent.com/SPAROntologies/frapo/66bc66793f9db45eb1e9326e0ad539aecbbfe398/docs/current/frapo.ttl
   Agreement:
     class_uri: ramo:Agreement
     title: Agreement
@@ -1132,14 +1195,38 @@ classes:
   File:
     class_uri: evorao:File
     title: File
-    description: A file referenced in an access case or profile.
+    description: Digital document or record stored in a specific format that contains
+      data or information.
     slots:
     - qualificationHolder
+    - name
+    - description
+    - contentUrl
+    - format
     slot_usage:
       qualificationHolder:
         range: Agent
         required: false
         multivalued: true
+      name:
+        range: string
+        required: true
+        multivalued: false
+      description:
+        range: string
+        required: false
+        multivalued: false
+        recommended: true
+      contentUrl:
+        range: uri
+        required: true
+        multivalued: false
+      format:
+        range: string
+        required: true
+        multivalued: false
+    see_also:
+    - https://github.com/EVORA-project/evora-ontology/blob/5a1c6f4a0700581d9d539a29ab3576bed6cd504e/models/evora_schema.yaml
   AccessProvision:
     class_uri: ramo:AccessProvision
     title: Access provision
@@ -1306,19 +1393,41 @@ classes:
   Concept:
     class_uri: skos:Concept
     title: Concept
-    description: An identified term from a controlled vocabulary.
+    description: An idea or notion; a unit of thought.
+    see_also:
+    - https://www.w3.org/2009/08/skos-reference/skos.rdf
   Doi:
     class_uri: evorao:Doi
     title: Doi
-    description: Reference to an identified DOI record.
+    description: A unique string identifier assigned to a digital object, providing
+      a permanent link for reliable citation and access.  The Digital Object Identifier
+      (DOI) is a persistent identifier that is an ISO standard.
+    slots:
+    - title
+    slot_usage:
+      title:
+        range: string
+        required: true
+        multivalued: false
+    see_also:
+    - https://github.com/EVORA-project/evora-ontology/blob/5a1c6f4a0700581d9d539a29ab3576bed6cd504e/models/evora_schema.yaml
   AlternateName:
     class_uri: evorao:AlternateName
     title: AlternateName
-    description: Reference to an alternate name record.
+    description: List of other names for things.
+    slots:
+    - title
+    slot_usage:
+      title:
+        range: string
+        required: true
+        multivalued: false
+    see_also:
+    - https://github.com/EVORA-project/evora-ontology/blob/5a1c6f4a0700581d9d539a29ab3576bed6cd504e/models/evora_schema.yaml
   Interval:
     class_uri: time:Interval
     title: Interval
-    description: A temporal entity with an extent or duration.
+    description: A temporal entity with an extent or duration
     slots:
     - hasBeginning
     - hasEnd
@@ -1331,14 +1440,40 @@ classes:
         range: Instant
         required: false
         multivalued: false
+    see_also:
+    - https://www.w3.org/2006/time.ttl
   ExternalRelatedReference:
     class_uri: evorao:ExternalRelatedReference
     title: External related reference
     description: A reference that permits to retrieve an item from an external provider.
+    slots:
+    - reference
+    - referenceLabel
+    - referenceProviderPrefix
+    - referenceProviderName
+    slot_usage:
+      reference:
+        range: string
+        required: true
+        multivalued: false
+      referenceLabel:
+        range: string
+        required: true
+        multivalued: false
+      referenceProviderPrefix:
+        range: string
+        required: true
+        multivalued: false
+      referenceProviderName:
+        range: string
+        required: true
+        multivalued: false
+    see_also:
+    - https://github.com/EVORA-project/evora-ontology/blob/5a1c6f4a0700581d9d539a29ab3576bed6cd504e/models/evora_schema.yaml
   Instant:
     class_uri: time:Instant
     title: Time instant
-    description: A temporal entity with zero extent or duration.
+    description: A temporal entity with zero extent or duration
     slots:
     - inXSDDate
     - inXSDDateTimeStamp
@@ -1351,11 +1486,15 @@ classes:
         range: timestampWithOffset
         required: false
         multivalued: false
+    see_also:
+    - https://www.w3.org/2006/time.ttl
 slots:
   identifier:
     slot_uri: dct:identifier
     title: identifier
     description: An unambiguous reference to the resource within a given context.
+    see_also:
+    - https://www.dublincore.org/specifications/dublin-core/dcmi-terms/dublin_core_terms.ttl
   userAccount:
     slot_uri: ramo:userAccount
     title: user account
@@ -1371,7 +1510,9 @@ slots:
   submittedAt:
     slot_uri: dct:dateSubmitted
     title: submitted at
-    description: Date and time when the resource was submitted.
+    description: Date of submission of the resource.
+    see_also:
+    - https://www.dublincore.org/specifications/dublin-core/dcmi-terms/dublin_core_terms.ttl
   preferredPeriod:
     slot_uri: ramo:preferredPeriod
     title: preferred period
@@ -1406,11 +1547,15 @@ slots:
   createdAt:
     slot_uri: dct:created
     title: created at
-    description: Date and time when the resource was first created.
+    description: Date of creation of the resource.
+    see_also:
+    - https://www.dublincore.org/specifications/dublin-core/dcmi-terms/dublin_core_terms.ttl
   modified:
     slot_uri: dct:modified
     title: modified
-    description: Date and time when the described resource was modified.
+    description: Date on which the resource was changed.
+    see_also:
+    - https://www.dublincore.org/specifications/dublin-core/dcmi-terms/dublin_core_terms.ttl
   modifiedBy:
     slot_uri: ramo:modifiedBy
     title: modified by
@@ -1520,8 +1665,10 @@ slots:
   currency:
     slot_uri: frapo:hasCurrencyCode
     title: currency
-    description: Currency used for monetary amounts on this record, expressed as a
-      three-letter ISO 4217 code.
+    description: The three-letter currency code used to identify a currency, as defined
+      by ISO 4217 (e.g. EUR or GBP).
+    see_also:
+    - https://raw.githubusercontent.com/SPAROntologies/frapo/66bc66793f9db45eb1e9326e0ad539aecbbfe398/docs/current/frapo.ttl
   specificNeed:
     slot_uri: ramo:specificNeed
     title: specific need
@@ -1538,10 +1685,14 @@ slots:
     slot_uri: dct:title
     title: title
     description: A name given to the resource.
+    see_also:
+    - https://www.dublincore.org/specifications/dublin-core/dcmi-terms/dublin_core_terms.ttl
   description:
     slot_uri: dct:description
     title: description
-    description: An account of the nature or content of the resource.
+    description: An account of the resource.
+    see_also:
+    - https://www.dublincore.org/specifications/dublin-core/dcmi-terms/dublin_core_terms.ttl
   participatingOrganisation:
     slot_uri: ramo:participatingOrganisation
     title: participating organisation
@@ -1577,12 +1728,16 @@ slots:
   alternateName:
     slot_uri: evorao:alternateName
     title: alternate name
-    description: An alternative name for the resource, such as an acronym.
+    description: Any other name under which the entity can be known.
+    see_also:
+    - https://github.com/EVORA-project/evora-ontology/blob/5a1c6f4a0700581d9d539a29ab3576bed6cd504e/models/evora_schema.yaml
   iri:
     slot_uri: evorao:iri
     title: iri
-    description: Identifiers or links that refer to this same project, rather than
-      to a different project or funder.
+    description: International Resource Identifier (IRI) that uniquely identifies
+      or refers to the resource. IRIs include URIs, and URIs include URLs.
+    see_also:
+    - https://github.com/EVORA-project/evora-ontology/blob/5a1c6f4a0700581d9d539a29ab3576bed6cd504e/models/evora_schema.yaml
   channelType:
     slot_uri: ramo:channelType
     title: channel type
@@ -1609,11 +1764,15 @@ slots:
   version:
     slot_uri: dcat:version
     title: version
-    description: A name or identifier distinguishing a particular version of a resource.
+    description: The version indicator (name or identifier) of a resource.
+    see_also:
+    - https://www.w3.org/ns/dcat3.ttl
   previousVersion:
     slot_uri: dcat:previousVersion
     title: previous version
-    description: The preceding version of the same resource in a revision sequence.
+    description: The previous version of a resource in a lineage [PAV].
+    see_also:
+    - https://www.w3.org/ns/dcat3.ttl
   changeSummary:
     slot_uri: ramo:changeSummary
     title: change summary
@@ -1627,22 +1786,38 @@ slots:
     slot_uri: foaf:firstName
     title: first name
     description: The first name of a person.
+    see_also:
+    - https://xmlns.com/foaf/spec/index.rdf
   lastName:
     slot_uri: foaf:lastName
     title: last name
     description: The last name of a person.
+    see_also:
+    - https://xmlns.com/foaf/spec/index.rdf
   memberOf:
     slot_uri: org:memberOf
     title: member of / affiliated with
-    description: Organisation of which the person is a member.
+    description: Indicates that a person is a member of the Organization with no indication
+      of the nature of that membership or the role played. Note that the choice of
+      property name is not meant to limit the property to only formal membership arrangements,
+      it is also indended to cover related concepts such as affilliation or other
+      involvement in the organization. Extensions can specialize this relationship
+      to indicate particular roles within the organization or more nuanced relationships
+      to the organization. Has an optional inverse, `org:hasmember`.
+    see_also:
+    - https://www.w3.org/ns/org.ttl
   accountHolder:
     slot_uri: sioc:account_of
     title: account holder
-    description: The person who holds the account.
+    description: Refers to the foaf:Agent or foaf:Person who owns this sioc:UserAccount.
+    see_also:
+    - https://rdfs.org/sioc/ns
   role:
     slot_uri: sioc:has_function
     title: role
-    description: Role assigned to an account.
+    description: A Role that this UserAccount has.
+    see_also:
+    - https://rdfs.org/sioc/ns
   userProfile:
     slot_uri: ramo:userProfile
     title: user profile
@@ -1652,6 +1827,8 @@ slots:
     slot_uri: evorao:email
     title: email
     description: The email address.
+    see_also:
+    - https://github.com/EVORA-project/evora-ontology/blob/5a1c6f4a0700581d9d539a29ab3576bed6cd504e/models/evora_schema.yaml
   researcherStatus:
     slot_uri: ramo:researcherStatus
     title: researcher status
@@ -1664,7 +1841,9 @@ slots:
   permission:
     slot_uri: sioca:has_permission
     title: permission
-    description: Action type that this role may perform.
+    description: A Permission assigned to a Role.
+    see_also:
+    - https://rdfs.org/sioc/access
   scope:
     slot_uri: ramo:scope
     title: scope
@@ -1672,7 +1851,9 @@ slots:
   label:
     slot_uri: rdfs:label
     title: label
-    description: Human-readable label for the resource.
+    description: A human-readable name for the subject.
+    see_also:
+    - https://www.w3.org/2000/01/rdf-schema.ttl
   member:
     slot_uri: ramo:member
     title: member
@@ -1716,7 +1897,9 @@ slots:
   dateIssued:
     slot_uri: dct:issued
     title: date issued
-    description: Date and time when the record was formally issued.
+    description: Date of formal issuance of the resource.
+    see_also:
+    - https://www.dublincore.org/specifications/dublin-core/dcmi-terms/dublin_core_terms.ttl
   criterionAssessment:
     slot_uri: ramo:criterionAssessment
     title: criterion assessment
@@ -1760,7 +1943,9 @@ slots:
   criterion:
     slot_uri: cav:assignedTo
     title: criterion
-    description: Reference to the question or rule being assessed.
+    description: See the official CAV definition at the source linked below.
+    see_also:
+    - https://github.com/isa-camss/CAV/blob/2e7b05d3f64342800fe79938202dff5d92dd4f67/cav_tbox.ttl#L59-L65
   booleanResult:
     slot_uri: ramo:booleanResult
     title: Boolean result
@@ -1853,7 +2038,9 @@ slots:
   issueDate:
     slot_uri: dct:issued
     title: issue date
-    description: Date on which the document was formally issued.
+    description: Date of formal issuance of the resource.
+    see_also:
+    - https://www.dublincore.org/specifications/dublin-core/dcmi-terms/dublin_core_terms.ttl
   agreementType:
     slot_uri: ramo:agreementType
     title: agreement type
@@ -1997,18 +2184,92 @@ slots:
     slot_uri: time:hasBeginning
     title: has beginning
     description: Beginning of a temporal entity.
+    see_also:
+    - https://www.w3.org/2006/time.ttl
   hasEnd:
     slot_uri: time:hasEnd
     title: has end
     description: End of a temporal entity.
+    see_also:
+    - https://www.w3.org/2006/time.ttl
   inXSDDate:
     slot_uri: time:inXSDDate
     title: in XSD date
-    description: Position of an instant expressed as a date.
+    description: Position of an instant, expressed using xsd:date
+    see_also:
+    - https://www.w3.org/2006/time.ttl
   inXSDDateTimeStamp:
     slot_uri: time:inXSDDateTimeStamp
     title: in XSD date-time-stamp
-    description: Position of an instant expressed as a timestamp with a timezone.
+    description: Position of an instant, expressed using xsd:dateTimeStamp
+    see_also:
+    - https://www.w3.org/2006/time.ttl
+  reference:
+    slot_uri: evorao:reference
+    title: reference
+    description: The identifier reference of the connected external item.
+    see_also:
+    - https://github.com/EVORA-project/evora-ontology/blob/5a1c6f4a0700581d9d539a29ab3576bed6cd504e/models/evora_schema.yaml
+  referenceLabel:
+    slot_uri: evorao:referenceLabel
+    title: reference label
+    description: Human-readable label informing what this reference is about.
+    see_also:
+    - https://github.com/EVORA-project/evora-ontology/blob/5a1c6f4a0700581d9d539a29ab3576bed6cd504e/models/evora_schema.yaml
+  referenceProviderPrefix:
+    slot_uri: evorao:referenceProviderPrefix
+    title: reference provider prefix
+    description: The url prefix that once completed with the reference will lead to
+      the linked external resource.
+    see_also:
+    - https://github.com/EVORA-project/evora-ontology/blob/5a1c6f4a0700581d9d539a29ab3576bed6cd504e/models/evora_schema.yaml
+  referenceProviderName:
+    slot_uri: evorao:referenceProviderName
+    title: reference provider name
+    description: The name for the reference provider.
+    see_also:
+    - https://github.com/EVORA-project/evora-ontology/blob/5a1c6f4a0700581d9d539a29ab3576bed6cd504e/models/evora_schema.yaml
+  name:
+    slot_uri: foaf:name
+    title: name
+    description: A name for some thing.
+    see_also:
+    - https://xmlns.com/foaf/spec/index.rdf
+  contentUrl:
+    slot_uri: evorao:contentUrl
+    title: content URL
+    description: The web address or location where the file content is stored and
+      can be accessed or downloaded.
+    see_also:
+    - https://github.com/EVORA-project/evora-ontology/blob/5a1c6f4a0700581d9d539a29ab3576bed6cd504e/models/evora_schema.yaml
+  format:
+    slot_uri: evorao:format
+    title: format
+    description: The file type or format that indicates how the data within the file
+      is structured.
+    see_also:
+    - https://github.com/EVORA-project/evora-ontology/blob/5a1c6f4a0700581d9d539a29ab3576bed6cd504e/models/evora_schema.yaml
+  grantNumber:
+    slot_uri: evorao:grantNumber
+    title: grant number
+    description: A formal reference or agreement number assigned by the funding body.
+    see_also:
+    - https://github.com/EVORA-project/evora-ontology/blob/5a1c6f4a0700581d9d539a29ab3576bed6cd504e/models/evora_schema.yaml
+  funder:
+    slot_uri: evorao:funder
+    title: funder
+    description: The organization providing the financial support.
+    see_also:
+    - https://github.com/EVORA-project/evora-ontology/blob/5a1c6f4a0700581d9d539a29ab3576bed6cd504e/models/evora_schema.yaml
+  eligibilityCriteria:
+    slot_uri: evorao:eligibilityCriteria
+    title: eligibility criteria
+    description: Conditions under which individuals or organisations may benefit from
+      the financial mechanism, including access rules, eligibility requirements, or
+      geographical/institutional restrictions. May be expressed as text or as a link
+      to a formal eligibility statement.
+    see_also:
+    - https://github.com/EVORA-project/evora-ontology/blob/5a1c6f4a0700581d9d539a29ab3576bed6cd504e/models/evora_schema.yaml
 types:
   externalIri:
     typeof: uri

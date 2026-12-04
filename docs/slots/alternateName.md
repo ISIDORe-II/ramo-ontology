@@ -3,7 +3,7 @@
 # Slot: alternate name (alternateName) 
 
 
-_An alternative name for the resource, such as an acronym._
+_Any other name under which the entity can be known._
 
 
 
@@ -38,6 +38,10 @@ Alias: alternateName
 
 
 
+## See Also
+
+* [https://github.com/EVORA-project/evora-ontology/blob/5a1c6f4a0700581d9d539a29ab3576bed6cd504e/models/evora_schema.yaml](https://github.com/EVORA-project/evora-ontology/blob/5a1c6f4a0700581d9d539a29ab3576bed6cd504e/models/evora_schema.yaml)
+
 ## Identifier and Mapping Information
 
 
@@ -69,9 +73,11 @@ Alias: alternateName
 <details>
 ```yaml
 name: alternateName
-description: An alternative name for the resource, such as an acronym.
+description: Any other name under which the entity can be known.
 title: alternate name
 from_schema: https://w3id.org/ramo/
+see_also:
+- https://github.com/EVORA-project/evora-ontology/blob/5a1c6f4a0700581d9d539a29ab3576bed6cd504e/models/evora_schema.yaml
 rank: 1000
 slot_uri: evorao:alternateName
 alias: alternateName

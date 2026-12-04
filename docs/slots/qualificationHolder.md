@@ -22,7 +22,7 @@ Alias: qualificationHolder
 
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
-| [File](../classes/File.md) | A file referenced in an access case or profile |  yes  |
+| [File](../classes/File.md) | Digital document or record stored in a specific format that contains data or ... |  yes  |
 
 
 

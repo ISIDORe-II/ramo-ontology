@@ -3,7 +3,7 @@
 # Slot: permission (permission) 
 
 
-_Action type that this role may perform._
+_A Permission assigned to a Role._
 
 
 
@@ -22,7 +22,7 @@ Alias: permission
 
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
-| [Role](../classes/Role.md) | What an account may do, within a stated scope |  yes  |
+| [Role](../classes/Role.md) | A Role is a function of a UserAccount within a scope of a particular Forum, S... |  yes  |
 
 
 
@@ -37,6 +37,10 @@ Alias: permission
 
 
 
+
+## See Also
+
+* [https://rdfs.org/sioc/access](https://rdfs.org/sioc/access)
 
 ## Identifier and Mapping Information
 
@@ -69,9 +73,11 @@ Alias: permission
 <details>
 ```yaml
 name: permission
-description: Action type that this role may perform.
+description: A Permission assigned to a Role.
 title: permission
 from_schema: https://w3id.org/ramo/
+see_also:
+- https://rdfs.org/sioc/access
 rank: 1000
 slot_uri: sioca:has_permission
 alias: permission

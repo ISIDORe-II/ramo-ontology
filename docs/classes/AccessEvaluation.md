@@ -173,7 +173,7 @@ URI: [ramo:AccessEvaluation](https://w3id.org/ramo/AccessEvaluation)
 | [rationale](../slots/rationale.md) | 0..1 <br/> [String](../types/String.md) | The reason given for a recorded conclusion or decision | direct |
 | [basedOnEvaluation](../slots/basedOnEvaluation.md) | * <br/> [AccessEvaluation](../classes/AccessEvaluation.md) | Earlier, separately retained evaluations used to reach this conclusion | direct |
 | [conclusionMethod](../slots/conclusionMethod.md) | 0..1 <br/> [Concept](../classes/Concept.md) | How a collective conclusion was reached, such as consensus, majority vote or ... | direct |
-| [dateIssued](../slots/dateIssued.md) | 0..1 <br/> [Datetime](../types/Datetime.md) | Date and time when the record was formally issued | direct |
+| [dateIssued](../slots/dateIssued.md) | 0..1 <br/> [Datetime](../types/Datetime.md) | Date of formal issuance of the resource | direct |
 | [criterionAssessment](../slots/criterionAssessment.md) | * <br/> [CriterionAssessment](../classes/CriterionAssessment.md) | A result recorded for one assessment criterion | direct |
 | [consideredVersion](../slots/consideredVersion.md) | 0..1 <br/> [Revision](../classes/Revision.md) | The specific revision taken into account when preparing this record | direct |
 | [attachment](../slots/attachment.md) | * <br/> [File](../classes/File.md) | File attached to this record | direct |
@@ -571,9 +571,11 @@ attributes:
     multivalued: false
   dateIssued:
     name: dateIssued
-    description: Date and time when the record was formally issued.
+    description: Date of formal issuance of the resource.
     title: date issued
     from_schema: https://w3id.org/ramo/
+    see_also:
+    - https://www.dublincore.org/specifications/dublin-core/dcmi-terms/dublin_core_terms.ttl
     rank: 1000
     slot_uri: dct:issued
     alias: dateIssued

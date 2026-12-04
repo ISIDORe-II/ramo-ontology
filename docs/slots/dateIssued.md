@@ -3,7 +3,7 @@
 # Slot: date issued (dateIssued) 
 
 
-_Date and time when the record was formally issued._
+_Date of formal issuance of the resource._
 
 
 
@@ -39,6 +39,10 @@ Alias: dateIssued
 
 
 
+## See Also
+
+* [https://www.dublincore.org/specifications/dublin-core/dcmi-terms/dublin_core_terms.ttl](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/dublin_core_terms.ttl)
+
 ## Identifier and Mapping Information
 
 
@@ -70,9 +74,11 @@ Alias: dateIssued
 <details>
 ```yaml
 name: dateIssued
-description: Date and time when the record was formally issued.
+description: Date of formal issuance of the resource.
 title: date issued
 from_schema: https://w3id.org/ramo/
+see_also:
+- https://www.dublincore.org/specifications/dublin-core/dcmi-terms/dublin_core_terms.ttl
 rank: 1000
 slot_uri: dct:issued
 alias: dateIssued

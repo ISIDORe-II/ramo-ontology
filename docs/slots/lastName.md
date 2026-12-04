@@ -22,7 +22,7 @@ Alias: lastName
 
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
-| [Person](../classes/Person.md) | The person who holds an account or acts in a case |  yes  |
+| [Person](../classes/Person.md) | A person |  yes  |
 
 
 
@@ -37,6 +37,10 @@ Alias: lastName
 
 
 
+
+## See Also
+
+* [https://xmlns.com/foaf/spec/index.rdf](https://xmlns.com/foaf/spec/index.rdf)
 
 ## Identifier and Mapping Information
 
@@ -72,6 +76,8 @@ name: lastName
 description: The last name of a person.
 title: last name
 from_schema: https://w3id.org/ramo/
+see_also:
+- https://xmlns.com/foaf/spec/index.rdf
 rank: 1000
 slot_uri: foaf:lastName
 alias: lastName

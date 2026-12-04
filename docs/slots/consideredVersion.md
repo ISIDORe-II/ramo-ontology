@@ -26,7 +26,7 @@ Alias: consideredVersion
 | [AccessEvaluation](../classes/AccessEvaluation.md) | An individual or collective assessment of the possibilities or conditions of ... |  yes  |
 | [FundingDecision](../classes/FundingDecision.md) | A formal decision on whether financial support is awarded for the scope conce... |  yes  |
 | [AccessDecision](../classes/AccessDecision.md) | A formal decision on whether access is granted for the request or items conce... |  yes  |
-| [Quotation](../classes/Quotation.md) | A quotation for goods or services |  yes  |
+| [Quotation](../classes/Quotation.md) | A formal statement of promise (usually provided in response to a request for ... |  yes  |
 
 
 

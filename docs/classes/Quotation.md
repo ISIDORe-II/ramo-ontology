@@ -3,7 +3,7 @@
 # Class: Quotation (Quotation) 
 
 
-_A quotation for goods or services._
+_A formal statement of promise (usually provided in response to a request for quotation) by potential supplier to supply goods or services at specified prices and within a specified period. Acceptance of the quotation by the buyer constitutes an agreement binding on both parties._
 
 
 
@@ -96,9 +96,9 @@ URI: [frapo:Quotation](http://purl.org/cerif/frapo/Quotation)
 | [requestedItem](../slots/requestedItem.md) | 1..* <br/> [RequestedItem](../classes/RequestedItem.md) | A requested line item included in or covered by the record | direct |
 | [estimatedCostLine](../slots/estimatedCostLine.md) | 1..* <br/> [CostComponent](../classes/CostComponent.md) | An itemised estimate identifying the charge and what it covers | direct |
 | [consideredVersion](../slots/consideredVersion.md) | 0..1 <br/> [Revision](../classes/Revision.md) | The specific revision taken into account when preparing this record | direct |
-| [currency](../slots/currency.md) | 0..1 <br/> [String](../types/String.md) | Currency used for monetary amounts on this record, expressed as a three-lette... | direct |
+| [currency](../slots/currency.md) | 0..1 <br/> [String](../types/String.md) | The three-letter currency code used to identify a currency, as defined by ISO... | direct |
 | [identifier](../slots/identifier.md) | 1 <br/> [String](../types/String.md) | An unambiguous reference to the resource within a given context | direct |
-| [version](../slots/version.md) | 1 <br/> [String](../types/String.md) | A name or identifier distinguishing a particular version of a resource | direct |
+| [version](../slots/version.md) | 1 <br/> [String](../types/String.md) | The version indicator (name or identifier) of a resource | direct |
 | [issuer](../slots/issuer.md) | 1 <br/> [Agent](../classes/Agent.md) | Agent responsible for issuing the record | direct |
 | [validityPeriod](../slots/validityPeriod.md) | 0..1 <br/> [Interval](../classes/Interval.md) | The interval during which the resource is valid | direct |
 | [revisionHistory](../slots/revisionHistory.md) | * <br/> [Revision](../classes/Revision.md) | A recorded revision from which an earlier state of the resource can be retrie... | direct |
@@ -117,6 +117,10 @@ URI: [frapo:Quotation](http://purl.org/cerif/frapo/Quotation)
 
 
 
+
+## See Also
+
+* [https://raw.githubusercontent.com/SPAROntologies/frapo/66bc66793f9db45eb1e9326e0ad539aecbbfe398/docs/current/frapo.ttl](https://raw.githubusercontent.com/SPAROntologies/frapo/66bc66793f9db45eb1e9326e0ad539aecbbfe398/docs/current/frapo.ttl)
 
 ## Identifier and Mapping Information
 
@@ -156,9 +160,14 @@ URI: [frapo:Quotation](http://purl.org/cerif/frapo/Quotation)
 <details>
 ```yaml
 name: Quotation
-description: A quotation for goods or services.
+description: A formal statement of promise (usually provided in response to a request
+  for quotation) by potential supplier to supply goods or services at specified prices
+  and within a specified period. Acceptance of the quotation by the buyer constitutes
+  an agreement binding on both parties.
 title: Quotation
 from_schema: https://w3id.org/ramo/
+see_also:
+- https://raw.githubusercontent.com/SPAROntologies/frapo/66bc66793f9db45eb1e9326e0ad539aecbbfe398/docs/current/frapo.ttl
 slots:
 - requestedItem
 - estimatedCostLine
@@ -226,9 +235,14 @@ class_uri: frapo:Quotation
 <details>
 ```yaml
 name: Quotation
-description: A quotation for goods or services.
+description: A formal statement of promise (usually provided in response to a request
+  for quotation) by potential supplier to supply goods or services at specified prices
+  and within a specified period. Acceptance of the quotation by the buyer constitutes
+  an agreement binding on both parties.
 title: Quotation
 from_schema: https://w3id.org/ramo/
+see_also:
+- https://raw.githubusercontent.com/SPAROntologies/frapo/66bc66793f9db45eb1e9326e0ad539aecbbfe398/docs/current/frapo.ttl
 slot_usage:
   requestedItem:
     name: requestedItem
@@ -326,10 +340,12 @@ attributes:
     multivalued: false
   currency:
     name: currency
-    description: Currency used for monetary amounts on this record, expressed as a
-      three-letter ISO 4217 code.
+    description: The three-letter currency code used to identify a currency, as defined
+      by ISO 4217 (e.g. EUR or GBP).
     title: currency
     from_schema: https://w3id.org/ramo/
+    see_also:
+    - https://raw.githubusercontent.com/SPAROntologies/frapo/66bc66793f9db45eb1e9326e0ad539aecbbfe398/docs/current/frapo.ttl
     rank: 1000
     slot_uri: frapo:hasCurrencyCode
     ifabsent: string(EUR)
@@ -349,6 +365,8 @@ attributes:
     description: An unambiguous reference to the resource within a given context.
     title: identifier
     from_schema: https://w3id.org/ramo/
+    see_also:
+    - https://www.dublincore.org/specifications/dublin-core/dcmi-terms/dublin_core_terms.ttl
     rank: 1000
     slot_uri: dct:identifier
     alias: identifier
@@ -363,9 +381,11 @@ attributes:
     multivalued: false
   version:
     name: version
-    description: A name or identifier distinguishing a particular version of a resource.
+    description: The version indicator (name or identifier) of a resource.
     title: version
     from_schema: https://w3id.org/ramo/
+    see_also:
+    - https://www.w3.org/ns/dcat3.ttl
     rank: 1000
     slot_uri: dcat:version
     alias: version

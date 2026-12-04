@@ -3,7 +3,7 @@
 # Class: Concept (Concept) 
 
 
-_An identified term from a controlled vocabulary._
+_An idea or notion; a unit of thought._
 
 
 
@@ -68,6 +68,10 @@ URI: [skos:Concept](http://www.w3.org/2004/02/skos/core#Concept)
 
 
 
+## See Also
+
+* [https://www.w3.org/2009/08/skos-reference/skos.rdf](https://www.w3.org/2009/08/skos-reference/skos.rdf)
+
 ## Identifier and Mapping Information
 
 
@@ -106,9 +110,11 @@ URI: [skos:Concept](http://www.w3.org/2004/02/skos/core#Concept)
 <details>
 ```yaml
 name: Concept
-description: An identified term from a controlled vocabulary.
+description: An idea or notion; a unit of thought.
 title: Concept
 from_schema: https://w3id.org/ramo/
+see_also:
+- https://www.w3.org/2009/08/skos-reference/skos.rdf
 class_uri: skos:Concept
 
 ```
@@ -119,9 +125,11 @@ class_uri: skos:Concept
 <details>
 ```yaml
 name: Concept
-description: An identified term from a controlled vocabulary.
+description: An idea or notion; a unit of thought.
 title: Concept
 from_schema: https://w3id.org/ramo/
+see_also:
+- https://www.w3.org/2009/08/skos-reference/skos.rdf
 class_uri: skos:Concept
 
 ```

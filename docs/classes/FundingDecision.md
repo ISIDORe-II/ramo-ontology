@@ -120,12 +120,12 @@ URI: [ramo:FundingDecision](https://w3id.org/ramo/FundingDecision)
 | [amountAwarded](../slots/amountAwarded.md) | 0..1 <br/> [Decimal](../types/Decimal.md) | Amount awarded if known, distinct from the amount invoiced or paid | direct |
 | [externalApprovalReference](../slots/externalApprovalReference.md) | 0..1 <br/> [String](../types/String.md) | Reference assigned by an external funder or decision issuer | direct |
 | [referenceIssuer](../slots/referenceIssuer.md) | 0..1 <br/> [Agent](../classes/Agent.md) | Who issued the external approval reference; not necessarily the infrastructur... | direct |
-| [dateIssued](../slots/dateIssued.md) | 0..1 <br/> [Datetime](../types/Datetime.md) | Date and time when the record was formally issued | direct |
+| [dateIssued](../slots/dateIssued.md) | 0..1 <br/> [Datetime](../types/Datetime.md) | Date of formal issuance of the resource | direct |
 | [informedByEvaluation](../slots/informedByEvaluation.md) | * <br/> [AccessEvaluation](../classes/AccessEvaluation.md) | Evaluation taken into account in reaching this decision | direct |
 | [rationale](../slots/rationale.md) | 0..1 <br/> [String](../types/String.md) | The reason given for a recorded conclusion or decision | direct |
 | [basedOnDecision](../slots/basedOnDecision.md) | * <br/> [Decision](../classes/Decision.md) | Earlier decision taken into account | direct |
 | [consideredVersion](../slots/consideredVersion.md) | 0..1 <br/> [Revision](../classes/Revision.md) | The specific revision taken into account when preparing this record | direct |
-| [currency](../slots/currency.md) | 0..1 <br/> [String](../types/String.md) | Currency used for monetary amounts on this record, expressed as a three-lette... | direct |
+| [currency](../slots/currency.md) | 0..1 <br/> [String](../types/String.md) | The three-letter currency code used to identify a currency, as defined by ISO... | direct |
 
 
 
@@ -424,9 +424,11 @@ attributes:
     multivalued: false
   dateIssued:
     name: dateIssued
-    description: Date and time when the record was formally issued.
+    description: Date of formal issuance of the resource.
     title: date issued
     from_schema: https://w3id.org/ramo/
+    see_also:
+    - https://www.dublincore.org/specifications/dublin-core/dcmi-terms/dublin_core_terms.ttl
     rank: 1000
     slot_uri: dct:issued
     alias: dateIssued
@@ -507,10 +509,12 @@ attributes:
     multivalued: false
   currency:
     name: currency
-    description: Currency used for monetary amounts on this record, expressed as a
-      three-letter ISO 4217 code.
+    description: The three-letter currency code used to identify a currency, as defined
+      by ISO 4217 (e.g. EUR or GBP).
     title: currency
     from_schema: https://w3id.org/ramo/
+    see_also:
+    - https://raw.githubusercontent.com/SPAROntologies/frapo/66bc66793f9db45eb1e9326e0ad539aecbbfe398/docs/current/frapo.ttl
     rank: 1000
     slot_uri: frapo:hasCurrencyCode
     ifabsent: string(EUR)

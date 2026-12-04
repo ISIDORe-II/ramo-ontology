@@ -38,6 +38,10 @@ Alias: hasEnd
 
 
 
+## See Also
+
+* [https://www.w3.org/2006/time.ttl](https://www.w3.org/2006/time.ttl)
+
 ## Identifier and Mapping Information
 
 
@@ -72,6 +76,8 @@ name: hasEnd
 description: End of a temporal entity.
 title: has end
 from_schema: https://w3id.org/ramo/
+see_also:
+- https://www.w3.org/2006/time.ttl
 rank: 1000
 slot_uri: time:hasEnd
 alias: hasEnd

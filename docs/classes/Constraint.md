@@ -3,7 +3,7 @@
 # Class: Constraint (Constraint) 
 
 
-_A constraint on an information concept._
+_Limitation applied to an Information Concept._
 
 
 
@@ -41,6 +41,10 @@ URI: [cv:Constraint](http://data.europa.eu/m8g/Constraint)
 
 
 
+
+## See Also
+
+* [https://raw.githubusercontent.com/SEMICeu/CCCEV/5c89a40598f574e4e0c62b54c6c71b02c536de4f/releases/2.2.0/voc/cccev-ap.ttl](https://raw.githubusercontent.com/SEMICeu/CCCEV/5c89a40598f574e4e0c62b54c6c71b02c536de4f/releases/2.2.0/voc/cccev-ap.ttl)
 
 ## Identifier and Mapping Information
 
@@ -80,9 +84,11 @@ URI: [cv:Constraint](http://data.europa.eu/m8g/Constraint)
 <details>
 ```yaml
 name: Constraint
-description: A constraint on an information concept.
+description: Limitation applied to an Information Concept.
 title: Constraint
 from_schema: https://w3id.org/ramo/
+see_also:
+- https://raw.githubusercontent.com/SEMICeu/CCCEV/5c89a40598f574e4e0c62b54c6c71b02c536de4f/releases/2.2.0/voc/cccev-ap.ttl
 class_uri: cv:Constraint
 
 ```
@@ -93,9 +99,11 @@ class_uri: cv:Constraint
 <details>
 ```yaml
 name: Constraint
-description: A constraint on an information concept.
+description: Limitation applied to an Information Concept.
 title: Constraint
 from_schema: https://w3id.org/ramo/
+see_also:
+- https://raw.githubusercontent.com/SEMICeu/CCCEV/5c89a40598f574e4e0c62b54c6c71b02c536de4f/releases/2.2.0/voc/cccev-ap.ttl
 class_uri: cv:Constraint
 
 ```

@@ -75,7 +75,7 @@ URI: [ramo:CostComponent](https://w3id.org/ramo/CostComponent)
 | [scope](../slots/scope.md) | * <br/> [Thing](../classes/Thing.md) | The resource or resources to which the subject applies | direct |
 | [amount](../slots/amount.md) | 0..1 <br/> [Decimal](../types/Decimal.md) | Monetary amount for this cost component on the stated cost basis | direct |
 | [costBasis](../slots/costBasis.md) | 0..1 <br/> [Concept](../classes/Concept.md) | For example estimated, quoted, invoiced, paid or borne by the provider; do no... | direct |
-| [currency](../slots/currency.md) | 0..1 <br/> [String](../types/String.md) | Currency used for monetary amounts on this record, expressed as a three-lette... | direct |
+| [currency](../slots/currency.md) | 0..1 <br/> [String](../types/String.md) | The three-letter currency code used to identify a currency, as defined by ISO... | direct |
 
 
 
@@ -277,10 +277,12 @@ attributes:
     multivalued: false
   currency:
     name: currency
-    description: Currency used for monetary amounts on this record, expressed as a
-      three-letter ISO 4217 code.
+    description: The three-letter currency code used to identify a currency, as defined
+      by ISO 4217 (e.g. EUR or GBP).
     title: currency
     from_schema: https://w3id.org/ramo/
+    see_also:
+    - https://raw.githubusercontent.com/SPAROntologies/frapo/66bc66793f9db45eb1e9326e0ad539aecbbfe398/docs/current/frapo.ttl
     rank: 1000
     slot_uri: frapo:hasCurrencyCode
     ifabsent: string(EUR)

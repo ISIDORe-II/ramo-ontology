@@ -7,7 +7,7 @@ function sheet_() {
   return b;
 }
 function onOpen() {
-  sheet_();SpreadsheetApp.getUi().createMenu('RAMO').addItem('Apply reviewed alpha fields','applyRamoAlpha').addItem('Update requested resource wording','updateResourceWording').addItem('Sync to staging','openRamoStaging').addToUi();
+  sheet_();SpreadsheetApp.getUi().createMenu('RAMO').addItem('Apply reviewed alpha fields','applyRamoAlpha').addItem('Update resource wording and external terms','updateExternalTerms').addItem('Sync to staging','openRamoStaging').addToUi();
 }
 function updateResourceWording() {
   const s=sheet_().getSheetByName('CompleteList'), rows=s.getDataRange().getDisplayValues();

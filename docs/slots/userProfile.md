@@ -22,7 +22,7 @@ Alias: userProfile
 
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
-| [UserAccount](../classes/UserAccount.md) | A SIOC user account |  yes  |
+| [UserAccount](../classes/UserAccount.md) | A user account in an online community site |  yes  |
 
 
 

@@ -3,7 +3,7 @@
 # Slot: issue date (issueDate) 
 
 
-_Date on which the document was formally issued._
+_Date of formal issuance of the resource._
 
 
 
@@ -22,7 +22,7 @@ Alias: issueDate
 
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
-| [Invoice](../classes/Invoice.md) | An invoice for goods or services |  yes  |
+| [Invoice](../classes/Invoice.md) | An invoice for payment of goods or services |  yes  |
 
 
 
@@ -37,6 +37,10 @@ Alias: issueDate
 
 
 
+
+## See Also
+
+* [https://www.dublincore.org/specifications/dublin-core/dcmi-terms/dublin_core_terms.ttl](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/dublin_core_terms.ttl)
 
 ## Identifier and Mapping Information
 
@@ -69,9 +73,11 @@ Alias: issueDate
 <details>
 ```yaml
 name: issueDate
-description: Date on which the document was formally issued.
+description: Date of formal issuance of the resource.
 title: issue date
 from_schema: https://w3id.org/ramo/
+see_also:
+- https://www.dublincore.org/specifications/dublin-core/dcmi-terms/dublin_core_terms.ttl
 rank: 1000
 slot_uri: dct:issued
 alias: issueDate

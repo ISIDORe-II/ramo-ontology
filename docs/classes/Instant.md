@@ -3,7 +3,7 @@
 # Class: Time instant (Instant) 
 
 
-_A temporal entity with zero extent or duration._
+_A temporal entity with zero extent or duration_
 
 
 
@@ -37,8 +37,8 @@ URI: [time:Instant](http://www.w3.org/2006/time#Instant)
 
 | Name | Cardinality and Range | Description | Inheritance |
 | ---  | --- | --- | --- |
-| [inXSDDate](../slots/inXSDDate.md) | 0..1 <br/> [Date](../types/Date.md) | Position of an instant expressed as a date | direct |
-| [inXSDDateTimeStamp](../slots/inXSDDateTimeStamp.md) | 0..1 <br/> [TimestampWithOffset](../types/TimestampWithOffset.md) | Position of an instant expressed as a timestamp with a timezone | direct |
+| [inXSDDate](../slots/inXSDDate.md) | 0..1 <br/> [Date](../types/Date.md) | Position of an instant, expressed using xsd:date | direct |
+| [inXSDDateTimeStamp](../slots/inXSDDateTimeStamp.md) | 0..1 <br/> [TimestampWithOffset](../types/TimestampWithOffset.md) | Position of an instant, expressed using xsd:dateTimeStamp | direct |
 
 
 
@@ -55,6 +55,10 @@ URI: [time:Instant](http://www.w3.org/2006/time#Instant)
 
 
 
+
+## See Also
+
+* [https://www.w3.org/2006/time.ttl](https://www.w3.org/2006/time.ttl)
 
 ## Identifier and Mapping Information
 
@@ -94,9 +98,11 @@ URI: [time:Instant](http://www.w3.org/2006/time#Instant)
 <details>
 ```yaml
 name: Instant
-description: A temporal entity with zero extent or duration.
+description: A temporal entity with zero extent or duration
 title: Time instant
 from_schema: https://w3id.org/ramo/
+see_also:
+- https://www.w3.org/2006/time.ttl
 slots:
 - inXSDDate
 - inXSDDateTimeStamp
@@ -121,9 +127,11 @@ class_uri: time:Instant
 <details>
 ```yaml
 name: Instant
-description: A temporal entity with zero extent or duration.
+description: A temporal entity with zero extent or duration
 title: Time instant
 from_schema: https://w3id.org/ramo/
+see_also:
+- https://www.w3.org/2006/time.ttl
 slot_usage:
   inXSDDate:
     name: inXSDDate
@@ -138,9 +146,11 @@ slot_usage:
 attributes:
   inXSDDate:
     name: inXSDDate
-    description: Position of an instant expressed as a date.
+    description: Position of an instant, expressed using xsd:date
     title: in XSD date
     from_schema: https://w3id.org/ramo/
+    see_also:
+    - https://www.w3.org/2006/time.ttl
     rank: 1000
     slot_uri: time:inXSDDate
     alias: inXSDDate
@@ -152,9 +162,11 @@ attributes:
     multivalued: false
   inXSDDateTimeStamp:
     name: inXSDDateTimeStamp
-    description: Position of an instant expressed as a timestamp with a timezone.
+    description: Position of an instant, expressed using xsd:dateTimeStamp
     title: in XSD date-time-stamp
     from_schema: https://w3id.org/ramo/
+    see_also:
+    - https://www.w3.org/2006/time.ttl
     rank: 1000
     slot_uri: time:inXSDDateTimeStamp
     alias: inXSDDateTimeStamp

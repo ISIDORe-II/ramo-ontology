@@ -3,7 +3,7 @@
 # Class: Evidence (Evidence) 
 
 
-_Evidence used to substantiate whether a requirement is met._
+_Proof that a Requirement is met._
 
 
 
@@ -49,6 +49,10 @@ URI: [cv:Evidence](http://data.europa.eu/m8g/Evidence)
 
 
 
+## See Also
+
+* [https://raw.githubusercontent.com/SEMICeu/CCCEV/5c89a40598f574e4e0c62b54c6c71b02c536de4f/releases/2.2.0/voc/cccev-ap.ttl](https://raw.githubusercontent.com/SEMICeu/CCCEV/5c89a40598f574e4e0c62b54c6c71b02c536de4f/releases/2.2.0/voc/cccev-ap.ttl)
+
 ## Identifier and Mapping Information
 
 
@@ -87,9 +91,11 @@ URI: [cv:Evidence](http://data.europa.eu/m8g/Evidence)
 <details>
 ```yaml
 name: Evidence
-description: Evidence used to substantiate whether a requirement is met.
+description: Proof that a Requirement is met.
 title: Evidence
 from_schema: https://w3id.org/ramo/
+see_also:
+- https://raw.githubusercontent.com/SEMICeu/CCCEV/5c89a40598f574e4e0c62b54c6c71b02c536de4f/releases/2.2.0/voc/cccev-ap.ttl
 class_uri: cv:Evidence
 
 ```
@@ -100,9 +106,11 @@ class_uri: cv:Evidence
 <details>
 ```yaml
 name: Evidence
-description: Evidence used to substantiate whether a requirement is met.
+description: Proof that a Requirement is met.
 title: Evidence
 from_schema: https://w3id.org/ramo/
+see_also:
+- https://raw.githubusercontent.com/SEMICeu/CCCEV/5c89a40598f574e4e0c62b54c6c71b02c536de4f/releases/2.2.0/voc/cccev-ap.ttl
 class_uri: cv:Evidence
 
 ```

@@ -159,7 +159,7 @@ URI: [ramo:RequestedItem](https://w3id.org/ramo/RequestedItem)
 | [costComponent](../slots/costComponent.md) | * <br/> [CostComponent](../classes/CostComponent.md) | A separately identified charge associated with the resource or activity | direct |
 | [fundedAmount](../slots/fundedAmount.md) | 0..1 <br/> [Decimal](../types/Decimal.md) | Amount of agreed funding applied to the whole line, in the same currency as t... | direct |
 | [amountPayable](../slots/amountPayable.md) | 0..1 <br/> [Decimal](../types/Decimal.md) | Amount the user is expected to pay for the line after funding, where recorded | direct |
-| [currency](../slots/currency.md) | 0..1 <br/> [String](../types/String.md) | Currency used for monetary amounts on this record, expressed as a three-lette... | direct |
+| [currency](../slots/currency.md) | 0..1 <br/> [String](../types/String.md) | The three-letter currency code used to identify a currency, as defined by ISO... | direct |
 | [specificNeed](../slots/specificNeed.md) | * <br/> [String](../types/String.md) | A need or adaptation expressed for the resource or activity concerned | direct |
 | [requestSpecificRequirement](../slots/requestSpecificRequirement.md) | * <br/> [InformationRequirement](../classes/InformationRequirement.md) | A structured information requirement for this requested item | direct |
 | [offerDescriptionAtSubmission](../slots/offerDescriptionAtSubmission.md) | 0..1 <br/> [String](../types/String.md) | Complete description of the offer as submitted, held with the request | direct |
@@ -716,10 +716,12 @@ attributes:
     multivalued: false
   currency:
     name: currency
-    description: Currency used for monetary amounts on this record, expressed as a
-      three-letter ISO 4217 code.
+    description: The three-letter currency code used to identify a currency, as defined
+      by ISO 4217 (e.g. EUR or GBP).
     title: currency
     from_schema: https://w3id.org/ramo/
+    see_also:
+    - https://raw.githubusercontent.com/SPAROntologies/frapo/66bc66793f9db45eb1e9326e0ad539aecbbfe398/docs/current/frapo.ttl
     rank: 1000
     slot_uri: frapo:hasCurrencyCode
     ifabsent: string(EUR)

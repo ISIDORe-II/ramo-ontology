@@ -3,7 +3,7 @@
 # Slot: previous version (previousVersion) 
 
 
-_The preceding version of the same resource in a revision sequence._
+_The previous version of a resource in a lineage [PAV]._
 
 
 
@@ -38,6 +38,10 @@ Alias: previousVersion
 
 
 
+## See Also
+
+* [https://www.w3.org/ns/dcat3.ttl](https://www.w3.org/ns/dcat3.ttl)
+
 ## Identifier and Mapping Information
 
 
@@ -69,9 +73,11 @@ Alias: previousVersion
 <details>
 ```yaml
 name: previousVersion
-description: The preceding version of the same resource in a revision sequence.
+description: The previous version of a resource in a lineage [PAV].
 title: previous version
 from_schema: https://w3id.org/ramo/
+see_also:
+- https://www.w3.org/ns/dcat3.ttl
 rank: 1000
 slot_uri: dcat:previousVersion
 alias: previousVersion

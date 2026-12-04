@@ -3,7 +3,7 @@
 # Slot: in XSD date-time-stamp (inXSDDateTimeStamp) 
 
 
-_Position of an instant expressed as a timestamp with a timezone._
+_Position of an instant, expressed using xsd:dateTimeStamp_
 
 
 
@@ -38,6 +38,10 @@ Alias: inXSDDateTimeStamp
 
 
 
+## See Also
+
+* [https://www.w3.org/2006/time.ttl](https://www.w3.org/2006/time.ttl)
+
 ## Identifier and Mapping Information
 
 
@@ -69,9 +73,11 @@ Alias: inXSDDateTimeStamp
 <details>
 ```yaml
 name: inXSDDateTimeStamp
-description: Position of an instant expressed as a timestamp with a timezone.
+description: Position of an instant, expressed using xsd:dateTimeStamp
 title: in XSD date-time-stamp
 from_schema: https://w3id.org/ramo/
+see_also:
+- https://www.w3.org/2006/time.ttl
 rank: 1000
 slot_uri: time:inXSDDateTimeStamp
 alias: inXSDDateTimeStamp

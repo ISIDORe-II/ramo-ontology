@@ -22,10 +22,10 @@ Alias: identifier
 
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
-| [Quotation](../classes/Quotation.md) | A quotation for goods or services |  yes  |
+| [Quotation](../classes/Quotation.md) | A formal statement of promise (usually provided in response to a request for ... |  yes  |
 | [EvaluationPanel](../classes/EvaluationPanel.md) | An identified group of people that assesses a matter collectively |  yes  |
 | [AccessRequest](../classes/AccessRequest.md) | A request for access to one or more resources |  yes  |
-| [Invoice](../classes/Invoice.md) | An invoice for goods or services |  yes  |
+| [Invoice](../classes/Invoice.md) | An invoice for payment of goods or services |  yes  |
 
 
 
@@ -40,6 +40,10 @@ Alias: identifier
 
 
 
+
+## See Also
+
+* [https://www.dublincore.org/specifications/dublin-core/dcmi-terms/dublin_core_terms.ttl](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/dublin_core_terms.ttl)
 
 ## Identifier and Mapping Information
 
@@ -75,6 +79,8 @@ name: identifier
 description: An unambiguous reference to the resource within a given context.
 title: identifier
 from_schema: https://w3id.org/ramo/
+see_also:
+- https://www.dublincore.org/specifications/dublin-core/dcmi-terms/dublin_core_terms.ttl
 rank: 1000
 slot_uri: dct:identifier
 alias: identifier

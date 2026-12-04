@@ -298,7 +298,11 @@
             sh:path dcat:version ] ;
     sh:targetClass ramo:Agreement .
 
-<https://w3id.org/ramo/shapes/AlternateName> a sh:NodeShape .
+<https://w3id.org/ramo/shapes/AlternateName> a sh:NodeShape ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path dct:title ] .
 
 <https://w3id.org/ramo/shapes/Concept> a sh:NodeShape .
 
@@ -338,7 +342,11 @@
             sh:path ramo:numericResult ] ;
     sh:targetClass ramo:CriterionAssessment .
 
-<https://w3id.org/ramo/shapes/Doi> a sh:NodeShape .
+<https://w3id.org/ramo/shapes/Doi> a sh:NodeShape ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path dct:title ] .
 
 <https://w3id.org/ramo/shapes/EvaluationPanel> a sh:NodeShape ;
     sh:node <https://w3id.org/ramo/shapes/Thing> ;
@@ -356,8 +364,6 @@
     sh:targetClass ramo:EvaluationPanel .
 
 <https://w3id.org/ramo/shapes/Evidence> a sh:NodeShape .
-
-<https://w3id.org/ramo/shapes/ExternalRelatedReference> a sh:NodeShape .
 
 <https://w3id.org/ramo/shapes/FundingDecision> a sh:NodeShape ;
     sh:node <https://w3id.org/ramo/shapes/Decision> ;
@@ -398,7 +404,23 @@
             sh:path ramo:scope ] ;
     sh:targetClass ramo:FundingDecision .
 
-<https://w3id.org/ramo/shapes/FundingSource> a sh:NodeShape .
+<https://w3id.org/ramo/shapes/FundingSource> a sh:NodeShape ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path dct:description ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path evorao:eligibilityCriteria ],
+        [ sh:class foaf:Organization ;
+            sh:maxCount 1 ;
+            sh:path evorao:funder ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path evorao:grantNumber ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path dct:title ] .
 
 <https://w3id.org/ramo/shapes/InformationRequirement> a sh:NodeShape .
 
@@ -436,6 +458,7 @@
         [ sh:nodeKind sh:IRI ;
             sh:path ramo:externalReferenceIRI ],
         [ sh:class evorao:ExternalRelatedReference ;
+            sh:node <https://w3id.org/ramo/shapes/ExternalRelatedReference> ;
             sh:path ramo:externalReferenceRecord ],
         [ sh:class evorao:File ;
             sh:node <https://w3id.org/ramo/shapes/File> ;
@@ -614,6 +637,24 @@
             sh:path ramo:scientificBackground ] ;
     sh:targetClass ramo:UserProfile .
 
+<https://w3id.org/ramo/shapes/ExternalRelatedReference> a sh:NodeShape ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path evorao:reference ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path evorao:referenceLabel ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path evorao:referenceProviderName ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path evorao:referenceProviderPrefix ] .
+
 <https://w3id.org/ramo/shapes/Invoice> a sh:NodeShape ;
     sh:property [ sh:minCount 1 ;
             sh:nodeKind sh:BlankNodeOrIRI ;
@@ -777,7 +818,22 @@
             sh:path ramo:userProfile ] .
 
 <https://w3id.org/ramo/shapes/File> a sh:NodeShape ;
-    sh:property [ sh:class foaf:Agent ;
+    sh:property [ sh:datatype xsd:anyURI ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path evorao:contentUrl ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path dct:description ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path evorao:format ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path foaf:name ],
+        [ sh:class foaf:Agent ;
             sh:path ramo:qualificationHolder ] .
 
 <https://w3id.org/ramo/shapes/Thing> a sh:NodeShape .

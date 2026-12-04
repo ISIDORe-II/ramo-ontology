@@ -3,7 +3,7 @@
 # Slot: criterion (criterion) 
 
 
-_Reference to the question or rule being assessed._
+_See the official CAV definition at the source linked below._
 
 
 
@@ -38,6 +38,10 @@ Alias: criterion
 
 
 
+## See Also
+
+* [https://github.com/isa-camss/CAV/blob/2e7b05d3f64342800fe79938202dff5d92dd4f67/cav_tbox.ttl#L59-L65](https://github.com/isa-camss/CAV/blob/2e7b05d3f64342800fe79938202dff5d92dd4f67/cav_tbox.ttl#L59-L65)
+
 ## Identifier and Mapping Information
 
 
@@ -69,9 +73,11 @@ Alias: criterion
 <details>
 ```yaml
 name: criterion
-description: Reference to the question or rule being assessed.
+description: See the official CAV definition at the source linked below.
 title: criterion
 from_schema: https://w3id.org/ramo/
+see_also:
+- https://github.com/isa-camss/CAV/blob/2e7b05d3f64342800fe79938202dff5d92dd4f67/cav_tbox.ttl#L59-L65
 rank: 1000
 slot_uri: cav:assignedTo
 alias: criterion

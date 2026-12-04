@@ -170,6 +170,8 @@ attributes:
     description: A name given to the resource.
     title: title
     from_schema: https://w3id.org/ramo/
+    see_also:
+    - https://www.dublincore.org/specifications/dublin-core/dcmi-terms/dublin_core_terms.ttl
     rank: 1000
     slot_uri: dct:title
     alias: title
@@ -178,7 +180,10 @@ attributes:
     - ProjectContext
     - Role
     - EvaluationPanel
+    - FundingSource
     - Output
+    - Doi
+    - AlternateName
     range: string
     required: true
     multivalued: false
@@ -201,6 +206,8 @@ attributes:
     description: An unambiguous reference to the resource within a given context.
     title: identifier
     from_schema: https://w3id.org/ramo/
+    see_also:
+    - https://www.dublincore.org/specifications/dublin-core/dcmi-terms/dublin_core_terms.ttl
     rank: 1000
     slot_uri: dct:identifier
     alias: identifier

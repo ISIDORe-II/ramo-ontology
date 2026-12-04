@@ -67,7 +67,7 @@ URI: [ramo:Output](https://w3id.org/ramo/Output)
 | Name | Cardinality and Range | Description | Inheritance |
 | ---  | --- | --- | --- |
 | [title](../slots/title.md) | 0..1 <br/> [String](../types/String.md) | A name given to the resource | direct |
-| [description](../slots/description.md) | 0..1 <br/> [String](../types/String.md) | An account of the nature or content of the resource | direct |
+| [description](../slots/description.md) | 0..1 <br/> [String](../types/String.md) | An account of the resource | direct |
 | [content](../slots/content.md) | 0..1 <br/> [String](../types/String.md) | Content of the result when it can be supplied directly as text | direct |
 | [file](../slots/file.md) | * <br/> [File](../classes/File.md) | File containing or carrying the content described | direct |
 | [externalReferenceIRI](../slots/externalReferenceIRI.md) | * <br/> [ExternalIri](../types/ExternalIri.md) | IRI identifying a delivered result kept elsewhere | direct |
@@ -219,6 +219,8 @@ attributes:
     description: A name given to the resource.
     title: title
     from_schema: https://w3id.org/ramo/
+    see_also:
+    - https://www.dublincore.org/specifications/dublin-core/dcmi-terms/dublin_core_terms.ttl
     rank: 1000
     slot_uri: dct:title
     alias: title
@@ -227,15 +229,20 @@ attributes:
     - ProjectContext
     - Role
     - EvaluationPanel
+    - FundingSource
     - Output
+    - Doi
+    - AlternateName
     range: string
     required: false
     multivalued: false
   description:
     name: description
-    description: An account of the nature or content of the resource.
+    description: An account of the resource.
     title: description
     from_schema: https://w3id.org/ramo/
+    see_also:
+    - https://www.dublincore.org/specifications/dublin-core/dcmi-terms/dublin_core_terms.ttl
     rank: 1000
     slot_uri: dct:description
     alias: description
@@ -243,6 +250,8 @@ attributes:
     domain_of:
     - ProjectContext
     - Permission
+    - FundingSource
+    - File
     - Output
     range: string
     required: false

@@ -3,7 +3,7 @@
 # Slot: modified (modified) 
 
 
-_Date and time when the described resource was modified._
+_Date on which the resource was changed._
 
 
 
@@ -39,6 +39,10 @@ Alias: modified
 
 
 
+## See Also
+
+* [https://www.dublincore.org/specifications/dublin-core/dcmi-terms/dublin_core_terms.ttl](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/dublin_core_terms.ttl)
+
 ## Identifier and Mapping Information
 
 
@@ -70,9 +74,11 @@ Alias: modified
 <details>
 ```yaml
 name: modified
-description: Date and time when the described resource was modified.
+description: Date on which the resource was changed.
 title: modified
 from_schema: https://w3id.org/ramo/
+see_also:
+- https://www.dublincore.org/specifications/dublin-core/dcmi-terms/dublin_core_terms.ttl
 rank: 1000
 slot_uri: dct:modified
 alias: modified

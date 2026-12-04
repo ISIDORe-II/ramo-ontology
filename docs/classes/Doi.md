@@ -3,7 +3,7 @@
 # Class: Doi (Doi) 
 
 
-_Reference to an identified DOI record._
+_A unique string identifier assigned to a digital object, providing a permanent link for reliable citation and access.  The Digital Object Identifier (DOI) is a persistent identifier that is an ISO standard._
 
 
 
@@ -20,6 +20,8 @@ URI: [evorao:Doi](https://w3id.org/evorao/Doi)
  classDiagram
     class Doi
     click Doi href "../Doi"
+      Doi : title
+        
       
 ```
 
@@ -33,6 +35,7 @@ URI: [evorao:Doi](https://w3id.org/evorao/Doi)
 
 | Name | Cardinality and Range | Description | Inheritance |
 | ---  | --- | --- | --- |
+| [title](../slots/title.md) | 1 <br/> [String](../types/String.md) | A name given to the resource | direct |
 
 
 
@@ -49,6 +52,10 @@ URI: [evorao:Doi](https://w3id.org/evorao/Doi)
 
 
 
+
+## See Also
+
+* [https://github.com/EVORA-project/evora-ontology/blob/5a1c6f4a0700581d9d539a29ab3576bed6cd504e/models/evora_schema.yaml](https://github.com/EVORA-project/evora-ontology/blob/5a1c6f4a0700581d9d539a29ab3576bed6cd504e/models/evora_schema.yaml)
 
 ## Identifier and Mapping Information
 
@@ -88,9 +95,21 @@ URI: [evorao:Doi](https://w3id.org/evorao/Doi)
 <details>
 ```yaml
 name: Doi
-description: Reference to an identified DOI record.
+description: A unique string identifier assigned to a digital object, providing a
+  permanent link for reliable citation and access.  The Digital Object Identifier
+  (DOI) is a persistent identifier that is an ISO standard.
 title: Doi
 from_schema: https://w3id.org/ramo/
+see_also:
+- https://github.com/EVORA-project/evora-ontology/blob/5a1c6f4a0700581d9d539a29ab3576bed6cd504e/models/evora_schema.yaml
+slots:
+- title
+slot_usage:
+  title:
+    name: title
+    range: string
+    required: true
+    multivalued: false
 class_uri: evorao:Doi
 
 ```
@@ -101,9 +120,42 @@ class_uri: evorao:Doi
 <details>
 ```yaml
 name: Doi
-description: Reference to an identified DOI record.
+description: A unique string identifier assigned to a digital object, providing a
+  permanent link for reliable citation and access.  The Digital Object Identifier
+  (DOI) is a persistent identifier that is an ISO standard.
 title: Doi
 from_schema: https://w3id.org/ramo/
+see_also:
+- https://github.com/EVORA-project/evora-ontology/blob/5a1c6f4a0700581d9d539a29ab3576bed6cd504e/models/evora_schema.yaml
+slot_usage:
+  title:
+    name: title
+    range: string
+    required: true
+    multivalued: false
+attributes:
+  title:
+    name: title
+    description: A name given to the resource.
+    title: title
+    from_schema: https://w3id.org/ramo/
+    see_also:
+    - https://www.dublincore.org/specifications/dublin-core/dcmi-terms/dublin_core_terms.ttl
+    rank: 1000
+    slot_uri: dct:title
+    alias: title
+    owner: Doi
+    domain_of:
+    - ProjectContext
+    - Role
+    - EvaluationPanel
+    - FundingSource
+    - Output
+    - Doi
+    - AlternateName
+    range: string
+    required: true
+    multivalued: false
 class_uri: evorao:Doi
 
 ```

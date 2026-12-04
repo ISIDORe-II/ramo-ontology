@@ -3,7 +3,7 @@
 # Class: Agent (Agent) 
 
 
-_An agent acting in the recorded context._
+_An agent (eg. person, group, software or physical artifact)._
 
 
 
@@ -57,6 +57,10 @@ URI: [foaf:Agent](http://xmlns.com/foaf/0.1/Agent)
 
 
 
+## See Also
+
+* [https://xmlns.com/foaf/spec/index.rdf](https://xmlns.com/foaf/spec/index.rdf)
+
 ## Identifier and Mapping Information
 
 
@@ -95,9 +99,11 @@ URI: [foaf:Agent](http://xmlns.com/foaf/0.1/Agent)
 <details>
 ```yaml
 name: Agent
-description: An agent acting in the recorded context.
+description: An agent (eg. person, group, software or physical artifact).
 title: Agent
 from_schema: https://w3id.org/ramo/
+see_also:
+- https://xmlns.com/foaf/spec/index.rdf
 class_uri: foaf:Agent
 
 ```
@@ -108,9 +114,11 @@ class_uri: foaf:Agent
 <details>
 ```yaml
 name: Agent
-description: An agent acting in the recorded context.
+description: An agent (eg. person, group, software or physical artifact).
 title: Agent
 from_schema: https://w3id.org/ramo/
+see_also:
+- https://xmlns.com/foaf/spec/index.rdf
 class_uri: foaf:Agent
 
 ```

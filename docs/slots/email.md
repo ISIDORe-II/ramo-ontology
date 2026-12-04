@@ -22,7 +22,7 @@ Alias: email
 
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
-| [UserAccount](../classes/UserAccount.md) | A SIOC user account |  yes  |
+| [UserAccount](../classes/UserAccount.md) | A user account in an online community site |  yes  |
 
 
 
@@ -37,6 +37,10 @@ Alias: email
 
 
 
+
+## See Also
+
+* [https://github.com/EVORA-project/evora-ontology/blob/5a1c6f4a0700581d9d539a29ab3576bed6cd504e/models/evora_schema.yaml](https://github.com/EVORA-project/evora-ontology/blob/5a1c6f4a0700581d9d539a29ab3576bed6cd504e/models/evora_schema.yaml)
 
 ## Identifier and Mapping Information
 
@@ -72,6 +76,8 @@ name: email
 description: The email address.
 title: email
 from_schema: https://w3id.org/ramo/
+see_also:
+- https://github.com/EVORA-project/evora-ontology/blob/5a1c6f4a0700581d9d539a29ab3576bed6cd504e/models/evora_schema.yaml
 rank: 1000
 slot_uri: evorao:email
 alias: email

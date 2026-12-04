@@ -3,7 +3,7 @@
 # Class: Interval (Interval) 
 
 
-_A temporal entity with an extent or duration._
+_A temporal entity with an extent or duration_
 
 
 
@@ -73,6 +73,10 @@ URI: [time:Interval](http://www.w3.org/2006/time#Interval)
 
 
 
+## See Also
+
+* [https://www.w3.org/2006/time.ttl](https://www.w3.org/2006/time.ttl)
+
 ## Identifier and Mapping Information
 
 
@@ -111,9 +115,11 @@ URI: [time:Interval](http://www.w3.org/2006/time#Interval)
 <details>
 ```yaml
 name: Interval
-description: A temporal entity with an extent or duration.
+description: A temporal entity with an extent or duration
 title: Interval
 from_schema: https://w3id.org/ramo/
+see_also:
+- https://www.w3.org/2006/time.ttl
 slots:
 - hasBeginning
 - hasEnd
@@ -138,9 +144,11 @@ class_uri: time:Interval
 <details>
 ```yaml
 name: Interval
-description: A temporal entity with an extent or duration.
+description: A temporal entity with an extent or duration
 title: Interval
 from_schema: https://w3id.org/ramo/
+see_also:
+- https://www.w3.org/2006/time.ttl
 slot_usage:
   hasBeginning:
     name: hasBeginning
@@ -158,6 +166,8 @@ attributes:
     description: Beginning of a temporal entity.
     title: has beginning
     from_schema: https://w3id.org/ramo/
+    see_also:
+    - https://www.w3.org/2006/time.ttl
     rank: 1000
     slot_uri: time:hasBeginning
     alias: hasBeginning
@@ -172,6 +182,8 @@ attributes:
     description: End of a temporal entity.
     title: has end
     from_schema: https://w3id.org/ramo/
+    see_also:
+    - https://www.w3.org/2006/time.ttl
     rank: 1000
     slot_uri: time:hasEnd
     alias: hasEnd

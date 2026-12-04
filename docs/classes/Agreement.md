@@ -157,7 +157,7 @@ URI: [ramo:Agreement](https://w3id.org/ramo/Agreement)
 | [status](../slots/status.md) | 0..1 <br/> [Concept](../classes/Concept.md) | The current operational or administrative state of the resource | direct |
 | [effectiveDate](../slots/effectiveDate.md) | 0..1 <br/> [Date](../types/Date.md) | Date on which the resource takes effect | direct |
 | [agreementPeriod](../slots/agreementPeriod.md) | 0..1 <br/> [Interval](../classes/Interval.md) | Interval during which the agreement applies, if known | direct |
-| [version](../slots/version.md) | 0..1 <br/> [String](../types/String.md) | A name or identifier distinguishing a particular version of a resource | direct |
+| [version](../slots/version.md) | 0..1 <br/> [String](../types/String.md) | The version indicator (name or identifier) of a resource | direct |
 | [revisionHistory](../slots/revisionHistory.md) | * <br/> [Revision](../classes/Revision.md) | A recorded revision from which an earlier state of the resource can be retrie... | direct |
 
 
@@ -575,9 +575,11 @@ attributes:
     multivalued: false
   version:
     name: version
-    description: A name or identifier distinguishing a particular version of a resource.
+    description: The version indicator (name or identifier) of a resource.
     title: version
     from_schema: https://w3id.org/ramo/
+    see_also:
+    - https://www.w3.org/ns/dcat3.ttl
     rank: 1000
     slot_uri: dcat:version
     alias: version

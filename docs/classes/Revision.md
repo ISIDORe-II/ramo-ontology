@@ -73,9 +73,9 @@ URI: [ramo:Revision](https://w3id.org/ramo/Revision)
 
 | Name | Cardinality and Range | Description | Inheritance |
 | ---  | --- | --- | --- |
-| [version](../slots/version.md) | 1 <br/> [String](../types/String.md) | A name or identifier distinguishing a particular version of a resource | direct |
-| [previousVersion](../slots/previousVersion.md) | 0..1 <br/> [Revision](../classes/Revision.md) | The preceding version of the same resource in a revision sequence | direct |
-| [modified](../slots/modified.md) | 1 <br/> [Datetime](../types/Datetime.md) | Date and time when the described resource was modified | direct |
+| [version](../slots/version.md) | 1 <br/> [String](../types/String.md) | The version indicator (name or identifier) of a resource | direct |
+| [previousVersion](../slots/previousVersion.md) | 0..1 <br/> [Revision](../classes/Revision.md) | The previous version of a resource in a lineage [PAV] | direct |
+| [modified](../slots/modified.md) | 1 <br/> [Datetime](../types/Datetime.md) | Date on which the resource was changed | direct |
 | [modifiedBy](../slots/modifiedBy.md) | 0..1 <br/> [UserAccount](../classes/UserAccount.md) | Account responsible for the recorded modification | direct |
 | [changeSummary](../slots/changeSummary.md) | 0..1 <br/> [String](../types/String.md) | A brief description of what changed and, if known, why | direct |
 | [preservedState](../slots/preservedState.md) | 1 <br/> [Thing](../classes/Thing.md) | Content captured at a particular revision, or the information needed to recon... | direct |
@@ -233,9 +233,11 @@ slot_usage:
 attributes:
   version:
     name: version
-    description: A name or identifier distinguishing a particular version of a resource.
+    description: The version indicator (name or identifier) of a resource.
     title: version
     from_schema: https://w3id.org/ramo/
+    see_also:
+    - https://www.w3.org/ns/dcat3.ttl
     rank: 1000
     slot_uri: dcat:version
     alias: version
@@ -249,9 +251,11 @@ attributes:
     multivalued: false
   previousVersion:
     name: previousVersion
-    description: The preceding version of the same resource in a revision sequence.
+    description: The previous version of a resource in a lineage [PAV].
     title: previous version
     from_schema: https://w3id.org/ramo/
+    see_also:
+    - https://www.w3.org/ns/dcat3.ttl
     rank: 1000
     slot_uri: dcat:previousVersion
     alias: previousVersion
@@ -263,9 +267,11 @@ attributes:
     multivalued: false
   modified:
     name: modified
-    description: Date and time when the described resource was modified.
+    description: Date on which the resource was changed.
     title: modified
     from_schema: https://w3id.org/ramo/
+    see_also:
+    - https://www.dublincore.org/specifications/dublin-core/dcmi-terms/dublin_core_terms.ttl
     rank: 1000
     slot_uri: dct:modified
     alias: modified

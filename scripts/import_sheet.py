@@ -66,4 +66,6 @@ for v in S['classes'].values():
         if not v[k]:del v[k]
 del S['types']['date_or_datetime']  # imported from linkml:types
 S['version']=request['schema_version']+'-alpha.1'
+from verify_reuse import check
+check(S,Path(__file__).resolve().parents[1]/'Gscript/ExternalTerms.gs',attach_sources=True)
 Path('ramo_schema.yaml').write_text(yaml.safe_dump(S,sort_keys=False,allow_unicode=True),encoding='utf8')

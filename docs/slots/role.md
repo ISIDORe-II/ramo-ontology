@@ -3,7 +3,7 @@
 # Slot: role (role) 
 
 
-_Role assigned to an account._
+_A Role that this UserAccount has._
 
 
 
@@ -22,7 +22,7 @@ Alias: role
 
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
-| [UserAccount](../classes/UserAccount.md) | A SIOC user account |  yes  |
+| [UserAccount](../classes/UserAccount.md) | A user account in an online community site |  yes  |
 
 
 
@@ -37,6 +37,10 @@ Alias: role
 
 
 
+
+## See Also
+
+* [https://rdfs.org/sioc/ns](https://rdfs.org/sioc/ns)
 
 ## Identifier and Mapping Information
 
@@ -69,9 +73,11 @@ Alias: role
 <details>
 ```yaml
 name: role
-description: Role assigned to an account.
+description: A Role that this UserAccount has.
 title: role
 from_schema: https://w3id.org/ramo/
+see_also:
+- https://rdfs.org/sioc/ns
 rank: 1000
 slot_uri: sioc:has_function
 alias: role

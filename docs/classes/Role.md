@@ -3,7 +3,7 @@
 # Class: Role (Role) 
 
 
-_What an account may do, within a stated scope._
+_A Role is a function of a UserAccount within a scope of a particular Forum, Site, etc._
 
 
 
@@ -54,7 +54,7 @@ URI: [sioc:Role](http://rdfs.org/sioc/ns#Role)
 | Name | Cardinality and Range | Description | Inheritance |
 | ---  | --- | --- | --- |
 | [title](../slots/title.md) | 1 <br/> [String](../types/String.md) | A name given to the resource | direct |
-| [permission](../slots/permission.md) | 1..* <br/> [Permission](../classes/Permission.md) | Action type that this role may perform | direct |
+| [permission](../slots/permission.md) | 1..* <br/> [Permission](../classes/Permission.md) | A Permission assigned to a Role | direct |
 | [scope](../slots/scope.md) | 1..* <br/> [Thing](../classes/Thing.md) | The resource or resources to which the subject applies | direct |
 
 
@@ -71,6 +71,10 @@ URI: [sioc:Role](http://rdfs.org/sioc/ns#Role)
 
 
 
+
+## See Also
+
+* [https://rdfs.org/sioc/ns](https://rdfs.org/sioc/ns)
 
 ## Identifier and Mapping Information
 
@@ -110,9 +114,12 @@ URI: [sioc:Role](http://rdfs.org/sioc/ns#Role)
 <details>
 ```yaml
 name: Role
-description: What an account may do, within a stated scope.
+description: A Role is a function of a UserAccount within a scope of a particular
+  Forum, Site, etc.
 title: Role
 from_schema: https://w3id.org/ramo/
+see_also:
+- https://rdfs.org/sioc/ns
 slots:
 - title
 - permission
@@ -143,9 +150,12 @@ class_uri: sioc:Role
 <details>
 ```yaml
 name: Role
-description: What an account may do, within a stated scope.
+description: A Role is a function of a UserAccount within a scope of a particular
+  Forum, Site, etc.
 title: Role
 from_schema: https://w3id.org/ramo/
+see_also:
+- https://rdfs.org/sioc/ns
 slot_usage:
   title:
     name: title
@@ -168,6 +178,8 @@ attributes:
     description: A name given to the resource.
     title: title
     from_schema: https://w3id.org/ramo/
+    see_also:
+    - https://www.dublincore.org/specifications/dublin-core/dcmi-terms/dublin_core_terms.ttl
     rank: 1000
     slot_uri: dct:title
     alias: title
@@ -176,15 +188,20 @@ attributes:
     - ProjectContext
     - Role
     - EvaluationPanel
+    - FundingSource
     - Output
+    - Doi
+    - AlternateName
     range: string
     required: true
     multivalued: false
   permission:
     name: permission
-    description: Action type that this role may perform.
+    description: A Permission assigned to a Role.
     title: permission
     from_schema: https://w3id.org/ramo/
+    see_also:
+    - https://rdfs.org/sioc/access
     rank: 1000
     slot_uri: sioca:has_permission
     alias: permission

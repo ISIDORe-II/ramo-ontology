@@ -124,7 +124,9 @@ type Agreement {
     revisionHistory: [Revision]
 }
 
-scalar AlternateName
+type AlternateName {
+    title: String!
+}
 
 scalar Concept
 
@@ -160,7 +162,9 @@ interface Decision
     consideredVersion: Revision
   }
 
-scalar Doi
+type Doi {
+    title: String!
+}
 
 type EvaluationPanel {
     title: String!
@@ -170,10 +174,19 @@ type EvaluationPanel {
 
 scalar Evidence
 
-scalar ExternalRelatedReference
+type ExternalRelatedReference {
+    reference: String!
+    referenceLabel: String!
+    referenceProviderPrefix: String!
+    referenceProviderName: String!
+}
 
 type File {
     qualificationHolder: [Agent]
+    name: String!
+    description: String
+    contentUrl: Uri!
+    format: String!
 }
 
 type FundingDecision {
@@ -191,7 +204,13 @@ type FundingDecision {
     currency: String
 }
 
-scalar FundingSource
+type FundingSource {
+    title: String!
+    description: String
+    grantNumber: String
+    funder: Organization
+    eligibilityCriteria: String
+}
 
 scalar InformationRequirement
 

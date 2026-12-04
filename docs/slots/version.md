@@ -3,7 +3,7 @@
 # Slot: version (version) 
 
 
-_A name or identifier distinguishing a particular version of a resource._
+_The version indicator (name or identifier) of a resource._
 
 
 
@@ -24,7 +24,7 @@ Alias: version
 | --- | --- | --- |
 | [Agreement](../classes/Agreement.md) | An agreement between parties concerning one or more specified objects or acti... |  yes  |
 | [Revision](../classes/Revision.md) | An identifiable state of a resource, preserved so that its content can be ret... |  yes  |
-| [Quotation](../classes/Quotation.md) | A quotation for goods or services |  yes  |
+| [Quotation](../classes/Quotation.md) | A formal statement of promise (usually provided in response to a request for ... |  yes  |
 
 
 
@@ -39,6 +39,10 @@ Alias: version
 
 
 
+
+## See Also
+
+* [https://www.w3.org/ns/dcat3.ttl](https://www.w3.org/ns/dcat3.ttl)
 
 ## Identifier and Mapping Information
 
@@ -71,9 +75,11 @@ Alias: version
 <details>
 ```yaml
 name: version
-description: A name or identifier distinguishing a particular version of a resource.
+description: The version indicator (name or identifier) of a resource.
 title: version
 from_schema: https://w3id.org/ramo/
+see_also:
+- https://www.w3.org/ns/dcat3.ttl
 rank: 1000
 slot_uri: dcat:version
 alias: version

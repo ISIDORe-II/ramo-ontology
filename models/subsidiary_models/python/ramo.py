@@ -215,34 +215,24 @@ class AccessRequest(Thing):
 
         self._normalize_inlined_as_dict(slot_name="message", slot_type=Message, key_name="sender", keyed=False)
 
-        if not isinstance(self.attachment, list):
-            self.attachment = [self.attachment] if self.attachment is not None else []
-        self.attachment = [v if isinstance(v, File) else File(**as_dict(v)) for v in self.attachment]
+        self._normalize_inlined_as_dict(slot_name="attachment", slot_type=File, key_name="name", keyed=False)
 
-        if not isinstance(self.qualificationDocument, list):
-            self.qualificationDocument = [self.qualificationDocument] if self.qualificationDocument is not None else []
-        self.qualificationDocument = [v if isinstance(v, File) else File(**as_dict(v)) for v in self.qualificationDocument]
+        self._normalize_inlined_as_dict(slot_name="qualificationDocument", slot_type=File, key_name="name", keyed=False)
 
         if not isinstance(self.agreement, list):
             self.agreement = [self.agreement] if self.agreement is not None else []
         self.agreement = [v if isinstance(v, Agreement) else Agreement(**as_dict(v)) for v in self.agreement]
 
-        if not isinstance(self.proofOfDelivery, list):
-            self.proofOfDelivery = [self.proofOfDelivery] if self.proofOfDelivery is not None else []
-        self.proofOfDelivery = [v if isinstance(v, File) else File(**as_dict(v)) for v in self.proofOfDelivery]
+        self._normalize_inlined_as_dict(slot_name="proofOfDelivery", slot_type=File, key_name="name", keyed=False)
 
         self._normalize_inlined_as_dict(slot_name="costComponent", slot_type=CostComponent, key_name="costType", keyed=False)
 
         if self.fundingRequested is not None and not isinstance(self.fundingRequested, Bool):
             self.fundingRequested = Bool(self.fundingRequested)
 
-        if not isinstance(self.preferredFundingSource, list):
-            self.preferredFundingSource = [self.preferredFundingSource] if self.preferredFundingSource is not None else []
-        self.preferredFundingSource = [v if isinstance(v, FundingSource) else FundingSource(**as_dict(v)) for v in self.preferredFundingSource]
+        self._normalize_inlined_as_dict(slot_name="preferredFundingSource", slot_type=FundingSource, key_name="title", keyed=False)
 
-        if not isinstance(self.assignedFundingSource, list):
-            self.assignedFundingSource = [self.assignedFundingSource] if self.assignedFundingSource is not None else []
-        self.assignedFundingSource = [v if isinstance(v, FundingSource) else FundingSource(**as_dict(v)) for v in self.assignedFundingSource]
+        self._normalize_inlined_as_dict(slot_name="assignedFundingSource", slot_type=FundingSource, key_name="title", keyed=False)
 
         if self.fundingFallback is not None and not isinstance(self.fundingFallback, Concept):
             self.fundingFallback = Concept()
@@ -296,9 +286,7 @@ class RequestedItem(Thing):
         if not isinstance(self.requestedResource, ExternalIri):
             self.requestedResource = ExternalIri(self.requestedResource)
 
-        if not isinstance(self.preferredFundingSource, list):
-            self.preferredFundingSource = [self.preferredFundingSource] if self.preferredFundingSource is not None else []
-        self.preferredFundingSource = [v if isinstance(v, FundingSource) else FundingSource(**as_dict(v)) for v in self.preferredFundingSource]
+        self._normalize_inlined_as_dict(slot_name="preferredFundingSource", slot_type=FundingSource, key_name="title", keyed=False)
 
         if not isinstance(self.assignedProvider, list):
             self.assignedProvider = [self.assignedProvider] if self.assignedProvider is not None else []
@@ -323,17 +311,13 @@ class RequestedItem(Thing):
         if self.fundingRequested is not None and not isinstance(self.fundingRequested, Bool):
             self.fundingRequested = Bool(self.fundingRequested)
 
-        if not isinstance(self.assignedFundingSource, list):
-            self.assignedFundingSource = [self.assignedFundingSource] if self.assignedFundingSource is not None else []
-        self.assignedFundingSource = [v if isinstance(v, FundingSource) else FundingSource(**as_dict(v)) for v in self.assignedFundingSource]
+        self._normalize_inlined_as_dict(slot_name="assignedFundingSource", slot_type=FundingSource, key_name="title", keyed=False)
 
         if not isinstance(self.agreement, list):
             self.agreement = [self.agreement] if self.agreement is not None else []
         self.agreement = [v if isinstance(v, Agreement) else Agreement(**as_dict(v)) for v in self.agreement]
 
-        if not isinstance(self.proofOfDelivery, list):
-            self.proofOfDelivery = [self.proofOfDelivery] if self.proofOfDelivery is not None else []
-        self.proofOfDelivery = [v if isinstance(v, File) else File(**as_dict(v)) for v in self.proofOfDelivery]
+        self._normalize_inlined_as_dict(slot_name="proofOfDelivery", slot_type=File, key_name="name", keyed=False)
 
         if self.fundingFallback is not None and not isinstance(self.fundingFallback, Concept):
             self.fundingFallback = Concept()
@@ -405,13 +389,9 @@ class ProjectContext(Thing):
         if self.projectPeriod is not None and not isinstance(self.projectPeriod, Interval):
             self.projectPeriod = Interval(**as_dict(self.projectPeriod))
 
-        if not isinstance(self.projectFunding, list):
-            self.projectFunding = [self.projectFunding] if self.projectFunding is not None else []
-        self.projectFunding = [v if isinstance(v, FundingSource) else FundingSource(**as_dict(v)) for v in self.projectFunding]
+        self._normalize_inlined_as_dict(slot_name="projectFunding", slot_type=FundingSource, key_name="title", keyed=False)
 
-        if not isinstance(self.relatedPublication, list):
-            self.relatedPublication = [self.relatedPublication] if self.relatedPublication is not None else []
-        self.relatedPublication = [v if isinstance(v, Doi) else Doi(**as_dict(v)) for v in self.relatedPublication]
+        self._normalize_inlined_as_dict(slot_name="relatedPublication", slot_type=Doi, key_name="title", keyed=False)
 
         if self.projectLead is not None and not isinstance(self.projectLead, Person):
             self.projectLead = Person(**as_dict(self.projectLead))
@@ -423,9 +403,7 @@ class ProjectContext(Thing):
         if self.intendedUseDetails is not None and not isinstance(self.intendedUseDetails, str):
             self.intendedUseDetails = str(self.intendedUseDetails)
 
-        if not isinstance(self.alternateName, list):
-            self.alternateName = [self.alternateName] if self.alternateName is not None else []
-        self.alternateName = [v if isinstance(v, AlternateName) else AlternateName(**as_dict(v)) for v in self.alternateName]
+        self._normalize_inlined_as_dict(slot_name="alternateName", slot_type=AlternateName, key_name="title", keyed=False)
 
         if not isinstance(self.iri, list):
             self.iri = [self.iri] if self.iri is not None else []
@@ -527,7 +505,7 @@ class Revision(Thing):
 
 class Agent(YAMLRoot):
     """
-    An agent acting in the recorded context.
+    An agent (eg. person, group, software or physical artifact).
     """
     _inherited_slots: ClassVar[list[str]] = []
 
@@ -540,7 +518,7 @@ class Agent(YAMLRoot):
 @dataclass(repr=False)
 class Person(YAMLRoot):
     """
-    The person who holds an account or acts in a case.
+    A person.
     """
     _inherited_slots: ClassVar[list[str]] = []
 
@@ -569,7 +547,7 @@ class Person(YAMLRoot):
 
 class Organization(YAMLRoot):
     """
-    An organisation linked to the person or access case.
+    An organization.
     """
     _inherited_slots: ClassVar[list[str]] = []
 
@@ -581,7 +559,7 @@ class Organization(YAMLRoot):
 
 class Provider(YAMLRoot):
     """
-    An organisation providing catalogue products or services.
+    A provider of products or services, as a specific organization.
     """
     _inherited_slots: ClassVar[list[str]] = []
 
@@ -594,7 +572,7 @@ class Provider(YAMLRoot):
 @dataclass(repr=False)
 class UserAccount(YAMLRoot):
     """
-    A SIOC user account.
+    A user account in an online community site.
     """
     _inherited_slots: ClassVar[list[str]] = []
 
@@ -647,13 +625,9 @@ class UserProfile(Thing):
     scientificBackground: Optional[Union[Union[dict, "Concept"], list[Union[dict, "Concept"]]]] = empty_list()
 
     def __post_init__(self, *_: str, **kwargs: Any):
-        if not isinstance(self.attachment, list):
-            self.attachment = [self.attachment] if self.attachment is not None else []
-        self.attachment = [v if isinstance(v, File) else File(**as_dict(v)) for v in self.attachment]
+        self._normalize_inlined_as_dict(slot_name="attachment", slot_type=File, key_name="name", keyed=False)
 
-        if not isinstance(self.qualificationDocument, list):
-            self.qualificationDocument = [self.qualificationDocument] if self.qualificationDocument is not None else []
-        self.qualificationDocument = [v if isinstance(v, File) else File(**as_dict(v)) for v in self.qualificationDocument]
+        self._normalize_inlined_as_dict(slot_name="qualificationDocument", slot_type=File, key_name="name", keyed=False)
 
         if self.researcherStatus is not None and not isinstance(self.researcherStatus, Concept):
             self.researcherStatus = Concept()
@@ -668,7 +642,7 @@ class UserProfile(Thing):
 @dataclass(repr=False)
 class Role(YAMLRoot):
     """
-    What an account may do, within a stated scope.
+    A Role is a function of a UserAccount within a scope of a particular Forum, Site, etc.
     """
     _inherited_slots: ClassVar[list[str]] = []
 
@@ -703,7 +677,8 @@ class Role(YAMLRoot):
 @dataclass(repr=False)
 class Permission(YAMLRoot):
     """
-    An action allowed by a Role, such as read, submit or update.
+    A Permission describes a type of action that can be performed on an object that is within the scope of a Role,
+    e.g. a Site, Forum, etc.
     """
     _inherited_slots: ClassVar[list[str]] = []
 
@@ -825,14 +800,12 @@ class AccessEvaluation(Thing):
         if self.consideredVersion is not None and not isinstance(self.consideredVersion, Revision):
             self.consideredVersion = Revision(**as_dict(self.consideredVersion))
 
-        if not isinstance(self.attachment, list):
-            self.attachment = [self.attachment] if self.attachment is not None else []
-        self.attachment = [v if isinstance(v, File) else File(**as_dict(v)) for v in self.attachment]
+        self._normalize_inlined_as_dict(slot_name="attachment", slot_type=File, key_name="name", keyed=False)
 
         self._normalize_inlined_as_dict(slot_name="message", slot_type=Message, key_name="sender", keyed=False)
 
         if self.fundingSourceUnderReview is not None and not isinstance(self.fundingSourceUnderReview, FundingSource):
-            self.fundingSourceUnderReview = FundingSource()
+            self.fundingSourceUnderReview = FundingSource(**as_dict(self.fundingSourceUnderReview))
 
         if not isinstance(self.evidenceConsidered, list):
             self.evidenceConsidered = [self.evidenceConsidered] if self.evidenceConsidered is not None else []
@@ -850,7 +823,7 @@ class AccessEvaluation(Thing):
 @dataclass(repr=False)
 class Criterion(YAMLRoot):
     """
-    A question or rule used to assess something; not the result of assessing it.
+    Condition for evaluation or assessment.
     """
     _inherited_slots: ClassVar[list[str]] = []
 
@@ -911,7 +884,7 @@ class CriterionAssessment(Thing):
 
 class Evidence(YAMLRoot):
     """
-    Evidence used to substantiate whether a requirement is met.
+    Proof that a Requirement is met.
     """
     _inherited_slots: ClassVar[list[str]] = []
 
@@ -923,7 +896,7 @@ class Evidence(YAMLRoot):
 
 class InformationRequirement(YAMLRoot):
     """
-    A requirement for information.
+    Requested data that is to be proven by Evidence.
     """
     _inherited_slots: ClassVar[list[str]] = []
 
@@ -935,7 +908,7 @@ class InformationRequirement(YAMLRoot):
 
 class Constraint(YAMLRoot):
     """
-    A constraint on an information concept.
+    Limitation applied to an Information Concept.
     """
     _inherited_slots: ClassVar[list[str]] = []
 
@@ -1113,7 +1086,7 @@ class FundingDecision(Decision):
             self.outcome = str(self.outcome)
 
         if self.fundingSource is not None and not isinstance(self.fundingSource, FundingSource):
-            self.fundingSource = FundingSource()
+            self.fundingSource = FundingSource(**as_dict(self.fundingSource))
 
         if self.amountAwarded is not None and not isinstance(self.amountAwarded, Decimal):
             self.amountAwarded = Decimal(self.amountAwarded)
@@ -1155,9 +1128,11 @@ class FundingDecision(Decision):
         super().__post_init__(**kwargs)
 
 
+@dataclass(repr=False)
 class FundingSource(YAMLRoot):
     """
-    Reference to a source of financial support.
+    A program, grant, or project providing financial support for the access or use of a product or service, either
+    fully or partially.
     """
     _inherited_slots: ClassVar[list[str]] = []
 
@@ -1166,11 +1141,39 @@ class FundingSource(YAMLRoot):
     class_name: ClassVar[str] = "FundingSource"
     class_model_uri: ClassVar[URIRef] = RAMO.FundingSource
 
+    title: str = None
+    description: Optional[str] = None
+    grantNumber: Optional[str] = None
+    funder: Optional[Union[dict, Organization]] = None
+    eligibilityCriteria: Optional[str] = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.title):
+            self.MissingRequiredField("title")
+        if not isinstance(self.title, str):
+            self.title = str(self.title)
+
+        if self.description is not None and not isinstance(self.description, str):
+            self.description = str(self.description)
+
+        if self.grantNumber is not None and not isinstance(self.grantNumber, str):
+            self.grantNumber = str(self.grantNumber)
+
+        if self.funder is not None and not isinstance(self.funder, Organization):
+            self.funder = Organization()
+
+        if self.eligibilityCriteria is not None and not isinstance(self.eligibilityCriteria, str):
+            self.eligibilityCriteria = str(self.eligibilityCriteria)
+
+        super().__post_init__(**kwargs)
+
 
 @dataclass(repr=False)
 class Quotation(YAMLRoot):
     """
-    A quotation for goods or services.
+    A formal statement of promise (usually provided in response to a request for quotation) by potential supplier to
+    supply goods or services at specified prices and within a specified period. Acceptance of the quotation by the
+    buyer constitutes an agreement binding on both parties.
     """
     _inherited_slots: ClassVar[list[str]] = []
 
@@ -1270,7 +1273,7 @@ class CostComponent(Thing):
 @dataclass(repr=False)
 class Invoice(YAMLRoot):
     """
-    An invoice for goods or services.
+    An invoice for payment of goods or services.
     """
     _inherited_slots: ClassVar[list[str]] = []
 
@@ -1353,9 +1356,7 @@ class Agreement(Thing):
         if self.agreementType is not None and not isinstance(self.agreementType, Concept):
             self.agreementType = Concept()
 
-        if not isinstance(self.agreementDocument, list):
-            self.agreementDocument = [self.agreementDocument] if self.agreementDocument is not None else []
-        self.agreementDocument = [v if isinstance(v, File) else File(**as_dict(v)) for v in self.agreementDocument]
+        self._normalize_inlined_as_dict(slot_name="agreementDocument", slot_type=File, key_name="name", keyed=False)
 
         if self.supplyingParty is not None and not isinstance(self.supplyingParty, Agent):
             self.supplyingParty = Agent()
@@ -1375,9 +1376,7 @@ class Agreement(Thing):
             self.otherCoveredObject = [self.otherCoveredObject] if self.otherCoveredObject is not None else []
         self.otherCoveredObject = [v if isinstance(v, str) else str(v) for v in self.otherCoveredObject]
 
-        if not isinstance(self.qualificationDocument, list):
-            self.qualificationDocument = [self.qualificationDocument] if self.qualificationDocument is not None else []
-        self.qualificationDocument = [v if isinstance(v, File) else File(**as_dict(v)) for v in self.qualificationDocument]
+        self._normalize_inlined_as_dict(slot_name="qualificationDocument", slot_type=File, key_name="name", keyed=False)
 
         if self.templateUsed is not None and not isinstance(self.templateUsed, File):
             self.templateUsed = File(**as_dict(self.templateUsed))
@@ -1431,9 +1430,7 @@ class Message(Thing):
         if self.body is not None and not isinstance(self.body, str):
             self.body = str(self.body)
 
-        if not isinstance(self.attachment, list):
-            self.attachment = [self.attachment] if self.attachment is not None else []
-        self.attachment = [v if isinstance(v, File) else File(**as_dict(v)) for v in self.attachment]
+        self._normalize_inlined_as_dict(slot_name="attachment", slot_type=File, key_name="name", keyed=False)
 
         super().__post_init__(**kwargs)
 
@@ -1441,7 +1438,7 @@ class Message(Thing):
 @dataclass(repr=False)
 class File(YAMLRoot):
     """
-    A file referenced in an access case or profile.
+    Digital document or record stored in a specific format that contains data or information.
     """
     _inherited_slots: ClassVar[list[str]] = []
 
@@ -1450,12 +1447,34 @@ class File(YAMLRoot):
     class_name: ClassVar[str] = "File"
     class_model_uri: ClassVar[URIRef] = RAMO.File
 
+    name: str = None
+    contentUrl: Union[str, URI] = None
+    format: str = None
     qualificationHolder: Optional[Union[Union[dict, Agent], list[Union[dict, Agent]]]] = empty_list()
+    description: Optional[str] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.name):
+            self.MissingRequiredField("name")
+        if not isinstance(self.name, str):
+            self.name = str(self.name)
+
+        if self._is_empty(self.contentUrl):
+            self.MissingRequiredField("contentUrl")
+        if not isinstance(self.contentUrl, URI):
+            self.contentUrl = URI(self.contentUrl)
+
+        if self._is_empty(self.format):
+            self.MissingRequiredField("format")
+        if not isinstance(self.format, str):
+            self.format = str(self.format)
+
         if not isinstance(self.qualificationHolder, list):
             self.qualificationHolder = [self.qualificationHolder] if self.qualificationHolder is not None else []
         self.qualificationHolder = [v if isinstance(v, Agent) else Agent(**as_dict(v)) for v in self.qualificationHolder]
+
+        if self.description is not None and not isinstance(self.description, str):
+            self.description = str(self.description)
 
         super().__post_init__(**kwargs)
 
@@ -1519,13 +1538,9 @@ class AccessProvision(Thing):
             self.agreement = [self.agreement] if self.agreement is not None else []
         self.agreement = [v if isinstance(v, Agreement) else Agreement(**as_dict(v)) for v in self.agreement]
 
-        if not isinstance(self.proofOfDelivery, list):
-            self.proofOfDelivery = [self.proofOfDelivery] if self.proofOfDelivery is not None else []
-        self.proofOfDelivery = [v if isinstance(v, File) else File(**as_dict(v)) for v in self.proofOfDelivery]
+        self._normalize_inlined_as_dict(slot_name="proofOfDelivery", slot_type=File, key_name="name", keyed=False)
 
-        if not isinstance(self.resultingPublication, list):
-            self.resultingPublication = [self.resultingPublication] if self.resultingPublication is not None else []
-        self.resultingPublication = [v if isinstance(v, Doi) else Doi(**as_dict(v)) for v in self.resultingPublication]
+        self._normalize_inlined_as_dict(slot_name="resultingPublication", slot_type=Doi, key_name="title", keyed=False)
 
         if not isinstance(self.providerFeedback, list):
             self.providerFeedback = [self.providerFeedback] if self.providerFeedback is not None else []
@@ -1573,17 +1588,13 @@ class Output(Thing):
         if self.content is not None and not isinstance(self.content, str):
             self.content = str(self.content)
 
-        if not isinstance(self.file, list):
-            self.file = [self.file] if self.file is not None else []
-        self.file = [v if isinstance(v, File) else File(**as_dict(v)) for v in self.file]
+        self._normalize_inlined_as_dict(slot_name="file", slot_type=File, key_name="name", keyed=False)
 
         if not isinstance(self.externalReferenceIRI, list):
             self.externalReferenceIRI = [self.externalReferenceIRI] if self.externalReferenceIRI is not None else []
         self.externalReferenceIRI = [v if isinstance(v, ExternalIri) else ExternalIri(v) for v in self.externalReferenceIRI]
 
-        if not isinstance(self.externalReferenceRecord, list):
-            self.externalReferenceRecord = [self.externalReferenceRecord] if self.externalReferenceRecord is not None else []
-        self.externalReferenceRecord = [v if isinstance(v, ExternalRelatedReference) else ExternalRelatedReference(**as_dict(v)) for v in self.externalReferenceRecord]
+        self._normalize_inlined_as_dict(slot_name="externalReferenceRecord", slot_type=ExternalRelatedReference, key_name="reference", keyed=False)
 
         super().__post_init__(**kwargs)
 
@@ -1659,7 +1670,7 @@ class ProviderFeedback(Thing):
 
 class Concept(YAMLRoot):
     """
-    An identified term from a controlled vocabulary.
+    An idea or notion; a unit of thought.
     """
     _inherited_slots: ClassVar[list[str]] = []
 
@@ -1669,9 +1680,11 @@ class Concept(YAMLRoot):
     class_model_uri: ClassVar[URIRef] = RAMO.Concept
 
 
+@dataclass(repr=False)
 class Doi(YAMLRoot):
     """
-    Reference to an identified DOI record.
+    A unique string identifier assigned to a digital object, providing a permanent link for reliable citation and
+    access. The Digital Object Identifier (DOI) is a persistent identifier that is an ISO standard.
     """
     _inherited_slots: ClassVar[list[str]] = []
 
@@ -1680,10 +1693,21 @@ class Doi(YAMLRoot):
     class_name: ClassVar[str] = "Doi"
     class_model_uri: ClassVar[URIRef] = RAMO.Doi
 
+    title: str = None
 
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.title):
+            self.MissingRequiredField("title")
+        if not isinstance(self.title, str):
+            self.title = str(self.title)
+
+        super().__post_init__(**kwargs)
+
+
+@dataclass(repr=False)
 class AlternateName(YAMLRoot):
     """
-    Reference to an alternate name record.
+    List of other names for things.
     """
     _inherited_slots: ClassVar[list[str]] = []
 
@@ -1692,11 +1716,21 @@ class AlternateName(YAMLRoot):
     class_name: ClassVar[str] = "AlternateName"
     class_model_uri: ClassVar[URIRef] = RAMO.AlternateName
 
+    title: str = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.title):
+            self.MissingRequiredField("title")
+        if not isinstance(self.title, str):
+            self.title = str(self.title)
+
+        super().__post_init__(**kwargs)
+
 
 @dataclass(repr=False)
 class Interval(YAMLRoot):
     """
-    A temporal entity with an extent or duration.
+    A temporal entity with an extent or duration
     """
     _inherited_slots: ClassVar[list[str]] = []
 
@@ -1718,6 +1752,7 @@ class Interval(YAMLRoot):
         super().__post_init__(**kwargs)
 
 
+@dataclass(repr=False)
 class ExternalRelatedReference(YAMLRoot):
     """
     A reference that permits to retrieve an item from an external provider.
@@ -1729,11 +1764,39 @@ class ExternalRelatedReference(YAMLRoot):
     class_name: ClassVar[str] = "ExternalRelatedReference"
     class_model_uri: ClassVar[URIRef] = RAMO.ExternalRelatedReference
 
+    reference: str = None
+    referenceLabel: str = None
+    referenceProviderPrefix: str = None
+    referenceProviderName: str = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.reference):
+            self.MissingRequiredField("reference")
+        if not isinstance(self.reference, str):
+            self.reference = str(self.reference)
+
+        if self._is_empty(self.referenceLabel):
+            self.MissingRequiredField("referenceLabel")
+        if not isinstance(self.referenceLabel, str):
+            self.referenceLabel = str(self.referenceLabel)
+
+        if self._is_empty(self.referenceProviderPrefix):
+            self.MissingRequiredField("referenceProviderPrefix")
+        if not isinstance(self.referenceProviderPrefix, str):
+            self.referenceProviderPrefix = str(self.referenceProviderPrefix)
+
+        if self._is_empty(self.referenceProviderName):
+            self.MissingRequiredField("referenceProviderName")
+        if not isinstance(self.referenceProviderName, str):
+            self.referenceProviderName = str(self.referenceProviderName)
+
+        super().__post_init__(**kwargs)
+
 
 @dataclass(repr=False)
 class Instant(YAMLRoot):
     """
-    A temporal entity with zero extent or duration.
+    A temporal entity with zero extent or duration
     """
     _inherited_slots: ClassVar[list[str]] = []
 
@@ -2255,6 +2318,36 @@ slots.inXSDDate = Slot(uri=TIME.inXSDDate, name="inXSDDate", curie=TIME.curie('i
 slots.inXSDDateTimeStamp = Slot(uri=TIME.inXSDDateTimeStamp, name="inXSDDateTimeStamp", curie=TIME.curie('inXSDDateTimeStamp'),
                    model_uri=RAMO.inXSDDateTimeStamp, domain=None, range=Optional[str])
 
+slots.reference = Slot(uri=EVORAO.reference, name="reference", curie=EVORAO.curie('reference'),
+                   model_uri=RAMO.reference, domain=None, range=Optional[str])
+
+slots.referenceLabel = Slot(uri=EVORAO.referenceLabel, name="referenceLabel", curie=EVORAO.curie('referenceLabel'),
+                   model_uri=RAMO.referenceLabel, domain=None, range=Optional[str])
+
+slots.referenceProviderPrefix = Slot(uri=EVORAO.referenceProviderPrefix, name="referenceProviderPrefix", curie=EVORAO.curie('referenceProviderPrefix'),
+                   model_uri=RAMO.referenceProviderPrefix, domain=None, range=Optional[str])
+
+slots.referenceProviderName = Slot(uri=EVORAO.referenceProviderName, name="referenceProviderName", curie=EVORAO.curie('referenceProviderName'),
+                   model_uri=RAMO.referenceProviderName, domain=None, range=Optional[str])
+
+slots.name = Slot(uri=FOAF.name, name="name", curie=FOAF.curie('name'),
+                   model_uri=RAMO.name, domain=None, range=Optional[str])
+
+slots.contentUrl = Slot(uri=EVORAO.contentUrl, name="contentUrl", curie=EVORAO.curie('contentUrl'),
+                   model_uri=RAMO.contentUrl, domain=None, range=Optional[str])
+
+slots.format = Slot(uri=EVORAO.format, name="format", curie=EVORAO.curie('format'),
+                   model_uri=RAMO.format, domain=None, range=Optional[str])
+
+slots.grantNumber = Slot(uri=EVORAO.grantNumber, name="grantNumber", curie=EVORAO.curie('grantNumber'),
+                   model_uri=RAMO.grantNumber, domain=None, range=Optional[str])
+
+slots.funder = Slot(uri=EVORAO.funder, name="funder", curie=EVORAO.curie('funder'),
+                   model_uri=RAMO.funder, domain=None, range=Optional[str])
+
+slots.eligibilityCriteria = Slot(uri=EVORAO.eligibilityCriteria, name="eligibilityCriteria", curie=EVORAO.curie('eligibilityCriteria'),
+                   model_uri=RAMO.eligibilityCriteria, domain=None, range=Optional[str])
+
 slots.AccessRequest_identifier = Slot(uri=DCT.identifier, name="AccessRequest_identifier", curie=DCT.curie('identifier'),
                    model_uri=RAMO.AccessRequest_identifier, domain=AccessRequest, range=str)
 
@@ -2675,6 +2768,21 @@ slots.FundingDecision_consideredVersion = Slot(uri=RAMO.consideredVersion, name=
 slots.FundingDecision_currency = Slot(uri=FRAPO.hasCurrencyCode, name="FundingDecision_currency", curie=FRAPO.curie('hasCurrencyCode'),
                    model_uri=RAMO.FundingDecision_currency, domain=FundingDecision, range=Optional[str])
 
+slots.FundingSource_title = Slot(uri=DCT.title, name="FundingSource_title", curie=DCT.curie('title'),
+                   model_uri=RAMO.FundingSource_title, domain=FundingSource, range=str)
+
+slots.FundingSource_description = Slot(uri=DCT.description, name="FundingSource_description", curie=DCT.curie('description'),
+                   model_uri=RAMO.FundingSource_description, domain=FundingSource, range=Optional[str])
+
+slots.FundingSource_grantNumber = Slot(uri=EVORAO.grantNumber, name="FundingSource_grantNumber", curie=EVORAO.curie('grantNumber'),
+                   model_uri=RAMO.FundingSource_grantNumber, domain=FundingSource, range=Optional[str])
+
+slots.FundingSource_funder = Slot(uri=EVORAO.funder, name="FundingSource_funder", curie=EVORAO.curie('funder'),
+                   model_uri=RAMO.FundingSource_funder, domain=FundingSource, range=Optional[Union[dict, Organization]])
+
+slots.FundingSource_eligibilityCriteria = Slot(uri=EVORAO.eligibilityCriteria, name="FundingSource_eligibilityCriteria", curie=EVORAO.curie('eligibilityCriteria'),
+                   model_uri=RAMO.FundingSource_eligibilityCriteria, domain=FundingSource, range=Optional[str])
+
 slots.Quotation_requestedItem = Slot(uri=RAMO.requestedItem, name="Quotation_requestedItem", curie=RAMO.curie('requestedItem'),
                    model_uri=RAMO.Quotation_requestedItem, domain=Quotation, range=Union[Union[dict, RequestedItem], list[Union[dict, RequestedItem]]])
 
@@ -2798,6 +2906,18 @@ slots.Message_attachment = Slot(uri=RAMO.attachment, name="Message_attachment", 
 slots.File_qualificationHolder = Slot(uri=RAMO.qualificationHolder, name="File_qualificationHolder", curie=RAMO.curie('qualificationHolder'),
                    model_uri=RAMO.File_qualificationHolder, domain=File, range=Optional[Union[Union[dict, Agent], list[Union[dict, Agent]]]])
 
+slots.File_name = Slot(uri=FOAF.name, name="File_name", curie=FOAF.curie('name'),
+                   model_uri=RAMO.File_name, domain=File, range=str)
+
+slots.File_description = Slot(uri=DCT.description, name="File_description", curie=DCT.curie('description'),
+                   model_uri=RAMO.File_description, domain=File, range=Optional[str])
+
+slots.File_contentUrl = Slot(uri=EVORAO.contentUrl, name="File_contentUrl", curie=EVORAO.curie('contentUrl'),
+                   model_uri=RAMO.File_contentUrl, domain=File, range=Union[str, URI])
+
+slots.File_format = Slot(uri=EVORAO.format, name="File_format", curie=EVORAO.curie('format'),
+                   model_uri=RAMO.File_format, domain=File, range=str)
+
 slots.AccessProvision_accessRequest = Slot(uri=RAMO.accessRequest, name="AccessProvision_accessRequest", curie=RAMO.curie('accessRequest'),
                    model_uri=RAMO.AccessProvision_accessRequest, domain=AccessProvision, range=Union[dict, AccessRequest])
 
@@ -2879,11 +2999,29 @@ slots.ProviderFeedback_recordedAt = Slot(uri=RAMO.recordedAt, name="ProviderFeed
 slots.ProviderFeedback_body = Slot(uri=RAMO.body, name="ProviderFeedback_body", curie=RAMO.curie('body'),
                    model_uri=RAMO.ProviderFeedback_body, domain=ProviderFeedback, range=Optional[str])
 
+slots.Doi_title = Slot(uri=DCT.title, name="Doi_title", curie=DCT.curie('title'),
+                   model_uri=RAMO.Doi_title, domain=Doi, range=str)
+
+slots.AlternateName_title = Slot(uri=DCT.title, name="AlternateName_title", curie=DCT.curie('title'),
+                   model_uri=RAMO.AlternateName_title, domain=AlternateName, range=str)
+
 slots.Interval_hasBeginning = Slot(uri=TIME.hasBeginning, name="Interval_hasBeginning", curie=TIME.curie('hasBeginning'),
                    model_uri=RAMO.Interval_hasBeginning, domain=Interval, range=Optional[Union[dict, "Instant"]])
 
 slots.Interval_hasEnd = Slot(uri=TIME.hasEnd, name="Interval_hasEnd", curie=TIME.curie('hasEnd'),
                    model_uri=RAMO.Interval_hasEnd, domain=Interval, range=Optional[Union[dict, "Instant"]])
+
+slots.ExternalRelatedReference_reference = Slot(uri=EVORAO.reference, name="ExternalRelatedReference_reference", curie=EVORAO.curie('reference'),
+                   model_uri=RAMO.ExternalRelatedReference_reference, domain=ExternalRelatedReference, range=str)
+
+slots.ExternalRelatedReference_referenceLabel = Slot(uri=EVORAO.referenceLabel, name="ExternalRelatedReference_referenceLabel", curie=EVORAO.curie('referenceLabel'),
+                   model_uri=RAMO.ExternalRelatedReference_referenceLabel, domain=ExternalRelatedReference, range=str)
+
+slots.ExternalRelatedReference_referenceProviderPrefix = Slot(uri=EVORAO.referenceProviderPrefix, name="ExternalRelatedReference_referenceProviderPrefix", curie=EVORAO.curie('referenceProviderPrefix'),
+                   model_uri=RAMO.ExternalRelatedReference_referenceProviderPrefix, domain=ExternalRelatedReference, range=str)
+
+slots.ExternalRelatedReference_referenceProviderName = Slot(uri=EVORAO.referenceProviderName, name="ExternalRelatedReference_referenceProviderName", curie=EVORAO.curie('referenceProviderName'),
+                   model_uri=RAMO.ExternalRelatedReference_referenceProviderName, domain=ExternalRelatedReference, range=str)
 
 slots.Instant_inXSDDate = Slot(uri=TIME.inXSDDate, name="Instant_inXSDDate", curie=TIME.curie('inXSDDate'),
                    model_uri=RAMO.Instant_inXSDDate, domain=Instant, range=Optional[Union[str, XSDDate]])

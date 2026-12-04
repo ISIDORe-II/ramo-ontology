@@ -38,6 +38,10 @@ Alias: hasBeginning
 
 
 
+## See Also
+
+* [https://www.w3.org/2006/time.ttl](https://www.w3.org/2006/time.ttl)
+
 ## Identifier and Mapping Information
 
 
@@ -72,6 +76,8 @@ name: hasBeginning
 description: Beginning of a temporal entity.
 title: has beginning
 from_schema: https://w3id.org/ramo/
+see_also:
+- https://www.w3.org/2006/time.ttl
 rank: 1000
 slot_uri: time:hasBeginning
 alias: hasBeginning

@@ -3,7 +3,7 @@
 # Slot: account holder (accountHolder) 
 
 
-_The person who holds the account._
+_Refers to the foaf:Agent or foaf:Person who owns this sioc:UserAccount._
 
 
 
@@ -22,7 +22,7 @@ Alias: accountHolder
 
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
-| [UserAccount](../classes/UserAccount.md) | A SIOC user account |  yes  |
+| [UserAccount](../classes/UserAccount.md) | A user account in an online community site |  yes  |
 
 
 
@@ -37,6 +37,10 @@ Alias: accountHolder
 
 
 
+
+## See Also
+
+* [https://rdfs.org/sioc/ns](https://rdfs.org/sioc/ns)
 
 ## Identifier and Mapping Information
 
@@ -69,9 +73,11 @@ Alias: accountHolder
 <details>
 ```yaml
 name: accountHolder
-description: The person who holds the account.
+description: Refers to the foaf:Agent or foaf:Person who owns this sioc:UserAccount.
 title: account holder
 from_schema: https://w3id.org/ramo/
+see_also:
+- https://rdfs.org/sioc/ns
 rank: 1000
 slot_uri: sioc:account_of
 alias: accountHolder

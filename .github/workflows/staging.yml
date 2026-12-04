@@ -28,7 +28,9 @@ jobs:
           fi
           echo "pending=$pending" >> "$GITHUB_OUTPUT"
       - name: Test Sheet staging controls without credentials
-        run: node qa/test_publisher.cjs Gscript/publisher/Publisher.gs
+        run: |
+          node qa/test_publisher.cjs Gscript/publisher/Publisher.gs
+          node qa/test_external.cjs Gscript/ExternalTerms.gs
       - name: Import exactly the requested Sheet inputs (private export is not uploaded)
         if: steps.request.outputs.pending == 'true'
         env:
@@ -41,6 +43,7 @@ jobs:
           cp "$w/ramo_schema.yaml" models/ramo_schema.yaml
       - name: Build LinkML documentation, subsidiary formats and RDF offline
         run: |
+          docker run --rm --network none -v "$PWD:/src:ro" "$IMAGE" python -B /src/scripts/verify_reuse.py /src/models/ramo_schema.yaml /src/Gscript/ExternalTerms.gs
           mkdir -p "$RUNNER_TEMP/generated"
           docker run --rm --network none --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD:/src:ro" -v "$RUNNER_TEMP/generated:/out" "$IMAGE" python -B /src/scripts/generate.py /src/models/ramo_schema.yaml /out
       - name: Validate release files

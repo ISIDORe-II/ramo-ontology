@@ -2,6 +2,8 @@
 
 ## Install the staging menu
 
+The bound project needs **both** [RAMO.gs](Gscript/RAMO.gs) and [ExternalTerms.gs](Gscript/ExternalTerms.gs). After the alpha migration, choose **RAMO → Update resource wording and external terms**, then **Sync to staging**. The update looks up fields by class and property, not by a fixed row number. Running the update again will not insert duplicate fields. It does not publish to GitHub.
+
 1. **Shared RAMO authoring Sheet only:** replace the copied EVORAO menu handlers with [Gscript/RAMO.gs](Gscript/RAMO.gs). Check for old EVORAO triggers. Reload the Sheet. If still on the pre-alpha fields, apply the reviewed migration once; check the derived tabs. Do not edit the original EVORAO Sheet.
 2. **Private standalone Apps Script project, editable only by the release maintainer:** install [Gscript/publisher/Publisher.gs](Gscript/publisher/Publisher.gs). Enable advanced **Drive API v3**. Set script properties `RAMO_SHEET_ID`, `RAMO_MAINTAINER_EMAIL` and `RAMO_GITHUB_TOKEN`. Use a RAMO-only credential with repository Contents write, not an EVORAO token; protect main. Deploy as a web app **execute as me / only myself**. Never place the token or privileged publisher code in the publicly editable bound script.
 3. Put the publisher's deployed URL in the **bound** script property `RAMO_PUBLISHER_URL`. In RAMO GitHub Actions, set repository variable `RAMO_SHEET_ID` to the same Sheet ID. The runner needs read access to the export. Enable the staging workflow and allow its successful job to push to staging. No Google API key is needed for an anonymously readable export.

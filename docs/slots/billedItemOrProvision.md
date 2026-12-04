@@ -22,7 +22,7 @@ Alias: billedItemOrProvision
 
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
-| [Invoice](../classes/Invoice.md) | An invoice for goods or services |  yes  |
+| [Invoice](../classes/Invoice.md) | An invoice for payment of goods or services |  yes  |
 
 
 

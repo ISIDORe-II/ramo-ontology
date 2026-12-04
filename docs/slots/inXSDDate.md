@@ -3,7 +3,7 @@
 # Slot: in XSD date (inXSDDate) 
 
 
-_Position of an instant expressed as a date._
+_Position of an instant, expressed using xsd:date_
 
 
 
@@ -38,6 +38,10 @@ Alias: inXSDDate
 
 
 
+## See Also
+
+* [https://www.w3.org/2006/time.ttl](https://www.w3.org/2006/time.ttl)
+
 ## Identifier and Mapping Information
 
 
@@ -69,9 +73,11 @@ Alias: inXSDDate
 <details>
 ```yaml
 name: inXSDDate
-description: Position of an instant expressed as a date.
+description: Position of an instant, expressed using xsd:date
 title: in XSD date
 from_schema: https://w3id.org/ramo/
+see_also:
+- https://www.w3.org/2006/time.ttl
 rank: 1000
 slot_uri: time:inXSDDate
 alias: inXSDDate

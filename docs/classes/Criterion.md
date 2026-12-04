@@ -3,7 +3,7 @@
 # Class: Criterion (Criterion) 
 
 
-_A question or rule used to assess something; not the result of assessing it._
+_Condition for evaluation or assessment._
 
 
 
@@ -66,6 +66,10 @@ URI: [cv:Criterion](http://data.europa.eu/m8g/Criterion)
 
 
 
+## See Also
+
+* [https://raw.githubusercontent.com/SEMICeu/CCCEV/5c89a40598f574e4e0c62b54c6c71b02c536de4f/releases/2.2.0/voc/cccev-ap.ttl](https://raw.githubusercontent.com/SEMICeu/CCCEV/5c89a40598f574e4e0c62b54c6c71b02c536de4f/releases/2.2.0/voc/cccev-ap.ttl)
+
 ## Identifier and Mapping Information
 
 
@@ -104,10 +108,11 @@ URI: [cv:Criterion](http://data.europa.eu/m8g/Criterion)
 <details>
 ```yaml
 name: Criterion
-description: A question or rule used to assess something; not the result of assessing
-  it.
+description: Condition for evaluation or assessment.
 title: Criterion
 from_schema: https://w3id.org/ramo/
+see_also:
+- https://raw.githubusercontent.com/SEMICeu/CCCEV/5c89a40598f574e4e0c62b54c6c71b02c536de4f/releases/2.2.0/voc/cccev-ap.ttl
 slots:
 - criterionLabelAndDefinition
 - responseFormat
@@ -138,10 +143,11 @@ class_uri: cv:Criterion
 <details>
 ```yaml
 name: Criterion
-description: A question or rule used to assess something; not the result of assessing
-  it.
+description: Condition for evaluation or assessment.
 title: Criterion
 from_schema: https://w3id.org/ramo/
+see_also:
+- https://raw.githubusercontent.com/SEMICeu/CCCEV/5c89a40598f574e4e0c62b54c6c71b02c536de4f/releases/2.2.0/voc/cccev-ap.ttl
 slot_usage:
   criterionLabelAndDefinition:
     name: criterionLabelAndDefinition

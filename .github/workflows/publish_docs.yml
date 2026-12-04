@@ -19,6 +19,11 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Require a successfully imported authoring Sheet before publication
+        run: |
+          test -s metadata_version && test -s sync/request.json && test -s sync/built.json
+          cmp sync/request.json sync/built.json
+          test "$(cat metadata_version)" = "$(jq -er .sheet_revision sync/built.json)"
       - uses: actions/configure-pages@v5
       - name: Include machine-readable downloads beside the term reference
         run: |

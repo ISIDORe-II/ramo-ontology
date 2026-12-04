@@ -52,7 +52,7 @@ def build(src,out):
                 else:
                     h.add((prop,SH['class'],term(rng)))
                     # Do not impose a local account/profile on all users of the external vocabulary.
-                    if rng in ('Interval','Instant','Person','UserAccount','Role','Permission','Quotation','Invoice','Criterion','File') and s['classes'][rng].get('slots'):
+                    if rng in ('Interval','Instant','Person','UserAccount','Role','Permission','Quotation','Invoice','Criterion','File','ExternalRelatedReference') and s['classes'][rng].get('slots'):
                         h.add((prop,SH.node,URIRef(str(R)+'shapes/'+rng)))
             elif rng=='date_or_datetime':
                 parts=[BNode(c+'_'+k+'_'+str(i)) for i in range(2)]

@@ -3,7 +3,7 @@
 # Class: User account (UserAccount) 
 
 
-_A SIOC user account._
+_A user account in an online community site._
 
 
 
@@ -71,8 +71,8 @@ URI: [sioc:UserAccount](http://rdfs.org/sioc/ns#UserAccount)
 
 | Name | Cardinality and Range | Description | Inheritance |
 | ---  | --- | --- | --- |
-| [accountHolder](../slots/accountHolder.md) | 1 <br/> [Person](../classes/Person.md) | The person who holds the account | direct |
-| [role](../slots/role.md) | * <br/> [Role](../classes/Role.md) | Role assigned to an account | direct |
+| [accountHolder](../slots/accountHolder.md) | 1 <br/> [Person](../classes/Person.md) | Refers to the foaf:Agent or foaf:Person who owns this sioc:UserAccount | direct |
+| [role](../slots/role.md) | * <br/> [Role](../classes/Role.md) | A Role that this UserAccount has | direct |
 | [status](../slots/status.md) | 0..1 <br/> [Concept](../classes/Concept.md) | The current operational or administrative state of the resource | direct |
 | [userProfile](../slots/userProfile.md) | 0..1 <br/> [UserProfile](../classes/UserProfile.md) | Profile containing supplementary information associated with the account | direct |
 | [email](../slots/email.md) | 0..1 <br/> [String](../types/String.md) | The email address | direct |
@@ -99,6 +99,10 @@ URI: [sioc:UserAccount](http://rdfs.org/sioc/ns#UserAccount)
 
 
 
+
+## See Also
+
+* [https://rdfs.org/sioc/ns](https://rdfs.org/sioc/ns)
 
 ## Identifier and Mapping Information
 
@@ -138,9 +142,11 @@ URI: [sioc:UserAccount](http://rdfs.org/sioc/ns#UserAccount)
 <details>
 ```yaml
 name: UserAccount
-description: A SIOC user account.
+description: A user account in an online community site.
 title: User account
 from_schema: https://w3id.org/ramo/
+see_also:
+- https://rdfs.org/sioc/ns
 slots:
 - accountHolder
 - role
@@ -183,9 +189,11 @@ class_uri: sioc:UserAccount
 <details>
 ```yaml
 name: UserAccount
-description: A SIOC user account.
+description: A user account in an online community site.
 title: User account
 from_schema: https://w3id.org/ramo/
+see_also:
+- https://rdfs.org/sioc/ns
 slot_usage:
   accountHolder:
     name: accountHolder
@@ -215,9 +223,11 @@ slot_usage:
 attributes:
   accountHolder:
     name: accountHolder
-    description: The person who holds the account.
+    description: Refers to the foaf:Agent or foaf:Person who owns this sioc:UserAccount.
     title: account holder
     from_schema: https://w3id.org/ramo/
+    see_also:
+    - https://rdfs.org/sioc/ns
     rank: 1000
     slot_uri: sioc:account_of
     alias: accountHolder
@@ -229,9 +239,11 @@ attributes:
     multivalued: false
   role:
     name: role
-    description: Role assigned to an account.
+    description: A Role that this UserAccount has.
     title: role
     from_schema: https://w3id.org/ramo/
+    see_also:
+    - https://rdfs.org/sioc/ns
     rank: 1000
     slot_uri: sioc:has_function
     alias: role
@@ -279,6 +291,8 @@ attributes:
     description: The email address.
     title: email
     from_schema: https://w3id.org/ramo/
+    see_also:
+    - https://github.com/EVORA-project/evora-ontology/blob/5a1c6f4a0700581d9d539a29ab3576bed6cd504e/models/evora_schema.yaml
     rank: 1000
     slot_uri: evorao:email
     alias: email

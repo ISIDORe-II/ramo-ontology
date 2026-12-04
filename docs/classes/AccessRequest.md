@@ -254,15 +254,15 @@ URI: [ramo:AccessRequest](https://w3id.org/ramo/AccessRequest)
 | [userAccount](../slots/userAccount.md) | 1 <br/> [UserAccount](../classes/UserAccount.md) | Account under which the submission was made | direct |
 | [requestedItem](../slots/requestedItem.md) | 1..* <br/> [RequestedItem](../classes/RequestedItem.md) | A requested line item included in or covered by the record | direct |
 | [projectContext](../slots/projectContext.md) | 1 <br/> [ProjectContext](../classes/ProjectContext.md) | Project information that explains the purpose of the request | direct |
-| [submittedAt](../slots/submittedAt.md) | 1 <br/> [Datetime](../types/Datetime.md) | Date and time when the resource was submitted | direct |
+| [submittedAt](../slots/submittedAt.md) | 1 <br/> [Datetime](../types/Datetime.md) | Date of submission of the resource | direct |
 | [preferredPeriod](../slots/preferredPeriod.md) | 0..1 <br/> [Interval](../classes/Interval.md) | The time interval preferred for a planned activity | direct |
 | [applicationMotivation](../slots/applicationMotivation.md) | 0..1 <br/> [String](../types/String.md) | Why the requested services support this project; distinct from the general pr... | direct |
 | [status](../slots/status.md) | 0..1 <br/> [Concept](../classes/Concept.md) | The current operational or administrative state of the resource | direct |
 | [parentRequest](../slots/parentRequest.md) | 0..1 <br/> [AccessRequest](../classes/AccessRequest.md) | The request of which this request forms a part | direct |
 | [subRequest](../slots/subRequest.md) | * <br/> [AccessRequest](../classes/AccessRequest.md) | A subsidiary request forming part of this request | direct |
 | [provider](../slots/provider.md) | 1..* <br/> [Provider](../classes/Provider.md) | An organisation providing the resource or access concerned | direct |
-| [createdAt](../slots/createdAt.md) | 0..1 <br/> [Datetime](../types/Datetime.md) | Date and time when the resource was first created | direct |
-| [modified](../slots/modified.md) | 0..1 <br/> [Datetime](../types/Datetime.md) | Date and time when the described resource was modified | direct |
+| [createdAt](../slots/createdAt.md) | 0..1 <br/> [Datetime](../types/Datetime.md) | Date of creation of the resource | direct |
+| [modified](../slots/modified.md) | 0..1 <br/> [Datetime](../types/Datetime.md) | Date on which the resource was changed | direct |
 | [modifiedBy](../slots/modifiedBy.md) | 0..1 <br/> [UserAccount](../classes/UserAccount.md) | Account responsible for the recorded modification | direct |
 | [revisionHistory](../slots/revisionHistory.md) | * <br/> [Revision](../classes/Revision.md) | A recorded revision from which an earlier state of the resource can be retrie... | direct |
 | [message](../slots/message.md) | * <br/> [Message](../classes/Message.md) | Message linked to this record | direct |
@@ -669,6 +669,8 @@ attributes:
     description: An unambiguous reference to the resource within a given context.
     title: identifier
     from_schema: https://w3id.org/ramo/
+    see_also:
+    - https://www.dublincore.org/specifications/dublin-core/dcmi-terms/dublin_core_terms.ttl
     rank: 1000
     slot_uri: dct:identifier
     alias: identifier
@@ -726,9 +728,11 @@ attributes:
     multivalued: false
   submittedAt:
     name: submittedAt
-    description: Date and time when the resource was submitted.
+    description: Date of submission of the resource.
     title: submitted at
     from_schema: https://w3id.org/ramo/
+    see_also:
+    - https://www.dublincore.org/specifications/dublin-core/dcmi-terms/dublin_core_terms.ttl
     rank: 1000
     slot_uri: dct:dateSubmitted
     alias: submittedAt
@@ -836,9 +840,11 @@ attributes:
     multivalued: true
   createdAt:
     name: createdAt
-    description: Date and time when the resource was first created.
+    description: Date of creation of the resource.
     title: created at
     from_schema: https://w3id.org/ramo/
+    see_also:
+    - https://www.dublincore.org/specifications/dublin-core/dcmi-terms/dublin_core_terms.ttl
     rank: 1000
     slot_uri: dct:created
     alias: createdAt
@@ -850,9 +856,11 @@ attributes:
     multivalued: false
   modified:
     name: modified
-    description: Date and time when the described resource was modified.
+    description: Date on which the resource was changed.
     title: modified
     from_schema: https://w3id.org/ramo/
+    see_also:
+    - https://www.dublincore.org/specifications/dublin-core/dcmi-terms/dublin_core_terms.ttl
     rank: 1000
     slot_uri: dct:modified
     alias: modified

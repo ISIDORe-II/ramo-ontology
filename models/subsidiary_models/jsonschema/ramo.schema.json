@@ -219,7 +219,7 @@
                     ]
                 },
                 "dateIssued": {
-                    "description": "Date and time when the record was formally issued.",
+                    "description": "Date of formal issuance of the resource.",
                     "format": "date-time",
                     "type": [
                         "string",
@@ -502,7 +502,7 @@
                     ]
                 },
                 "createdAt": {
-                    "description": "Date and time when the resource was first created.",
+                    "description": "Date of creation of the resource.",
                     "format": "date-time",
                     "type": [
                         "string",
@@ -552,7 +552,7 @@
                     ]
                 },
                 "modified": {
-                    "description": "Date and time when the described resource was modified.",
+                    "description": "Date on which the resource was changed.",
                     "format": "date-time",
                     "type": [
                         "string",
@@ -682,7 +682,7 @@
                     ]
                 },
                 "submittedAt": {
-                    "description": "Date and time when the resource was submitted.",
+                    "description": "Date of submission of the resource.",
                     "format": "date-time",
                     "type": "string"
                 },
@@ -704,7 +704,7 @@
         },
         "Agent": {
             "additionalProperties": false,
-            "description": "An agent acting in the recorded context.",
+            "description": "An agent (eg. person, group, software or physical artifact).",
             "title": "Agent",
             "type": "object"
         },
@@ -847,7 +847,7 @@
                     "description": "The exact version used to generate the document. A local default can be changed. The template is not the agreement file."
                 },
                 "version": {
-                    "description": "A name or identifier distinguishing a particular version of a resource.",
+                    "description": "The version indicator (name or identifier) of a resource.",
                     "type": [
                         "string",
                         "null"
@@ -859,19 +859,28 @@
         },
         "AlternateName": {
             "additionalProperties": false,
-            "description": "Reference to an alternate name record.",
+            "description": "List of other names for things.",
+            "properties": {
+                "title": {
+                    "description": "A name given to the resource.",
+                    "type": "string"
+                }
+            },
+            "required": [
+                "title"
+            ],
             "title": "AlternateName",
             "type": "object"
         },
         "Concept": {
             "additionalProperties": false,
-            "description": "An identified term from a controlled vocabulary.",
+            "description": "An idea or notion; a unit of thought.",
             "title": "Concept",
             "type": "object"
         },
         "Constraint": {
             "additionalProperties": false,
-            "description": "A constraint on an information concept.",
+            "description": "Limitation applied to an Information Concept.",
             "title": "Constraint",
             "type": "object"
         },
@@ -902,7 +911,7 @@
                     "description": "What the cost is for, such as shipping, travel or accommodation."
                 },
                 "currency": {
-                    "description": "Currency used for monetary amounts on this record, expressed as a three-letter ISO 4217 code.",
+                    "description": "The three-letter currency code used to identify a currency, as defined by ISO 4217 (e.g. EUR or GBP).",
                     "type": [
                         "string",
                         "null"
@@ -927,7 +936,7 @@
         },
         "Criterion": {
             "additionalProperties": false,
-            "description": "A question or rule used to assess something; not the result of assessing it.",
+            "description": "Condition for evaluation or assessment.",
             "properties": {
                 "criterionLabelAndDefinition": {
                     "description": "What is assessed and how to interpret it.",
@@ -971,7 +980,7 @@
                 },
                 "criterion": {
                     "$ref": "#/$defs/Criterion",
-                    "description": "Reference to the question or rule being assessed."
+                    "description": "See the official CAV definition at the source linked below."
                 },
                 "numericResult": {
                     "description": "Number on the scale defined for the criterion.",
@@ -989,7 +998,16 @@
         },
         "Doi": {
             "additionalProperties": false,
-            "description": "Reference to an identified DOI record.",
+            "description": "A unique string identifier assigned to a digital object, providing a permanent link for reliable citation and access.  The Digital Object Identifier (DOI) is a persistent identifier that is an ISO standard.",
+            "properties": {
+                "title": {
+                    "description": "A name given to the resource.",
+                    "type": "string"
+                }
+            },
+            "required": [
+                "title"
+            ],
             "title": "Doi",
             "type": "object"
         },
@@ -1025,20 +1043,63 @@
         },
         "Evidence": {
             "additionalProperties": false,
-            "description": "Evidence used to substantiate whether a requirement is met.",
+            "description": "Proof that a Requirement is met.",
             "title": "Evidence",
             "type": "object"
         },
         "ExternalRelatedReference": {
             "additionalProperties": false,
             "description": "A reference that permits to retrieve an item from an external provider.",
+            "properties": {
+                "reference": {
+                    "description": "The identifier reference of the connected external item.",
+                    "type": "string"
+                },
+                "referenceLabel": {
+                    "description": "Human-readable label informing what this reference is about.",
+                    "type": "string"
+                },
+                "referenceProviderName": {
+                    "description": "The name for the reference provider.",
+                    "type": "string"
+                },
+                "referenceProviderPrefix": {
+                    "description": "The url prefix that once completed with the reference will lead to the linked external resource.",
+                    "type": "string"
+                }
+            },
+            "required": [
+                "reference",
+                "referenceLabel",
+                "referenceProviderPrefix",
+                "referenceProviderName"
+            ],
             "title": "ExternalRelatedReference",
             "type": "object"
         },
         "File": {
             "additionalProperties": false,
-            "description": "A file referenced in an access case or profile.",
+            "description": "Digital document or record stored in a specific format that contains data or information.",
             "properties": {
+                "contentUrl": {
+                    "description": "The web address or location where the file content is stored and can be accessed or downloaded.",
+                    "type": "string"
+                },
+                "description": {
+                    "description": "An account of the resource.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "format": {
+                    "description": "The file type or format that indicates how the data within the file is structured.",
+                    "type": "string"
+                },
+                "name": {
+                    "description": "A name for some thing.",
+                    "type": "string"
+                },
                 "qualificationHolder": {
                     "description": "Person or organisation whose qualification or authorisation the file documents.",
                     "items": {
@@ -1050,6 +1111,11 @@
                     ]
                 }
             },
+            "required": [
+                "name",
+                "contentUrl",
+                "format"
+            ],
             "title": "File",
             "type": "object"
         },
@@ -1086,14 +1152,14 @@
                     "description": "The specific revision taken into account when preparing this record."
                 },
                 "currency": {
-                    "description": "Currency used for monetary amounts on this record, expressed as a three-letter ISO 4217 code.",
+                    "description": "The three-letter currency code used to identify a currency, as defined by ISO 4217 (e.g. EUR or GBP).",
                     "type": [
                         "string",
                         "null"
                     ]
                 },
                 "dateIssued": {
-                    "description": "Date and time when the record was formally issued.",
+                    "description": "Date of formal issuance of the resource.",
                     "format": "date-time",
                     "type": [
                         "string",
@@ -1176,22 +1242,63 @@
         },
         "FundingSource": {
             "additionalProperties": false,
-            "description": "Reference to a source of financial support.",
+            "description": "A program, grant, or project providing financial support for the access or use of a product or service, either fully or partially.",
+            "properties": {
+                "description": {
+                    "description": "An account of the resource.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "eligibilityCriteria": {
+                    "description": "Conditions under which individuals or organisations may benefit from the financial mechanism, including access rules, eligibility requirements, or geographical/institutional restrictions. May be expressed as text or as a link to a formal eligibility statement.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "funder": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/Organization"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The organization providing the financial support."
+                },
+                "grantNumber": {
+                    "description": "A formal reference or agreement number assigned by the funding body.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "title": {
+                    "description": "A name given to the resource.",
+                    "type": "string"
+                }
+            },
+            "required": [
+                "title"
+            ],
             "title": "FundingSource",
             "type": "object"
         },
         "InformationRequirement": {
             "additionalProperties": false,
-            "description": "A requirement for information.",
+            "description": "Requested data that is to be proven by Evidence.",
             "title": "InformationRequirement",
             "type": "object"
         },
         "Instant": {
             "additionalProperties": false,
-            "description": "A temporal entity with zero extent or duration.",
+            "description": "A temporal entity with zero extent or duration",
             "properties": {
                 "inXSDDate": {
-                    "description": "Position of an instant expressed as a date.",
+                    "description": "Position of an instant, expressed using xsd:date",
                     "format": "date",
                     "type": [
                         "string",
@@ -1199,7 +1306,7 @@
                     ]
                 },
                 "inXSDDateTimeStamp": {
-                    "description": "Position of an instant expressed as a timestamp with a timezone.",
+                    "description": "Position of an instant, expressed using xsd:dateTimeStamp",
                     "format": "date-time",
                     "type": [
                         "string",
@@ -1212,7 +1319,7 @@
         },
         "Interval": {
             "additionalProperties": false,
-            "description": "A temporal entity with an extent or duration.",
+            "description": "A temporal entity with an extent or duration",
             "properties": {
                 "hasBeginning": {
                     "anyOf": [
@@ -1242,7 +1349,7 @@
         },
         "Invoice": {
             "additionalProperties": false,
-            "description": "An invoice for goods or services.",
+            "description": "An invoice for payment of goods or services.",
             "properties": {
                 "billedItemOrProvision": {
                     "description": "Provision or requested items being billed.",
@@ -1263,7 +1370,7 @@
                     "description": "Who is being billed. This might be the user or an infrastructure that arranged the access."
                 },
                 "currency": {
-                    "description": "Currency used for monetary amounts on this record, expressed as a three-letter ISO 4217 code.",
+                    "description": "The three-letter currency code used to identify a currency, as defined by ISO 4217 (e.g. EUR or GBP).",
                     "type": [
                         "string",
                         "null"
@@ -1281,7 +1388,7 @@
                     "type": "string"
                 },
                 "issueDate": {
-                    "description": "Date on which the document was formally issued.",
+                    "description": "Date of formal issuance of the resource.",
                     "format": "date",
                     "type": "string"
                 },
@@ -1369,7 +1476,7 @@
         },
         "Organization": {
             "additionalProperties": false,
-            "description": "An organisation linked to the person or access case.",
+            "description": "An organization.",
             "title": "Organization",
             "type": "object"
         },
@@ -1385,7 +1492,7 @@
                     ]
                 },
                 "description": {
-                    "description": "An account of the nature or content of the resource.",
+                    "description": "An account of the resource.",
                     "type": [
                         "string",
                         "null"
@@ -1434,14 +1541,14 @@
         },
         "Permission": {
             "additionalProperties": false,
-            "description": "An action allowed by a Role, such as read, submit or update.",
+            "description": "A Permission describes a type of action that can be performed on an object that is within the scope of a Role, e.g. a Site, Forum, etc.",
             "properties": {
                 "description": {
-                    "description": "An account of the nature or content of the resource.",
+                    "description": "An account of the resource.",
                     "type": "string"
                 },
                 "label": {
-                    "description": "Human-readable label for the resource.",
+                    "description": "A human-readable name for the subject.",
                     "type": "string"
                 }
             },
@@ -1454,7 +1561,7 @@
         },
         "Person": {
             "additionalProperties": false,
-            "description": "The person who holds an account or acts in a case.",
+            "description": "A person.",
             "properties": {
                 "firstName": {
                     "description": "The first name of a person.",
@@ -1471,7 +1578,7 @@
                     ]
                 },
                 "memberOf": {
-                    "description": "Organisation of which the person is a member.",
+                    "description": "Indicates that a person is a member of the Organization with no indication of the nature of that membership or the role played. Note that the choice of property name is not meant to limit the property to only formal membership arrangements, it is also indended to cover related concepts such as affilliation or other involvement in the organization. Extensions can specialize this relationship to indicate particular roles within the organization or more nuanced relationships to the organization. Has an optional inverse, `org:hasmember`.",
                     "items": {
                         "$ref": "#/$defs/Organization"
                     },
@@ -1489,7 +1596,7 @@
             "description": "Information about a project that explains the purpose of a request.",
             "properties": {
                 "alternateName": {
-                    "description": "An alternative name for the resource, such as an acronym.",
+                    "description": "Any other name under which the entity can be known.",
                     "items": {
                         "$ref": "#/$defs/AlternateName"
                     },
@@ -1499,7 +1606,7 @@
                     ]
                 },
                 "description": {
-                    "description": "An account of the nature or content of the resource.",
+                    "description": "An account of the resource.",
                     "type": "string"
                 },
                 "intendedUse": {
@@ -1520,7 +1627,7 @@
                     ]
                 },
                 "iri": {
-                    "description": "Identifiers or links that refer to this same project, rather than to a different project or funder.",
+                    "description": "International Resource Identifier (IRI) that uniquely identifies or refers to the resource. IRIs include URIs, and URIs include URLs.",
                     "items": {
                         "type": "string"
                     },
@@ -1595,7 +1702,7 @@
         },
         "Provider": {
             "additionalProperties": false,
-            "description": "An organisation providing catalogue products or services.",
+            "description": "A provider of products or services, as a specific organization.",
             "title": "Provider",
             "type": "object"
         },
@@ -1635,7 +1742,7 @@
         },
         "Quotation": {
             "additionalProperties": false,
-            "description": "A quotation for goods or services.",
+            "description": "A formal statement of promise (usually provided in response to a request for quotation) by potential supplier to supply goods or services at specified prices and within a specified period. Acceptance of the quotation by the buyer constitutes an agreement binding on both parties.",
             "properties": {
                 "consideredVersion": {
                     "anyOf": [
@@ -1649,7 +1756,7 @@
                     "description": "The specific revision taken into account when preparing this record."
                 },
                 "currency": {
-                    "description": "Currency used for monetary amounts on this record, expressed as a three-letter ISO 4217 code.",
+                    "description": "The three-letter currency code used to identify a currency, as defined by ISO 4217 (e.g. EUR or GBP).",
                     "type": [
                         "string",
                         "null"
@@ -1699,7 +1806,7 @@
                     "description": "The interval during which the resource is valid."
                 },
                 "version": {
-                    "description": "A name or identifier distinguishing a particular version of a resource.",
+                    "description": "The version indicator (name or identifier) of a resource.",
                     "type": "string"
                 }
             },
@@ -1765,7 +1872,7 @@
                     ]
                 },
                 "currency": {
-                    "description": "Currency used for monetary amounts on this record, expressed as a three-letter ISO 4217 code.",
+                    "description": "The three-letter currency code used to identify a currency, as defined by ISO 4217 (e.g. EUR or GBP).",
                     "type": [
                         "string",
                         "null"
@@ -1904,7 +2011,7 @@
                     ]
                 },
                 "modified": {
-                    "description": "Date and time when the described resource was modified.",
+                    "description": "Date on which the resource was changed.",
                     "format": "date-time",
                     "type": "string"
                 },
@@ -1932,10 +2039,10 @@
                             "type": "null"
                         }
                     ],
-                    "description": "The preceding version of the same resource in a revision sequence."
+                    "description": "The previous version of a resource in a lineage [PAV]."
                 },
                 "version": {
-                    "description": "A name or identifier distinguishing a particular version of a resource.",
+                    "description": "The version indicator (name or identifier) of a resource.",
                     "type": "string"
                 }
             },
@@ -1949,10 +2056,10 @@
         },
         "Role": {
             "additionalProperties": false,
-            "description": "What an account may do, within a stated scope.",
+            "description": "A Role is a function of a UserAccount within a scope of a particular Forum, Site, etc.",
             "properties": {
                 "permission": {
-                    "description": "Action type that this role may perform.",
+                    "description": "A Permission assigned to a Role.",
                     "items": {
                         "$ref": "#/$defs/Permission"
                     },
@@ -1986,11 +2093,11 @@
         },
         "UserAccount": {
             "additionalProperties": false,
-            "description": "A SIOC user account.",
+            "description": "A user account in an online community site.",
             "properties": {
                 "accountHolder": {
                     "$ref": "#/$defs/Person",
-                    "description": "The person who holds the account."
+                    "description": "Refers to the foaf:Agent or foaf:Person who owns this sioc:UserAccount."
                 },
                 "email": {
                     "description": "The email address.",
@@ -2000,7 +2107,7 @@
                     ]
                 },
                 "role": {
-                    "description": "Role assigned to an account.",
+                    "description": "A Role that this UserAccount has.",
                     "items": {
                         "$ref": "#/$defs/Role"
                     },

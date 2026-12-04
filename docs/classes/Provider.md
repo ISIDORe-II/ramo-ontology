@@ -3,7 +3,7 @@
 # Class: Provider (Provider) 
 
 
-_An organisation providing catalogue products or services._
+_A provider of products or services, as a specific organization._
 
 
 
@@ -51,6 +51,10 @@ URI: [evorao:Provider](https://w3id.org/evorao/Provider)
 
 
 
+## See Also
+
+* [https://github.com/EVORA-project/evora-ontology/blob/5a1c6f4a0700581d9d539a29ab3576bed6cd504e/models/evora_schema.yaml](https://github.com/EVORA-project/evora-ontology/blob/5a1c6f4a0700581d9d539a29ab3576bed6cd504e/models/evora_schema.yaml)
+
 ## Identifier and Mapping Information
 
 
@@ -89,9 +93,11 @@ URI: [evorao:Provider](https://w3id.org/evorao/Provider)
 <details>
 ```yaml
 name: Provider
-description: An organisation providing catalogue products or services.
+description: A provider of products or services, as a specific organization.
 title: Provider
 from_schema: https://w3id.org/ramo/
+see_also:
+- https://github.com/EVORA-project/evora-ontology/blob/5a1c6f4a0700581d9d539a29ab3576bed6cd504e/models/evora_schema.yaml
 class_uri: evorao:Provider
 
 ```
@@ -102,9 +108,11 @@ class_uri: evorao:Provider
 <details>
 ```yaml
 name: Provider
-description: An organisation providing catalogue products or services.
+description: A provider of products or services, as a specific organization.
 title: Provider
 from_schema: https://w3id.org/ramo/
+see_also:
+- https://github.com/EVORA-project/evora-ontology/blob/5a1c6f4a0700581d9d539a29ab3576bed6cd504e/models/evora_schema.yaml
 class_uri: evorao:Provider
 
 ```

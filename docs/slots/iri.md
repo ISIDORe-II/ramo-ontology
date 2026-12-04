@@ -3,7 +3,7 @@
 # Slot: iri (iri) 
 
 
-_Identifiers or links that refer to this same project, rather than to a different project or funder._
+_International Resource Identifier (IRI) that uniquely identifies or refers to the resource. IRIs include URIs, and URIs include URLs._
 
 
 
@@ -38,6 +38,10 @@ Alias: iri
 
 
 
+## See Also
+
+* [https://github.com/EVORA-project/evora-ontology/blob/5a1c6f4a0700581d9d539a29ab3576bed6cd504e/models/evora_schema.yaml](https://github.com/EVORA-project/evora-ontology/blob/5a1c6f4a0700581d9d539a29ab3576bed6cd504e/models/evora_schema.yaml)
+
 ## Identifier and Mapping Information
 
 
@@ -69,10 +73,12 @@ Alias: iri
 <details>
 ```yaml
 name: iri
-description: Identifiers or links that refer to this same project, rather than to
-  a different project or funder.
+description: International Resource Identifier (IRI) that uniquely identifies or refers
+  to the resource. IRIs include URIs, and URIs include URLs.
 title: iri
 from_schema: https://w3id.org/ramo/
+see_also:
+- https://github.com/EVORA-project/evora-ontology/blob/5a1c6f4a0700581d9d539a29ab3576bed6cd504e/models/evora_schema.yaml
 rank: 1000
 slot_uri: evorao:iri
 alias: iri

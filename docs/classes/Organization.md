@@ -3,7 +3,7 @@
 # Class: Organization (Organization) 
 
 
-_An organisation linked to the person or access case._
+_An organization._
 
 
 
@@ -44,11 +44,16 @@ URI: [foaf:Organization](http://xmlns.com/foaf/0.1/Organization)
 | ---  | --- | --- | --- |
 | [ProjectContext](../classes/ProjectContext.md) | [participatingOrganisation](../slots/participatingOrganisation.md) | range | [Organization](../classes/Organization.md) |
 | [Person](../classes/Person.md) | [memberOf](../slots/memberOf.md) | range | [Organization](../classes/Organization.md) |
+| [FundingSource](../classes/FundingSource.md) | [funder](../slots/funder.md) | range | [Organization](../classes/Organization.md) |
 
 
 
 
 
+
+## See Also
+
+* [https://xmlns.com/foaf/spec/index.rdf](https://xmlns.com/foaf/spec/index.rdf)
 
 ## Identifier and Mapping Information
 
@@ -88,9 +93,11 @@ URI: [foaf:Organization](http://xmlns.com/foaf/0.1/Organization)
 <details>
 ```yaml
 name: Organization
-description: An organisation linked to the person or access case.
+description: An organization.
 title: Organization
 from_schema: https://w3id.org/ramo/
+see_also:
+- https://xmlns.com/foaf/spec/index.rdf
 class_uri: foaf:Organization
 
 ```
@@ -101,9 +108,11 @@ class_uri: foaf:Organization
 <details>
 ```yaml
 name: Organization
-description: An organisation linked to the person or access case.
+description: An organization.
 title: Organization
 from_schema: https://w3id.org/ramo/
+see_also:
+- https://xmlns.com/foaf/spec/index.rdf
 class_uri: foaf:Organization
 
 ```

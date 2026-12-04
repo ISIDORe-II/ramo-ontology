@@ -3,7 +3,7 @@
 # Slot: submitted at (submittedAt) 
 
 
-_Date and time when the resource was submitted._
+_Date of submission of the resource._
 
 
 
@@ -38,6 +38,10 @@ Alias: submittedAt
 
 
 
+## See Also
+
+* [https://www.dublincore.org/specifications/dublin-core/dcmi-terms/dublin_core_terms.ttl](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/dublin_core_terms.ttl)
+
 ## Identifier and Mapping Information
 
 
@@ -69,9 +73,11 @@ Alias: submittedAt
 <details>
 ```yaml
 name: submittedAt
-description: Date and time when the resource was submitted.
+description: Date of submission of the resource.
 title: submitted at
 from_schema: https://w3id.org/ramo/
+see_also:
+- https://www.dublincore.org/specifications/dublin-core/dcmi-terms/dublin_core_terms.ttl
 rank: 1000
 slot_uri: dct:dateSubmitted
 alias: submittedAt

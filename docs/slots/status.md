@@ -23,7 +23,7 @@ Alias: status
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
 | [Agreement](../classes/Agreement.md) | An agreement between parties concerning one or more specified objects or acti... |  yes  |
-| [UserAccount](../classes/UserAccount.md) | A SIOC user account |  yes  |
+| [UserAccount](../classes/UserAccount.md) | A user account in an online community site |  yes  |
 | [AccessRequest](../classes/AccessRequest.md) | A request for access to one or more resources |  yes  |
 | [RequestedItem](../classes/RequestedItem.md) | A line in an access request identifying one requested resource |  yes  |
 | [AccessProvision](../classes/AccessProvision.md) | The delivery or performance of access to one or more requested resources |  yes  |

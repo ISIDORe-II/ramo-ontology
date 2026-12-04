@@ -3,7 +3,7 @@
 # Class: Permission (Permission) 
 
 
-_An action allowed by a Role, such as read, submit or update._
+_A Permission describes a type of action that can be performed on an object that is within the scope of a Role, e.g. a Site, Forum, etc._
 
 
 
@@ -37,8 +37,8 @@ URI: [sioca:Permission](http://rdfs.org/sioc/access#Permission)
 
 | Name | Cardinality and Range | Description | Inheritance |
 | ---  | --- | --- | --- |
-| [label](../slots/label.md) | 1 <br/> [String](../types/String.md) | Human-readable label for the resource | direct |
-| [description](../slots/description.md) | 1 <br/> [String](../types/String.md) | An account of the nature or content of the resource | direct |
+| [label](../slots/label.md) | 1 <br/> [String](../types/String.md) | A human-readable name for the subject | direct |
+| [description](../slots/description.md) | 1 <br/> [String](../types/String.md) | An account of the resource | direct |
 
 
 
@@ -54,6 +54,10 @@ URI: [sioca:Permission](http://rdfs.org/sioc/access#Permission)
 
 
 
+
+## See Also
+
+* [https://rdfs.org/sioc/access](https://rdfs.org/sioc/access)
 
 ## Identifier and Mapping Information
 
@@ -93,9 +97,12 @@ URI: [sioca:Permission](http://rdfs.org/sioc/access#Permission)
 <details>
 ```yaml
 name: Permission
-description: An action allowed by a Role, such as read, submit or update.
+description: A Permission describes a type of action that can be performed on an object
+  that is within the scope of a Role, e.g. a Site, Forum, etc.
 title: Permission
 from_schema: https://w3id.org/ramo/
+see_also:
+- https://rdfs.org/sioc/access
 slots:
 - label
 - description
@@ -120,9 +127,12 @@ class_uri: sioca:Permission
 <details>
 ```yaml
 name: Permission
-description: An action allowed by a Role, such as read, submit or update.
+description: A Permission describes a type of action that can be performed on an object
+  that is within the scope of a Role, e.g. a Site, Forum, etc.
 title: Permission
 from_schema: https://w3id.org/ramo/
+see_also:
+- https://rdfs.org/sioc/access
 slot_usage:
   label:
     name: label
@@ -137,9 +147,11 @@ slot_usage:
 attributes:
   label:
     name: label
-    description: Human-readable label for the resource.
+    description: A human-readable name for the subject.
     title: label
     from_schema: https://w3id.org/ramo/
+    see_also:
+    - https://www.w3.org/2000/01/rdf-schema.ttl
     rank: 1000
     slot_uri: rdfs:label
     alias: label
@@ -151,9 +163,11 @@ attributes:
     multivalued: false
   description:
     name: description
-    description: An account of the nature or content of the resource.
+    description: An account of the resource.
     title: description
     from_schema: https://w3id.org/ramo/
+    see_also:
+    - https://www.dublincore.org/specifications/dublin-core/dcmi-terms/dublin_core_terms.ttl
     rank: 1000
     slot_uri: dct:description
     alias: description
@@ -161,6 +175,8 @@ attributes:
     domain_of:
     - ProjectContext
     - Permission
+    - FundingSource
+    - File
     - Output
     range: string
     required: true

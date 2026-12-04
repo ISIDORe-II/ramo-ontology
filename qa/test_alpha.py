@@ -38,3 +38,15 @@ g=Graph();g.add((E.project,RDF.type,R.ProjectContext));D=Namespace('http://purl.
 g.add((E.project,D.title,Literal('A project',datatype=XSD.string)));g.add((E.project,D.description,Literal('Access objectives',datatype=XSD.string)));g.add((E.project,R.projectPeriod,E.period));g.add((E.period,RDF.type,T.Interval));g.add((E.period,T.hasBeginning,E.day));g.add((E.day,RDF.type,T.Instant));g.add((E.day,T.inXSDDate,Literal('2026-12-04',datatype=XSD.date)));check(g,True)
 g.set((E.period,T.hasBeginning,Literal('2026-12-04',datatype=XSD.date)));check(g,False)
 print('PASS: staging RDF + SHACL; 17 positive/negative fixture checks and named SKOS value assertions.')
+
+# The direct external IRI and a structured external reference are two distinct uses.
+V=Namespace('https://w3id.org/evorao/')
+g=Graph();g.add((E.output,RDF.type,R.Output));g.add((E.output,R.externalReferenceRecord,E.ref))
+g.add((E.ref,RDF.type,V.ExternalRelatedReference))
+for key,val in [('reference','abc'),('referenceLabel','External record'),('referenceProviderPrefix','https://example.org/records/'),('referenceProviderName','Example provider')]:
+ g.add((E.ref,V[key],Literal(val,datatype=XSD.string)))
+check(g,True)
+for key in ['reference','referenceLabel','referenceProviderPrefix','referenceProviderName']:
+ old=next(g.triples((E.ref,V[key],None)));g.remove(old);check(g,False);g.add(old)
+g=Graph();g.add((E.output,RDF.type,R.Output));g.add((E.output,R.externalReferenceIRI,E.other));check(g,True)
+print('PASS: complete structured reference, four missing-field negatives and simple IRI.')

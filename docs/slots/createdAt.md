@@ -3,7 +3,7 @@
 # Slot: created at (createdAt) 
 
 
-_Date and time when the resource was first created._
+_Date of creation of the resource._
 
 
 
@@ -38,6 +38,10 @@ Alias: createdAt
 
 
 
+## See Also
+
+* [https://www.dublincore.org/specifications/dublin-core/dcmi-terms/dublin_core_terms.ttl](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/dublin_core_terms.ttl)
+
 ## Identifier and Mapping Information
 
 
@@ -69,9 +73,11 @@ Alias: createdAt
 <details>
 ```yaml
 name: createdAt
-description: Date and time when the resource was first created.
+description: Date of creation of the resource.
 title: created at
 from_schema: https://w3id.org/ramo/
+see_also:
+- https://www.dublincore.org/specifications/dublin-core/dcmi-terms/dublin_core_terms.ttl
 rank: 1000
 slot_uri: dct:created
 alias: createdAt

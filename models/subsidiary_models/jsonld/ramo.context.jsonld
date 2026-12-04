@@ -146,6 +146,9 @@
     "content": {
       "@id": "ramo:content"
     },
+    "contentUrl": {
+      "@id": "evorao:contentUrl"
+    },
     "costBasis": {
       "@id": "ramo:costBasis",
       "@type": "@id"
@@ -195,6 +198,9 @@
     },
     "effectiveDate": {
       "@id": "ramo:effectiveDate"
+    },
+    "eligibilityCriteria": {
+      "@id": "evorao:eligibilityCriteria"
     },
     "email": {
       "@id": "evorao:email"
@@ -255,12 +261,19 @@
     "firstName": {
       "@id": "foaf:firstName"
     },
+    "format": {
+      "@id": "evorao:format"
+    },
     "fulfilledItem": {
       "@id": "ramo:fulfilledItem",
       "@type": "@id"
     },
     "fundedAmount": {
       "@id": "ramo:fundedAmount"
+    },
+    "funder": {
+      "@id": "evorao:funder",
+      "@type": "@id"
     },
     "fundingFallback": {
       "@id": "ramo:fundingFallback",
@@ -276,6 +289,9 @@
     "fundingSourceUnderReview": {
       "@id": "ramo:fundingSourceUnderReview",
       "@type": "@id"
+    },
+    "grantNumber": {
+      "@id": "evorao:grantNumber"
     },
     "hasBeginning": {
       "@id": "time:hasBeginning",
@@ -358,6 +374,9 @@
     "modifiedBy": {
       "@id": "ramo:modifiedBy",
       "@type": "@id"
+    },
+    "name": {
+      "@id": "foaf:name"
     },
     "numericResult": {
       "@id": "ramo:numericResult"
@@ -465,9 +484,21 @@
     "recordedAt": {
       "@id": "ramo:recordedAt"
     },
+    "reference": {
+      "@id": "evorao:reference"
+    },
     "referenceIssuer": {
       "@id": "ramo:referenceIssuer",
       "@type": "@id"
+    },
+    "referenceLabel": {
+      "@id": "evorao:referenceLabel"
+    },
+    "referenceProviderName": {
+      "@id": "evorao:referenceProviderName"
+    },
+    "referenceProviderPrefix": {
+      "@id": "evorao:referenceProviderPrefix"
     },
     "relatedPublication": {
       "@id": "ramo:relatedPublication",

@@ -22,7 +22,7 @@ Alias: responseGuidance
 
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
-| [Criterion](../classes/Criterion.md) | A question or rule used to assess something; not the result of assessing it |  yes  |
+| [Criterion](../classes/Criterion.md) | Condition for evaluation or assessment |  yes  |
 
 
 

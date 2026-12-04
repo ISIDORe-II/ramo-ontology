@@ -3,7 +3,7 @@
 # Slot: description (description) 
 
 
-_An account of the nature or content of the resource._
+_An account of the resource._
 
 
 
@@ -24,7 +24,9 @@ Alias: description
 | --- | --- | --- |
 | [Output](../classes/Output.md) | A result produced or supplied in the course of an activity |  yes  |
 | [ProjectContext](../classes/ProjectContext.md) | Information about a project that explains the purpose of a request |  yes  |
-| [Permission](../classes/Permission.md) | An action allowed by a Role, such as read, submit or update |  yes  |
+| [FundingSource](../classes/FundingSource.md) | A program, grant, or project providing financial support for the access or us... |  yes  |
+| [File](../classes/File.md) | Digital document or record stored in a specific format that contains data or ... |  yes  |
+| [Permission](../classes/Permission.md) | A Permission describes a type of action that can be performed on an object th... |  yes  |
 
 
 
@@ -39,6 +41,10 @@ Alias: description
 
 
 
+
+## See Also
+
+* [https://www.dublincore.org/specifications/dublin-core/dcmi-terms/dublin_core_terms.ttl](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/dublin_core_terms.ttl)
 
 ## Identifier and Mapping Information
 
@@ -71,15 +77,19 @@ Alias: description
 <details>
 ```yaml
 name: description
-description: An account of the nature or content of the resource.
+description: An account of the resource.
 title: description
 from_schema: https://w3id.org/ramo/
+see_also:
+- https://www.dublincore.org/specifications/dublin-core/dcmi-terms/dublin_core_terms.ttl
 rank: 1000
 slot_uri: dct:description
 alias: description
 domain_of:
 - ProjectContext
 - Permission
+- FundingSource
+- File
 - Output
 
 ```

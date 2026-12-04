@@ -15,6 +15,8 @@ Developed in ISIDORe II, RAMO describes the request, its evaluation, decisions a
 
 The subsidiary formats serve different uses. For instance, JSON can carry a resource IRI as a string; the JSON-LD context expands it to an IRI node, and the RDF shapes check that it is not a literal. The GraphQL schema is a generated type model, not an ordering API. GraphQL enum symbols use underscores where the shared labels have spaces.
 
+Definitions for reused terms are credited to their respective publishers in the term pages under **See Also**. RAMO's CC0 dedication does not relicense third-party text. Sources include EVORAO, the FOAF Project, the SIOC Project, Dublin Core Metadata Initiative, W3C, SEMIC (CCCEV) and SPAR Ontologies (FRAPO). For the EU CAMSS Assessment Vocabulary (CAV), the term page links to the original definition instead of redistributing its wording. The properties shown on a reused class are the ones described in the RAMO exchange model, not the entire external vocabulary.
+
 ## Source and versions
 
 The RAMO Google Sheet is the authoring source. Each staging sync records the maintainer's reason in its **Log** tab. After a successful build, `metadata_version` identifies the Google Drive revision recorded for the submitted edits; `sync/built.json` also records the fingerprint checked by the importer. These appear after the **first actual Sheet sync**. The initial alpha came from a reviewed snapshot, so no Drive revision is claimed for it. The ontology version is separate: the Sheet's model version plus the current alpha suffix.

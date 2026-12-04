@@ -23,7 +23,7 @@ Alias: revisionHistory
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
 | [Agreement](../classes/Agreement.md) | An agreement between parties concerning one or more specified objects or acti... |  yes  |
-| [Quotation](../classes/Quotation.md) | A quotation for goods or services |  yes  |
+| [Quotation](../classes/Quotation.md) | A formal statement of promise (usually provided in response to a request for ... |  yes  |
 | [AccessRequest](../classes/AccessRequest.md) | A request for access to one or more resources |  yes  |
 
 
