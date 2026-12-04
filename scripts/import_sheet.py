@@ -5,6 +5,10 @@ from openpyxl import load_workbook
 from schemasheets.schemamaker import SchemaMaker
 from linkml_runtime.utils.schemaview import SchemaView
 b=load_workbook('source.xlsx',data_only=True); rows=list(b['CompleteList'].values)[2:]
+import re,yaml,sys
+from fingerprint import signature
+request=json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+assert signature(b)==request['public_input_sha256'], "The live source no longer matches the queued revision."
 with tempfile.TemporaryDirectory() as d:
     files=[]
     for tab in ('Prefixes','Schema','DataTypes','CompleteList','ClassesDetails','PropertiesDetails','PropertiesDomains','EnumeratedValues','AllowedValues'):
@@ -18,6 +22,8 @@ with tempfile.TemporaryDirectory() as d:
             slot=view.induced_slot(r[1],r[0])
             assert slot.slot_uri==r[35],(r[0],r[1],slot.slot_uri,r[35])
 meta=list(b['Schema'].values)[2]
+assert str(meta[9])==request['schema_version'] and re.fullmatch(r'\d+\.\d+\.\d+',str(meta[9]))
+assert str(meta[2])=='https://w3id.org/ramo/' and meta[0]=='RAMO'
 prefix={r[1]:r[2] for r in list(b['Prefixes'].values)[2:] if r[1]}
 prefix['linkml']='https://w3id.org/linkml/'
 S=dict(id=prefix['ramo'],name='RAMO',title=meta[3],description=meta[4],version='0.1.0-alpha.1',license=meta[11],default_prefix='ramo',imports=['linkml:types'],prefixes=prefix,classes={},slots={},types={'externalIri':dict(typeof='uri',uri='rdfs:Resource',description='An external RDF IRI, not a string or a blank node.'),'date_or_datetime':dict(typeof='string',description='A calendar date or a date and time; see the RDF validation profile.'),'timestampWithOffset':dict(typeof='datetime',uri='xsd:dateTimeStamp')},enums={})
@@ -58,4 +64,6 @@ for setname,k,meaning,desc,label,*_ in list(b['EnumeratedValues'].values)[2:]:
 for v in S['classes'].values():
     for k in ('slots','slot_usage'):
         if not v[k]:del v[k]
-Path('ramo.linkml.json').write_text(json.dumps(S,indent=2,ensure_ascii=False)+'\n',encoding='utf8')
+del S['types']['date_or_datetime']  # imported from linkml:types
+S['version']=request['schema_version']+'-alpha.1'
+Path('ramo_schema.yaml').write_text(yaml.safe_dump(S,sort_keys=False,allow_unicode=True),encoding='utf8')

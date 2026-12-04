@@ -1,0 +1,2133 @@
+{
+    "$defs": {
+        "AccessChannel": {
+            "additionalProperties": false,
+            "description": "A means of submitting a request for access to a resource.",
+            "properties": {
+                "channelType": {
+                    "$ref": "#/$defs/Concept",
+                    "description": "How a request can be made. An ordering API is a machine-to-machine channel, not the access page for a person."
+                },
+                "endpointURL": {
+                    "description": "The URL used to reach the channel. For an API, this is distinct from the interface description and the human-facing catalogue page.",
+                    "type": "string"
+                },
+                "exchangeProfile": {
+                    "description": "Versioned description of the exchange rules supported by the channel.",
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "interfaceDescription": {
+                    "description": "Where a compatible system can read the ordering API contract. This is distinct from the endpoint that receives requests.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "operatedBy": {
+                    "$ref": "#/$defs/Agent",
+                    "description": "The agent responsible for operating the resource."
+                }
+            },
+            "required": [
+                "channelType",
+                "endpointURL",
+                "operatedBy"
+            ],
+            "title": "AccessChannel",
+            "type": "object"
+        },
+        "AccessDecision": {
+            "additionalProperties": false,
+            "description": "A formal decision on whether access is granted for the request or items concerned.",
+            "properties": {
+                "basedOnDecision": {
+                    "description": "Earlier decision taken into account. No rule for combining outcomes is implied.",
+                    "items": {
+                        "$ref": "#/$defs/Decision"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "consideredVersion": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/Revision"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The specific revision taken into account when preparing this record."
+                },
+                "decisionCondition": {
+                    "description": "Condition attached to approval or provision.",
+                    "items": {
+                        "$ref": "#/$defs/Thing"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "informedByEvaluation": {
+                    "description": "Evaluation taken into account in reaching this decision.",
+                    "items": {
+                        "$ref": "#/$defs/AccessEvaluation"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "outcome": {
+                    "$ref": "#/$defs/Concept",
+                    "description": "The formal result recorded for the matter decided."
+                },
+                "rationale": {
+                    "description": "The reason given for a recorded conclusion or decision.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "recordedAt": {
+                    "description": "Date and time at which the information was recorded.",
+                    "format": "date-time",
+                    "type": "string"
+                },
+                "responsibleAgent": {
+                    "description": "Person, organisation or panel responsible in the decision-maker role.",
+                    "items": {
+                        "$ref": "#/$defs/Agent"
+                    },
+                    "type": "array"
+                },
+                "scope": {
+                    "description": "The resource or resources to which the subject applies.",
+                    "items": {
+                        "$ref": "#/$defs/Thing"
+                    },
+                    "type": "array"
+                }
+            },
+            "required": [
+                "scope",
+                "outcome",
+                "responsibleAgent",
+                "recordedAt"
+            ],
+            "title": "AccessDecision",
+            "type": "object"
+        },
+        "AccessEvaluation": {
+            "additionalProperties": false,
+            "description": "An individual or collective assessment of the possibilities or conditions of access for a request or its items.",
+            "properties": {
+                "attachment": {
+                    "description": "File attached to this record.",
+                    "items": {
+                        "$ref": "#/$defs/File"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "basedOnEvaluation": {
+                    "description": "Earlier, separately retained evaluations used to reach this conclusion. A collective conclusion is another Access evaluation, not a replacement for its individual inputs.",
+                    "items": {
+                        "$ref": "#/$defs/AccessEvaluation"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "conclusion": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/Concept"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The recommendation, such as eligible, ineligible or more information needed."
+                },
+                "conclusionMethod": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/Concept"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "How a collective conclusion was reached, such as consensus, majority vote or arbitration."
+                },
+                "conclusionMethodText": {
+                    "description": "Description of how the conclusion was reached when no controlled term is used.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "conclusionText": {
+                    "description": "Recommendation recorded in words rather than as a controlled term.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "consideredVersion": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/Revision"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The specific revision taken into account when preparing this record."
+                },
+                "considersCriterion": {
+                    "description": "A stated judgement rule considered in this evaluation.",
+                    "items": {
+                        "$ref": "#/$defs/Criterion"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "criterionAssessment": {
+                    "description": "A result recorded for one assessment criterion.",
+                    "items": {
+                        "$ref": "#/$defs/CriterionAssessment"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "dateIssued": {
+                    "description": "Date and time when the record was formally issued.",
+                    "format": "date-time",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "evaluates": {
+                    "description": "The whole request or selected requested items assessed in this record.",
+                    "items": {
+                        "$ref": "#/$defs/Thing"
+                    },
+                    "type": "array"
+                },
+                "evaluationPanel": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/EvaluationPanel"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The panel involved in the assessment."
+                },
+                "evidenceConsidered": {
+                    "description": "Evidence actually used in this assessment; an attachment is not automatically evidence.",
+                    "items": {
+                        "$ref": "#/$defs/Evidence"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "fundingSourceUnderReview": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/FundingSource"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Source being considered when the evaluation concerns access funding."
+                },
+                "issuedBy": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/UserAccount"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Account that issues the evaluation."
+                },
+                "message": {
+                    "description": "Message linked to this record.",
+                    "items": {
+                        "$ref": "#/$defs/Message"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "rationale": {
+                    "description": "The reason given for a recorded conclusion or decision.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "evaluates"
+            ],
+            "title": "AccessEvaluation",
+            "type": "object"
+        },
+        "AccessProvision": {
+            "additionalProperties": false,
+            "description": "The delivery or performance of access to one or more requested resources.",
+            "properties": {
+                "accessRequest": {
+                    "$ref": "#/$defs/AccessRequest",
+                    "description": "Request for which the access is provided."
+                },
+                "actualCostLine": {
+                    "description": "Final cost line for an item or Service, shipping, travel, or another stated component.",
+                    "items": {
+                        "$ref": "#/$defs/CostComponent"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "actualPeriod": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/Interval"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The interval during which the activity took place."
+                },
+                "agreement": {
+                    "description": "Agreement associated with this record; the agreement identifies its coverage.",
+                    "items": {
+                        "$ref": "#/$defs/Agreement"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "costComponent": {
+                    "description": "A separately identified charge associated with the resource or activity.",
+                    "items": {
+                        "$ref": "#/$defs/CostComponent"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "deliveredOutput": {
+                    "description": "A result actually delivered through this access, such as a report or data file, rather than a result merely expected from the offer.",
+                    "items": {
+                        "$ref": "#/$defs/Output"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "fulfilledItem": {
+                    "description": "Requested item whose fulfilment is documented by this Provision record.",
+                    "items": {
+                        "$ref": "#/$defs/RequestedItem"
+                    },
+                    "type": "array"
+                },
+                "materialConcerned": {
+                    "description": "Item used, received, analysed or supplied in this particular provision where the generic offer could not specify it. A catalogue link is not required for external material.",
+                    "items": {
+                        "$ref": "#/$defs/Thing"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "materialDescription": {
+                    "description": "Local name, description or reference for material used, received, analysed or supplied during this particular provision.",
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "proofOfDelivery": {
+                    "description": "A file documenting delivery of the resource or performance of the activity.",
+                    "items": {
+                        "$ref": "#/$defs/File"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "provider": {
+                    "$ref": "#/$defs/Provider",
+                    "description": "An organisation providing the resource or access concerned."
+                },
+                "providerFeedback": {
+                    "description": "Feedback from the provider about this provision, distinct from the requester's feedback.",
+                    "items": {
+                        "$ref": "#/$defs/ProviderFeedback"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "resultingPublication": {
+                    "description": "A DOI reference for a publication arising from the access, distinct from a publication cited as background.",
+                    "items": {
+                        "$ref": "#/$defs/Doi"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "status": {
+                    "description": "The current operational or administrative state of the resource.",
+                    "items": {
+                        "$ref": "#/$defs/Concept"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "accessRequest",
+                "fulfilledItem",
+                "provider"
+            ],
+            "title": "AccessProvision",
+            "type": "object"
+        },
+        "AccessRequest": {
+            "additionalProperties": false,
+            "description": "A request for access to one or more resources.",
+            "properties": {
+                "accessChannel": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/AccessChannel"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Channel via which the request was received."
+                },
+                "agreement": {
+                    "description": "Agreement associated with this record; the agreement identifies its coverage.",
+                    "items": {
+                        "$ref": "#/$defs/Agreement"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "applicationMotivation": {
+                    "description": "Why the requested services support this project; distinct from the general project summary.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "assignedFundingSource": {
+                    "description": "Funding source selected for consideration by the receiving infrastructure, not an award.",
+                    "items": {
+                        "$ref": "#/$defs/FundingSource"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "attachment": {
+                    "description": "File attached to this record.",
+                    "items": {
+                        "$ref": "#/$defs/File"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "costComponent": {
+                    "description": "A separately identified charge associated with the resource or activity.",
+                    "items": {
+                        "$ref": "#/$defs/CostComponent"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "createdAt": {
+                    "description": "Date and time when the resource was first created.",
+                    "format": "date-time",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "fundingFallback": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/Concept"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The applicant's stated preference if funding is refused; it does not itself trigger a workflow."
+                },
+                "fundingRequested": {
+                    "description": "Whether financial support is requested.",
+                    "type": [
+                        "boolean",
+                        "null"
+                    ]
+                },
+                "identifier": {
+                    "description": "An unambiguous reference to the resource within a given context.",
+                    "type": "string"
+                },
+                "invoice": {
+                    "description": "An invoice associated with the resource or transaction.",
+                    "items": {
+                        "$ref": "#/$defs/Invoice"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "message": {
+                    "description": "Message linked to this record.",
+                    "items": {
+                        "$ref": "#/$defs/Message"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "modified": {
+                    "description": "Date and time when the described resource was modified.",
+                    "format": "date-time",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "modifiedBy": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/UserAccount"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Account responsible for the recorded modification."
+                },
+                "parentRequest": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/AccessRequest"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The request of which this request forms a part."
+                },
+                "preferredFundingSource": {
+                    "description": "A source of financial support preferred by the applicant.",
+                    "items": {
+                        "$ref": "#/$defs/FundingSource"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "preferredPeriod": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/Interval"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The time interval preferred for a planned activity."
+                },
+                "projectContext": {
+                    "$ref": "#/$defs/ProjectContext",
+                    "description": "Project information that explains the purpose of the request."
+                },
+                "proofOfDelivery": {
+                    "description": "A file documenting delivery of the resource or performance of the activity.",
+                    "items": {
+                        "$ref": "#/$defs/File"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "provider": {
+                    "description": "An organisation providing the resource or access concerned.",
+                    "items": {
+                        "$ref": "#/$defs/Provider"
+                    },
+                    "type": "array"
+                },
+                "qualificationDocument": {
+                    "description": "Reusable file documenting qualification or authorisation.",
+                    "items": {
+                        "$ref": "#/$defs/File"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "quotation": {
+                    "description": "A quotation setting out the proposed terms or price.",
+                    "items": {
+                        "$ref": "#/$defs/Quotation"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "requestedItem": {
+                    "description": "A requested line item included in or covered by the record.",
+                    "items": {
+                        "$ref": "#/$defs/RequestedItem"
+                    },
+                    "type": "array"
+                },
+                "revisionHistory": {
+                    "description": "A recorded revision from which an earlier state of the resource can be retrieved or reconstructed.",
+                    "items": {
+                        "$ref": "#/$defs/Revision"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "status": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/Concept"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The current operational or administrative state of the resource."
+                },
+                "subRequest": {
+                    "description": "A subsidiary request forming part of this request.",
+                    "items": {
+                        "$ref": "#/$defs/AccessRequest"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "submittedAt": {
+                    "description": "Date and time when the resource was submitted.",
+                    "format": "date-time",
+                    "type": "string"
+                },
+                "userAccount": {
+                    "$ref": "#/$defs/UserAccount",
+                    "description": "Account under which the submission was made."
+                }
+            },
+            "required": [
+                "identifier",
+                "userAccount",
+                "requestedItem",
+                "projectContext",
+                "submittedAt",
+                "provider"
+            ],
+            "title": "AccessRequest",
+            "type": "object"
+        },
+        "Agent": {
+            "additionalProperties": false,
+            "description": "An agent acting in the recorded context.",
+            "title": "Agent",
+            "type": "object"
+        },
+        "Agreement": {
+            "additionalProperties": false,
+            "description": "An agreement between parties concerning one or more specified objects or activities.",
+            "properties": {
+                "agreementDocument": {
+                    "description": "A file containing the agreement.",
+                    "items": {
+                        "$ref": "#/$defs/File"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "agreementPeriod": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/Interval"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Interval during which the agreement applies, if known."
+                },
+                "agreementType": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/Concept"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Kind of agreement, such as a service agreement or material transfer agreement."
+                },
+                "contactPerson": {
+                    "description": "Person to contact about the matter described.",
+                    "items": {
+                        "$ref": "#/$defs/Person"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "coveredRecord": {
+                    "description": "Link the items or provisions actually covered, or the whole request if it all applies. Items and provisions can show that link in reverse; it need not be entered twice.",
+                    "items": {
+                        "$ref": "#/$defs/Thing"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "effectiveDate": {
+                    "description": "Date on which the resource takes effect.",
+                    "format": "date",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "otherCoveredObject": {
+                    "description": "Name, description or external reference for an object covered by the agreement but not linked as a record.",
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "qualificationDocument": {
+                    "description": "Reusable file documenting qualification or authorisation.",
+                    "items": {
+                        "$ref": "#/$defs/File"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "receivingParty": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/Agent"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Contracting party receiving what the agreement covers."
+                },
+                "revisionHistory": {
+                    "description": "A recorded revision from which an earlier state of the resource can be retrieved or reconstructed.",
+                    "items": {
+                        "$ref": "#/$defs/Revision"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "status": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/Concept"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The current operational or administrative state of the resource."
+                },
+                "supplyingParty": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/Agent"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Contracting party supplying what the agreement covers. This can be the user rather than the catalogue provider."
+                },
+                "templateUsed": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/File"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The exact version used to generate the document. A local default can be changed. The template is not the agreement file."
+                },
+                "version": {
+                    "description": "A name or identifier distinguishing a particular version of a resource.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "title": "Agreement",
+            "type": "object"
+        },
+        "AlternateName": {
+            "additionalProperties": false,
+            "description": "Reference to an alternate name record.",
+            "title": "AlternateName",
+            "type": "object"
+        },
+        "Concept": {
+            "additionalProperties": false,
+            "description": "An identified term from a controlled vocabulary.",
+            "title": "Concept",
+            "type": "object"
+        },
+        "Constraint": {
+            "additionalProperties": false,
+            "description": "A constraint on an information concept.",
+            "title": "Constraint",
+            "type": "object"
+        },
+        "CostComponent": {
+            "additionalProperties": false,
+            "description": "A separately identifiable charge with a stated purpose and scope.",
+            "properties": {
+                "amount": {
+                    "description": "Monetary amount for this cost component on the stated cost basis.",
+                    "type": [
+                        "number",
+                        "null"
+                    ]
+                },
+                "costBasis": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/Concept"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "For example estimated, quoted, invoiced, paid or borne by the provider; do not treat these as equivalent."
+                },
+                "costType": {
+                    "$ref": "#/$defs/Concept",
+                    "description": "What the cost is for, such as shipping, travel or accommodation."
+                },
+                "currency": {
+                    "description": "Currency used for monetary amounts on this record, expressed as a three-letter ISO 4217 code.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "scope": {
+                    "description": "The resource or resources to which the subject applies.",
+                    "items": {
+                        "$ref": "#/$defs/Thing"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "costType"
+            ],
+            "title": "CostComponent",
+            "type": "object"
+        },
+        "Criterion": {
+            "additionalProperties": false,
+            "description": "A question or rule used to assess something; not the result of assessing it.",
+            "properties": {
+                "criterionLabelAndDefinition": {
+                    "description": "What is assessed and how to interpret it.",
+                    "type": "string"
+                },
+                "responseFormat": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/Concept"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Form of response expected for the criterion, such as a Boolean answer or a numeric rating."
+                },
+                "responseGuidance": {
+                    "description": "Meaning of true and false, or bounds and direction of the rating scale used for this criterion in the stated method.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "criterionLabelAndDefinition"
+            ],
+            "title": "Criterion",
+            "type": "object"
+        },
+        "CriterionAssessment": {
+            "additionalProperties": false,
+            "description": "The result of assessing a subject against one stated criterion.",
+            "properties": {
+                "booleanResult": {
+                    "description": "True or false as defined by the criterion.",
+                    "type": [
+                        "boolean",
+                        "null"
+                    ]
+                },
+                "criterion": {
+                    "$ref": "#/$defs/Criterion",
+                    "description": "Reference to the question or rule being assessed."
+                },
+                "numericResult": {
+                    "description": "Number on the scale defined for the criterion.",
+                    "type": [
+                        "number",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "criterion"
+            ],
+            "title": "CriterionAssessment",
+            "type": "object"
+        },
+        "Doi": {
+            "additionalProperties": false,
+            "description": "Reference to an identified DOI record.",
+            "title": "Doi",
+            "type": "object"
+        },
+        "EvaluationPanel": {
+            "additionalProperties": false,
+            "description": "An identified group of people that assesses a matter collectively.",
+            "properties": {
+                "identifier": {
+                    "description": "An unambiguous reference to the resource within a given context.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "member": {
+                    "description": "Account of a member of the evaluation panel.",
+                    "items": {
+                        "$ref": "#/$defs/UserAccount"
+                    },
+                    "type": "array"
+                },
+                "title": {
+                    "description": "A name given to the resource.",
+                    "type": "string"
+                }
+            },
+            "required": [
+                "title",
+                "member"
+            ],
+            "title": "EvaluationPanel",
+            "type": "object"
+        },
+        "Evidence": {
+            "additionalProperties": false,
+            "description": "Evidence used to substantiate whether a requirement is met.",
+            "title": "Evidence",
+            "type": "object"
+        },
+        "ExternalRelatedReference": {
+            "additionalProperties": false,
+            "description": "A reference that permits to retrieve an item from an external provider.",
+            "title": "ExternalRelatedReference",
+            "type": "object"
+        },
+        "File": {
+            "additionalProperties": false,
+            "description": "A file referenced in an access case or profile.",
+            "properties": {
+                "qualificationHolder": {
+                    "description": "Person or organisation whose qualification or authorisation the file documents.",
+                    "items": {
+                        "$ref": "#/$defs/Agent"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                }
+            },
+            "title": "File",
+            "type": "object"
+        },
+        "FundingDecision": {
+            "additionalProperties": false,
+            "description": "A formal decision on whether financial support is awarded for the scope concerned.",
+            "properties": {
+                "amountAwarded": {
+                    "description": "Amount awarded if known, distinct from the amount invoiced or paid.",
+                    "type": [
+                        "number",
+                        "null"
+                    ]
+                },
+                "basedOnDecision": {
+                    "description": "Earlier decision taken into account. No rule for combining outcomes is implied.",
+                    "items": {
+                        "$ref": "#/$defs/Decision"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "consideredVersion": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/Revision"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The specific revision taken into account when preparing this record."
+                },
+                "currency": {
+                    "description": "Currency used for monetary amounts on this record, expressed as a three-letter ISO 4217 code.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "dateIssued": {
+                    "description": "Date and time when the record was formally issued.",
+                    "format": "date-time",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "externalApprovalReference": {
+                    "description": "Reference assigned by an external funder or decision issuer.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "fundingSource": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/FundingSource"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Source to which the decision applies."
+                },
+                "informedByEvaluation": {
+                    "description": "Evaluation taken into account in reaching this decision.",
+                    "items": {
+                        "$ref": "#/$defs/AccessEvaluation"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "outcome": {
+                    "$ref": "#/$defs/Concept",
+                    "description": "The formal result recorded for the matter decided."
+                },
+                "rationale": {
+                    "description": "The reason given for a recorded conclusion or decision.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "referenceIssuer": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/Agent"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Who issued the external approval reference; not necessarily the infrastructure handling the request."
+                },
+                "scope": {
+                    "description": "The resource or resources to which the subject applies.",
+                    "items": {
+                        "$ref": "#/$defs/Thing"
+                    },
+                    "type": "array"
+                }
+            },
+            "required": [
+                "scope",
+                "outcome"
+            ],
+            "title": "FundingDecision",
+            "type": "object"
+        },
+        "FundingFallbackChoice": {
+            "description": "",
+            "enum": [
+                "continue without funding",
+                "withdraw if not funded"
+            ],
+            "title": "FundingFallbackChoice",
+            "type": "string"
+        },
+        "FundingSource": {
+            "additionalProperties": false,
+            "description": "Reference to a source of financial support.",
+            "title": "FundingSource",
+            "type": "object"
+        },
+        "InformationRequirement": {
+            "additionalProperties": false,
+            "description": "A requirement for information.",
+            "title": "InformationRequirement",
+            "type": "object"
+        },
+        "Instant": {
+            "additionalProperties": false,
+            "description": "A temporal entity with zero extent or duration.",
+            "properties": {
+                "inXSDDate": {
+                    "description": "Position of an instant expressed as a date.",
+                    "format": "date",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "inXSDDateTimeStamp": {
+                    "description": "Position of an instant expressed as a timestamp with a timezone.",
+                    "format": "date-time",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "title": "Instant",
+            "type": "object"
+        },
+        "Interval": {
+            "additionalProperties": false,
+            "description": "A temporal entity with an extent or duration.",
+            "properties": {
+                "hasBeginning": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/Instant"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Beginning of a temporal entity."
+                },
+                "hasEnd": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/Instant"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "End of a temporal entity."
+                }
+            },
+            "title": "Interval",
+            "type": "object"
+        },
+        "Invoice": {
+            "additionalProperties": false,
+            "description": "An invoice for goods or services.",
+            "properties": {
+                "billedItemOrProvision": {
+                    "description": "Provision or requested items being billed.",
+                    "items": {
+                        "$ref": "#/$defs/Thing"
+                    },
+                    "type": "array"
+                },
+                "billedParty": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/Agent"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Who is being billed. This might be the user or an infrastructure that arranged the access."
+                },
+                "currency": {
+                    "description": "Currency used for monetary amounts on this record, expressed as a three-letter ISO 4217 code.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "finalCostLine": {
+                    "description": "A repeatable billed cost line for an item or Service, shipping, travel, or another stated component.",
+                    "items": {
+                        "$ref": "#/$defs/CostComponent"
+                    },
+                    "type": "array"
+                },
+                "identifier": {
+                    "description": "An unambiguous reference to the resource within a given context.",
+                    "type": "string"
+                },
+                "issueDate": {
+                    "description": "Date on which the document was formally issued.",
+                    "format": "date",
+                    "type": "string"
+                },
+                "issuer": {
+                    "$ref": "#/$defs/Agent",
+                    "description": "Agent responsible for issuing the record."
+                }
+            },
+            "required": [
+                "identifier",
+                "billedItemOrProvision",
+                "finalCostLine",
+                "issueDate",
+                "issuer"
+            ],
+            "title": "Invoice",
+            "type": "object"
+        },
+        "KnownAccessChannelType": {
+            "description": "",
+            "enum": [
+                "Ordering API"
+            ],
+            "title": "KnownAccessChannelType",
+            "type": "string"
+        },
+        "ManagedAccountState": {
+            "description": "",
+            "enum": [
+                "active",
+                "blocked"
+            ],
+            "title": "ManagedAccountState",
+            "type": "string"
+        },
+        "Message": {
+            "additionalProperties": false,
+            "description": "A communication intended to convey information to a recipient.",
+            "properties": {
+                "attachment": {
+                    "description": "File attached to this record.",
+                    "items": {
+                        "$ref": "#/$defs/File"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "body": {
+                    "description": "Textual content of the communication or feedback.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "recipient": {
+                    "description": "Account to which the message is addressed.",
+                    "items": {
+                        "$ref": "#/$defs/UserAccount"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "sender": {
+                    "$ref": "#/$defs/UserAccount",
+                    "description": "Account that sent the message."
+                },
+                "sentAt": {
+                    "description": "When the message was sent.",
+                    "format": "date-time",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "sender"
+            ],
+            "title": "Message",
+            "type": "object"
+        },
+        "Organization": {
+            "additionalProperties": false,
+            "description": "An organisation linked to the person or access case.",
+            "title": "Organization",
+            "type": "object"
+        },
+        "Output": {
+            "additionalProperties": false,
+            "description": "A result produced or supplied in the course of an activity.",
+            "properties": {
+                "content": {
+                    "description": "Content of the result when it can be supplied directly as text.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "description": {
+                    "description": "An account of the nature or content of the resource.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "externalReferenceIRI": {
+                    "description": "IRI identifying a delivered result kept elsewhere.",
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "externalReferenceRecord": {
+                    "description": "Structured reference to a result held elsewhere.",
+                    "items": {
+                        "$ref": "#/$defs/ExternalRelatedReference"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "file": {
+                    "description": "File containing or carrying the content described.",
+                    "items": {
+                        "$ref": "#/$defs/File"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "title": {
+                    "description": "A name given to the resource.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "title": "Output",
+            "type": "object"
+        },
+        "Permission": {
+            "additionalProperties": false,
+            "description": "An action allowed by a Role, such as read, submit or update.",
+            "properties": {
+                "description": {
+                    "description": "An account of the nature or content of the resource.",
+                    "type": "string"
+                },
+                "label": {
+                    "description": "Human-readable label for the resource.",
+                    "type": "string"
+                }
+            },
+            "required": [
+                "label",
+                "description"
+            ],
+            "title": "Permission",
+            "type": "object"
+        },
+        "Person": {
+            "additionalProperties": false,
+            "description": "The person who holds an account or acts in a case.",
+            "properties": {
+                "firstName": {
+                    "description": "The first name of a person.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "lastName": {
+                    "description": "The last name of a person.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "memberOf": {
+                    "description": "Organisation of which the person is a member.",
+                    "items": {
+                        "$ref": "#/$defs/Organization"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                }
+            },
+            "title": "Person",
+            "type": "object"
+        },
+        "ProjectContext": {
+            "additionalProperties": false,
+            "description": "Information about a project that explains the purpose of a request.",
+            "properties": {
+                "alternateName": {
+                    "description": "An alternative name for the resource, such as an acronym.",
+                    "items": {
+                        "$ref": "#/$defs/AlternateName"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "description": {
+                    "description": "An account of the nature or content of the resource.",
+                    "type": "string"
+                },
+                "intendedUse": {
+                    "description": "The purpose for which access is requested, including the research or application area concerned.",
+                    "items": {
+                        "$ref": "#/$defs/Concept"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "intendedUseDetails": {
+                    "description": "Detail to accompany a term or explain an intended use not yet in the vocabulary.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "iri": {
+                    "description": "Identifiers or links that refer to this same project, rather than to a different project or funder.",
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "participatingOrganisation": {
+                    "description": "Organisation responsible for, or participating in, the project.",
+                    "items": {
+                        "$ref": "#/$defs/Organization"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "projectFunding": {
+                    "description": "A source funding the applicant's project, distinct from funding requested for access.",
+                    "items": {
+                        "$ref": "#/$defs/FundingSource"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "projectLead": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/Person"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Person responsible for the project."
+                },
+                "projectPeriod": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/Interval"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The planned or actual time interval of the project."
+                },
+                "relatedPublication": {
+                    "description": "Publication relevant to the project, referenced by DOI; not necessarily a result of this access.",
+                    "items": {
+                        "$ref": "#/$defs/Doi"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "title": {
+                    "description": "A name given to the resource.",
+                    "type": "string"
+                }
+            },
+            "required": [
+                "title",
+                "description"
+            ],
+            "title": "ProjectContext",
+            "type": "object"
+        },
+        "Provider": {
+            "additionalProperties": false,
+            "description": "An organisation providing catalogue products or services.",
+            "title": "Provider",
+            "type": "object"
+        },
+        "ProviderFeedback": {
+            "additionalProperties": false,
+            "description": "Feedback supplied by a provider about access it delivered.",
+            "properties": {
+                "body": {
+                    "description": "Textual content of the communication or feedback.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "recordedAt": {
+                    "description": "Date and time at which the information was recorded.",
+                    "format": "date-time",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "reviewAuthor": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/UserAccount"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Account that provided the feedback."
+                }
+            },
+            "title": "ProviderFeedback",
+            "type": "object"
+        },
+        "Quotation": {
+            "additionalProperties": false,
+            "description": "A quotation for goods or services.",
+            "properties": {
+                "consideredVersion": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/Revision"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The specific revision taken into account when preparing this record."
+                },
+                "currency": {
+                    "description": "Currency used for monetary amounts on this record, expressed as a three-letter ISO 4217 code.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "estimatedCostLine": {
+                    "description": "An itemised estimate identifying the charge and what it covers.",
+                    "items": {
+                        "$ref": "#/$defs/CostComponent"
+                    },
+                    "type": "array"
+                },
+                "identifier": {
+                    "description": "An unambiguous reference to the resource within a given context.",
+                    "type": "string"
+                },
+                "issuer": {
+                    "$ref": "#/$defs/Agent",
+                    "description": "Agent responsible for issuing the record."
+                },
+                "requestedItem": {
+                    "description": "A requested line item included in or covered by the record.",
+                    "items": {
+                        "$ref": "#/$defs/RequestedItem"
+                    },
+                    "type": "array"
+                },
+                "revisionHistory": {
+                    "description": "A recorded revision from which an earlier state of the resource can be retrieved or reconstructed.",
+                    "items": {
+                        "$ref": "#/$defs/Revision"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "validityPeriod": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/Interval"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The interval during which the resource is valid."
+                },
+                "version": {
+                    "description": "A name or identifier distinguishing a particular version of a resource.",
+                    "type": "string"
+                }
+            },
+            "required": [
+                "requestedItem",
+                "estimatedCostLine",
+                "identifier",
+                "version",
+                "issuer"
+            ],
+            "title": "Quotation",
+            "type": "object"
+        },
+        "RequestedItem": {
+            "additionalProperties": false,
+            "description": "A line in an access request identifying one requested resource.",
+            "properties": {
+                "agreement": {
+                    "description": "Agreement associated with this record; the agreement identifies its coverage.",
+                    "items": {
+                        "$ref": "#/$defs/Agreement"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "amountPayable": {
+                    "description": "Amount the user is expected to pay for the line after funding, where recorded. Not the amount already paid.",
+                    "type": [
+                        "number",
+                        "null"
+                    ]
+                },
+                "assignedFundingSource": {
+                    "description": "Funding source selected for consideration by the receiving infrastructure, not an award.",
+                    "items": {
+                        "$ref": "#/$defs/FundingSource"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "assignedProvider": {
+                    "description": "Provider assigned to deliver this requested item.",
+                    "items": {
+                        "$ref": "#/$defs/Provider"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "costComponent": {
+                    "description": "A separately identified charge associated with the resource or activity.",
+                    "items": {
+                        "$ref": "#/$defs/CostComponent"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "currency": {
+                    "description": "Currency used for monetary amounts on this record, expressed as a three-letter ISO 4217 code.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "estimatedCost": {
+                    "description": "Estimated cost of the whole requested line, including quantity, before funding is applied.",
+                    "type": [
+                        "number",
+                        "null"
+                    ]
+                },
+                "finalCost": {
+                    "description": "Agreed cost of the whole requested line before applying any funding. Not the amount already paid.",
+                    "type": [
+                        "number",
+                        "null"
+                    ]
+                },
+                "fundedAmount": {
+                    "description": "Amount of agreed funding applied to the whole line, in the same currency as the final cost.",
+                    "type": [
+                        "number",
+                        "null"
+                    ]
+                },
+                "fundingFallback": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/Concept"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The applicant's stated preference if funding is refused; it does not itself trigger a workflow."
+                },
+                "fundingRequested": {
+                    "description": "Whether financial support is requested.",
+                    "type": [
+                        "boolean",
+                        "null"
+                    ]
+                },
+                "offerDescriptionAtSubmission": {
+                    "description": "Complete description of the offer as submitted, held with the request.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "offerVersionAtSubmission": {
+                    "description": "Immutable reference to the complete offer description that applied when the request was submitted.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "preferredFundingSource": {
+                    "description": "A source of financial support preferred by the applicant.",
+                    "items": {
+                        "$ref": "#/$defs/FundingSource"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "proofOfDelivery": {
+                    "description": "A file documenting delivery of the resource or performance of the activity.",
+                    "items": {
+                        "$ref": "#/$defs/File"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "quantity": {
+                    "description": "Number of units requested, using the unit defined for the offer.",
+                    "type": [
+                        "number",
+                        "null"
+                    ]
+                },
+                "requestSpecificRequirement": {
+                    "description": "A structured information requirement for this requested item.",
+                    "items": {
+                        "$ref": "#/$defs/InformationRequirement"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "requestedResource": {
+                    "description": "IRI of the resource requested.",
+                    "type": "string"
+                },
+                "specificNeed": {
+                    "description": "A need or adaptation expressed for the resource or activity concerned.",
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "status": {
+                    "description": "The current operational or administrative state of the resource.",
+                    "items": {
+                        "$ref": "#/$defs/Concept"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "requestedResource"
+            ],
+            "title": "RequestedItem",
+            "type": "object"
+        },
+        "Revision": {
+            "additionalProperties": false,
+            "description": "An identifiable state of a resource, preserved so that its content can be retrieved or reconstructed.",
+            "properties": {
+                "changeSummary": {
+                    "description": "A brief description of what changed and, if known, why.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "modified": {
+                    "description": "Date and time when the described resource was modified.",
+                    "format": "date-time",
+                    "type": "string"
+                },
+                "modifiedBy": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/UserAccount"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Account responsible for the recorded modification."
+                },
+                "preservedState": {
+                    "$ref": "#/$defs/Thing",
+                    "description": "Content captured at a particular revision, or the information needed to reconstruct that content."
+                },
+                "previousVersion": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/Revision"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The preceding version of the same resource in a revision sequence."
+                },
+                "version": {
+                    "description": "A name or identifier distinguishing a particular version of a resource.",
+                    "type": "string"
+                }
+            },
+            "required": [
+                "version",
+                "modified",
+                "preservedState"
+            ],
+            "title": "Revision",
+            "type": "object"
+        },
+        "Role": {
+            "additionalProperties": false,
+            "description": "What an account may do, within a stated scope.",
+            "properties": {
+                "permission": {
+                    "description": "Action type that this role may perform.",
+                    "items": {
+                        "$ref": "#/$defs/Permission"
+                    },
+                    "type": "array"
+                },
+                "scope": {
+                    "description": "The resource or resources to which the subject applies.",
+                    "items": {
+                        "$ref": "#/$defs/Thing"
+                    },
+                    "type": "array"
+                },
+                "title": {
+                    "description": "A name given to the resource.",
+                    "type": "string"
+                }
+            },
+            "required": [
+                "title",
+                "permission",
+                "scope"
+            ],
+            "title": "Role",
+            "type": "object"
+        },
+        "Thing": {
+            "additionalProperties": false,
+            "description": "The class of OWL individuals.",
+            "title": "Thing",
+            "type": "object"
+        },
+        "UserAccount": {
+            "additionalProperties": false,
+            "description": "A SIOC user account.",
+            "properties": {
+                "accountHolder": {
+                    "$ref": "#/$defs/Person",
+                    "description": "The person who holds the account."
+                },
+                "email": {
+                    "description": "The email address.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "role": {
+                    "description": "Role assigned to an account.",
+                    "items": {
+                        "$ref": "#/$defs/Role"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "status": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/Concept"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The current operational or administrative state of the resource."
+                },
+                "userProfile": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/UserProfile"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Profile containing supplementary information associated with the account."
+                }
+            },
+            "required": [
+                "accountHolder"
+            ],
+            "title": "UserAccount",
+            "type": "object"
+        },
+        "UserFeedback": {
+            "additionalProperties": false,
+            "description": "Feedback supplied by a user about access they received.",
+            "properties": {
+                "body": {
+                    "description": "Textual content of the communication or feedback.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "feedbackTarget": {
+                    "description": "The Access request, one or more Requested items, a Provision record, or the catalogue Product or Service that the end user reviews.",
+                    "items": {
+                        "$ref": "#/$defs/Thing"
+                    },
+                    "type": "array"
+                },
+                "reviewAuthor": {
+                    "$ref": "#/$defs/UserAccount",
+                    "description": "Account that provided the feedback."
+                },
+                "reviewDate": {
+                    "description": "Date or date-time when the review was created.",
+                    "type": "string"
+                }
+            },
+            "required": [
+                "feedbackTarget",
+                "reviewAuthor",
+                "reviewDate"
+            ],
+            "title": "UserFeedback",
+            "type": "object"
+        },
+        "UserProfile": {
+            "additionalProperties": false,
+            "description": "Supplementary information associated with an account, distinct from the identity of its holder.",
+            "properties": {
+                "attachment": {
+                    "description": "File attached to this record.",
+                    "items": {
+                        "$ref": "#/$defs/File"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "qualificationDocument": {
+                    "description": "Reusable file documenting qualification or authorisation.",
+                    "items": {
+                        "$ref": "#/$defs/File"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "researcherStatus": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/Concept"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Career or researcher category, when needed to assess or report access."
+                },
+                "scientificBackground": {
+                    "description": "Relevant areas of background or expertise where needed; does not duplicate basic identity.",
+                    "items": {
+                        "$ref": "#/$defs/Concept"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                }
+            },
+            "title": "UserProfile",
+            "type": "object"
+        }
+    },
+    "$id": "https://w3id.org/ramo/",
+    "$schema": "https://json-schema.org/draft/2019-09/schema",
+    "additionalProperties": true,
+    "metamodel_version": "1.7.0",
+    "title": "RAMO",
+    "type": "object",
+    "version": "0.1.0-alpha.1"
+}

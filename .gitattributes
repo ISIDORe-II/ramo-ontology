@@ -1,0 +1,4 @@
+# Generated files keep LinkML's Markdown spacing and formatting.
+docs/** text eol=lf whitespace=-blank-at-eol,-blank-at-eof
+models/subsidiary_models/** text eol=lf whitespace=-blank-at-eol,-blank-at-eof
+models/ramo_schema.yaml text eol=lf

@@ -1,0 +1,38 @@
+name: Publish RAMO term reference
+on:
+  push:
+    branches: [main]
+    paths: ['docs/**','models/**','.github/workflows/publish_docs.yml']
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/configure-pages@v5
+      - name: Include machine-readable downloads beside the term reference
+        run: |
+          mkdir -p docs/downloads
+          cp models/owl/ramo.owl.ttl models/subsidiary_models/shacl/ramo.shacl.ttl models/ramo_schema.yaml docs/downloads/
+          sed -i -e 's|(../models/owl/ramo.owl.ttl)|(downloads/ramo.owl.ttl)|' -e 's|(../models/subsidiary_models/shacl/ramo.shacl.ttl)|(downloads/ramo.shacl.ttl)|' -e 's|(../models/ramo_schema.yaml)|(downloads/ramo_schema.yaml)|' docs/index.md
+      - uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./docs
+          destination: ./_site
+      - name: Check the landing page before deployment
+        run: test -s _site/index.html && test -s _site/classes/AccessRequest.html && test -s _site/downloads/ramo.owl.ttl
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./_site
+      - id: deployment
+        uses: actions/deploy-pages@v4

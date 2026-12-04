@@ -4,7 +4,7 @@ from rdflib import Graph, Namespace, Literal, RDF, OWL, SKOS, XSD
 from pyshacl import validate
 import sys
 base=Path(sys.argv[1])
-o=Graph().parse(base/'ramo.owl.ttl');sh=Graph().parse(base/'ramo.shacl.ttl')
+o=Graph().parse(base/'owl/ramo.owl.ttl');sh=Graph().parse(base/'subsidiary_models/shacl/ramo.shacl.ttl')
 R=Namespace('https://w3id.org/ramo/');S=Namespace('http://rdfs.org/sioc/ns#');F=Namespace('http://xmlns.com/foaf/0.1/');T=Namespace('http://www.w3.org/2006/time#');E=Namespace('urn:example:')
 def fixture():
  g=Graph()

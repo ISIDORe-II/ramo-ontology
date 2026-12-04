@@ -1,0 +1,2048 @@
+id: https://w3id.org/ramo/
+name: RAMO
+title: Resource Access Management Ontology
+description: RAMO is an implementation-oriented ontology designed to provide an interoperable
+  semantic model for managing access to resources across independent organisations
+  and systems, regardless of resource type, scientific domain, or access management
+  platform. It enables the representation of resource access requests and their associated
+  management processes while remaining independent of the ontologies used to describe
+  the requested resources.
+version: 0.1.0-alpha.1
+license: https://creativecommons.org/publicdomain/zero/1.0/
+default_prefix: ramo
+imports:
+- linkml:types
+prefixes:
+  ramo: https://w3id.org/ramo/
+  dct: http://purl.org/dc/terms/
+  foaf: http://xmlns.com/foaf/0.1/
+  org: http://www.w3.org/ns/org#
+  sioc: http://rdfs.org/sioc/ns#
+  sioca: http://rdfs.org/sioc/access#
+  evorao: https://w3id.org/evorao/
+  owl: http://www.w3.org/2002/07/owl#
+  rdfs: http://www.w3.org/2000/01/rdf-schema#
+  skos: http://www.w3.org/2004/02/skos/core#
+  cv: http://data.europa.eu/m8g/
+  time: http://www.w3.org/2006/time#
+  frapo: http://purl.org/cerif/frapo/
+  sh: http://www.w3.org/ns/shacl#
+  odrl: http://www.w3.org/ns/odrl/2/
+  xsd: http://www.w3.org/2001/XMLSchema#
+  cav: http://data.europa.eu/2sa/cav#
+  dcat: http://www.w3.org/ns/dcat#
+  linkml: https://w3id.org/linkml/
+classes:
+  Thing:
+    class_uri: owl:Thing
+    title: Thing
+    description: The class of OWL individuals.
+  AccessRequest:
+    class_uri: ramo:AccessRequest
+    title: Access request
+    description: A request for access to one or more resources.
+    slots:
+    - identifier
+    - userAccount
+    - requestedItem
+    - projectContext
+    - submittedAt
+    - preferredPeriod
+    - applicationMotivation
+    - status
+    - parentRequest
+    - subRequest
+    - provider
+    - createdAt
+    - modified
+    - modifiedBy
+    - revisionHistory
+    - message
+    - attachment
+    - qualificationDocument
+    - agreement
+    - proofOfDelivery
+    - costComponent
+    - fundingRequested
+    - preferredFundingSource
+    - assignedFundingSource
+    - fundingFallback
+    - accessChannel
+    - quotation
+    - invoice
+    slot_usage:
+      identifier:
+        range: string
+        required: true
+        multivalued: false
+      userAccount:
+        range: UserAccount
+        required: true
+        multivalued: false
+      requestedItem:
+        range: RequestedItem
+        required: true
+        multivalued: true
+      projectContext:
+        range: ProjectContext
+        required: true
+        multivalued: false
+      submittedAt:
+        range: datetime
+        required: true
+        multivalued: false
+      preferredPeriod:
+        range: Interval
+        required: false
+        multivalued: false
+      applicationMotivation:
+        range: string
+        required: false
+        multivalued: false
+      status:
+        range: Concept
+        required: false
+        multivalued: false
+      parentRequest:
+        range: AccessRequest
+        required: false
+        multivalued: false
+      subRequest:
+        range: AccessRequest
+        required: false
+        multivalued: true
+      provider:
+        range: Provider
+        required: true
+        multivalued: true
+      createdAt:
+        range: datetime
+        required: false
+        multivalued: false
+      modified:
+        range: datetime
+        required: false
+        multivalued: false
+      modifiedBy:
+        range: UserAccount
+        required: false
+        multivalued: false
+      revisionHistory:
+        range: Revision
+        required: false
+        multivalued: true
+      message:
+        range: Message
+        required: false
+        multivalued: true
+      attachment:
+        range: File
+        required: false
+        multivalued: true
+      qualificationDocument:
+        range: File
+        required: false
+        multivalued: true
+      agreement:
+        range: Agreement
+        required: false
+        multivalued: true
+      proofOfDelivery:
+        range: File
+        required: false
+        multivalued: true
+      costComponent:
+        range: CostComponent
+        required: false
+        multivalued: true
+      fundingRequested:
+        range: boolean
+        required: false
+        multivalued: false
+      preferredFundingSource:
+        range: FundingSource
+        required: false
+        multivalued: true
+      assignedFundingSource:
+        range: FundingSource
+        required: false
+        multivalued: true
+      fundingFallback:
+        range: Concept
+        required: false
+        multivalued: false
+      accessChannel:
+        range: AccessChannel
+        required: false
+        multivalued: false
+      quotation:
+        range: Quotation
+        required: false
+        multivalued: true
+      invoice:
+        range: Invoice
+        required: false
+        multivalued: true
+    is_a: Thing
+  RequestedItem:
+    class_uri: ramo:RequestedItem
+    title: Requested item
+    description: A line in an access request identifying one requested resource.
+    slots:
+    - requestedResource
+    - preferredFundingSource
+    - assignedProvider
+    - status
+    - estimatedCost
+    - finalCost
+    - quantity
+    - offerVersionAtSubmission
+    - fundingRequested
+    - assignedFundingSource
+    - agreement
+    - proofOfDelivery
+    - fundingFallback
+    - costComponent
+    - fundedAmount
+    - amountPayable
+    - currency
+    - specificNeed
+    - requestSpecificRequirement
+    - offerDescriptionAtSubmission
+    slot_usage:
+      requestedResource:
+        range: externalIri
+        required: true
+        multivalued: false
+      preferredFundingSource:
+        range: FundingSource
+        required: false
+        multivalued: true
+      assignedProvider:
+        range: Provider
+        required: false
+        multivalued: true
+      status:
+        range: Concept
+        required: false
+        multivalued: true
+      estimatedCost:
+        range: decimal
+        required: false
+        multivalued: false
+      finalCost:
+        range: decimal
+        required: false
+        multivalued: false
+      quantity:
+        range: decimal
+        required: false
+        multivalued: false
+      offerVersionAtSubmission:
+        range: externalIri
+        required: false
+        multivalued: false
+      fundingRequested:
+        range: boolean
+        required: false
+        multivalued: false
+      assignedFundingSource:
+        range: FundingSource
+        required: false
+        multivalued: true
+      agreement:
+        range: Agreement
+        required: false
+        multivalued: true
+      proofOfDelivery:
+        range: File
+        required: false
+        multivalued: true
+      fundingFallback:
+        range: Concept
+        required: false
+        multivalued: false
+      costComponent:
+        range: CostComponent
+        required: false
+        multivalued: true
+      fundedAmount:
+        range: decimal
+        required: false
+        multivalued: false
+      amountPayable:
+        range: decimal
+        required: false
+        multivalued: false
+      currency:
+        range: string
+        required: false
+        multivalued: false
+        ifabsent: string(EUR)
+      specificNeed:
+        range: string
+        required: false
+        multivalued: true
+      requestSpecificRequirement:
+        range: InformationRequirement
+        required: false
+        multivalued: true
+      offerDescriptionAtSubmission:
+        range: string
+        required: false
+        multivalued: false
+    is_a: Thing
+  ProjectContext:
+    class_uri: ramo:ProjectContext
+    title: Project context
+    description: Information about a project that explains the purpose of a request.
+    slots:
+    - title
+    - description
+    - participatingOrganisation
+    - projectPeriod
+    - projectFunding
+    - relatedPublication
+    - projectLead
+    - intendedUse
+    - intendedUseDetails
+    - alternateName
+    - iri
+    slot_usage:
+      title:
+        range: string
+        required: true
+        multivalued: false
+      description:
+        range: string
+        required: true
+        multivalued: false
+      participatingOrganisation:
+        range: Organization
+        required: false
+        multivalued: true
+      projectPeriod:
+        range: Interval
+        required: false
+        multivalued: false
+      projectFunding:
+        range: FundingSource
+        required: false
+        multivalued: true
+      relatedPublication:
+        range: Doi
+        required: false
+        multivalued: true
+      projectLead:
+        range: Person
+        required: false
+        multivalued: false
+      intendedUse:
+        range: Concept
+        required: false
+        multivalued: true
+      intendedUseDetails:
+        range: string
+        required: false
+        multivalued: false
+      alternateName:
+        range: AlternateName
+        required: false
+        multivalued: true
+      iri:
+        range: uri
+        required: false
+        multivalued: true
+    is_a: Thing
+  AccessChannel:
+    class_uri: ramo:AccessChannel
+    title: Access channel
+    description: A means of submitting a request for access to a resource.
+    slots:
+    - channelType
+    - endpointURL
+    - operatedBy
+    - interfaceDescription
+    - exchangeProfile
+    slot_usage:
+      channelType:
+        range: Concept
+        required: true
+        multivalued: false
+      endpointURL:
+        range: externalIri
+        required: true
+        multivalued: false
+      operatedBy:
+        range: Agent
+        required: true
+        multivalued: false
+      interfaceDescription:
+        range: externalIri
+        required: false
+        multivalued: false
+      exchangeProfile:
+        range: externalIri
+        required: false
+        multivalued: true
+    is_a: Thing
+  Revision:
+    class_uri: ramo:Revision
+    title: Revision
+    description: An identifiable state of a resource, preserved so that its content
+      can be retrieved or reconstructed.
+    slots:
+    - version
+    - previousVersion
+    - modified
+    - modifiedBy
+    - changeSummary
+    - preservedState
+    slot_usage:
+      version:
+        range: string
+        required: true
+        multivalued: false
+      previousVersion:
+        range: Revision
+        required: false
+        multivalued: false
+      modified:
+        range: datetime
+        required: true
+        multivalued: false
+      modifiedBy:
+        range: UserAccount
+        required: false
+        multivalued: false
+      changeSummary:
+        range: string
+        required: false
+        multivalued: false
+      preservedState:
+        range: Thing
+        required: true
+        multivalued: false
+    is_a: Thing
+  Agent:
+    class_uri: foaf:Agent
+    title: Agent
+    description: An agent acting in the recorded context.
+  Person:
+    class_uri: foaf:Person
+    title: Person
+    description: The person who holds an account or acts in a case.
+    slots:
+    - firstName
+    - lastName
+    - memberOf
+    slot_usage:
+      firstName:
+        range: string
+        required: false
+        multivalued: false
+      lastName:
+        range: string
+        required: false
+        multivalued: false
+      memberOf:
+        range: Organization
+        required: false
+        multivalued: true
+  Organization:
+    class_uri: foaf:Organization
+    title: Organization
+    description: An organisation linked to the person or access case.
+  Provider:
+    class_uri: evorao:Provider
+    title: Provider
+    description: An organisation providing catalogue products or services.
+  UserAccount:
+    class_uri: sioc:UserAccount
+    title: User account
+    description: A SIOC user account.
+    slots:
+    - accountHolder
+    - role
+    - status
+    - userProfile
+    - email
+    slot_usage:
+      accountHolder:
+        range: Person
+        required: true
+        multivalued: false
+      role:
+        range: Role
+        required: false
+        multivalued: true
+      status:
+        range: Concept
+        required: false
+        multivalued: false
+      userProfile:
+        range: UserProfile
+        required: false
+        multivalued: false
+      email:
+        range: string
+        required: false
+        multivalued: false
+  UserProfile:
+    class_uri: ramo:UserProfile
+    title: User profile
+    description: Supplementary information associated with an account, distinct from
+      the identity of its holder.
+    slots:
+    - attachment
+    - qualificationDocument
+    - researcherStatus
+    - scientificBackground
+    slot_usage:
+      attachment:
+        range: File
+        required: false
+        multivalued: true
+      qualificationDocument:
+        range: File
+        required: false
+        multivalued: true
+      researcherStatus:
+        range: Concept
+        required: false
+        multivalued: false
+      scientificBackground:
+        range: Concept
+        required: false
+        multivalued: true
+    is_a: Thing
+  Role:
+    class_uri: sioc:Role
+    title: Role
+    description: What an account may do, within a stated scope.
+    slots:
+    - title
+    - permission
+    - scope
+    slot_usage:
+      title:
+        range: string
+        required: true
+        multivalued: false
+      permission:
+        range: Permission
+        required: true
+        multivalued: true
+      scope:
+        range: Thing
+        required: true
+        multivalued: true
+  Permission:
+    class_uri: sioca:Permission
+    title: Permission
+    description: An action allowed by a Role, such as read, submit or update.
+    slots:
+    - label
+    - description
+    slot_usage:
+      label:
+        range: string
+        required: true
+        multivalued: false
+      description:
+        range: string
+        required: true
+        multivalued: false
+  EvaluationPanel:
+    class_uri: ramo:EvaluationPanel
+    title: Evaluation panel
+    description: An identified group of people that assesses a matter collectively.
+    slots:
+    - title
+    - member
+    - identifier
+    slot_usage:
+      title:
+        range: string
+        required: true
+        multivalued: false
+      member:
+        range: UserAccount
+        required: true
+        multivalued: true
+      identifier:
+        range: string
+        required: false
+        multivalued: false
+    is_a: Thing
+  AccessEvaluation:
+    class_uri: ramo:AccessEvaluation
+    title: Access evaluation
+    description: An individual or collective assessment of the possibilities or conditions
+      of access for a request or its items.
+    slots:
+    - evaluates
+    - issuedBy
+    - evaluationPanel
+    - considersCriterion
+    - conclusion
+    - rationale
+    - basedOnEvaluation
+    - conclusionMethod
+    - dateIssued
+    - criterionAssessment
+    - consideredVersion
+    - attachment
+    - message
+    - fundingSourceUnderReview
+    - evidenceConsidered
+    - conclusionText
+    - conclusionMethodText
+    slot_usage:
+      evaluates:
+        range: Thing
+        required: true
+        multivalued: true
+      issuedBy:
+        range: UserAccount
+        required: false
+        multivalued: false
+      evaluationPanel:
+        range: EvaluationPanel
+        required: false
+        multivalued: false
+      considersCriterion:
+        range: Criterion
+        required: false
+        multivalued: true
+      conclusion:
+        range: Concept
+        required: false
+        multivalued: false
+      rationale:
+        range: string
+        required: false
+        multivalued: false
+      basedOnEvaluation:
+        range: AccessEvaluation
+        required: false
+        multivalued: true
+      conclusionMethod:
+        range: Concept
+        required: false
+        multivalued: false
+      dateIssued:
+        range: datetime
+        required: false
+        multivalued: false
+      criterionAssessment:
+        range: CriterionAssessment
+        required: false
+        multivalued: true
+      consideredVersion:
+        range: Revision
+        required: false
+        multivalued: false
+      attachment:
+        range: File
+        required: false
+        multivalued: true
+      message:
+        range: Message
+        required: false
+        multivalued: true
+      fundingSourceUnderReview:
+        range: FundingSource
+        required: false
+        multivalued: false
+      evidenceConsidered:
+        range: Evidence
+        required: false
+        multivalued: true
+      conclusionText:
+        range: string
+        required: false
+        multivalued: false
+      conclusionMethodText:
+        range: string
+        required: false
+        multivalued: false
+    is_a: Thing
+  Criterion:
+    class_uri: cv:Criterion
+    title: Criterion
+    description: A question or rule used to assess something; not the result of assessing
+      it.
+    slots:
+    - criterionLabelAndDefinition
+    - responseFormat
+    - responseGuidance
+    slot_usage:
+      criterionLabelAndDefinition:
+        range: string
+        required: true
+        multivalued: false
+      responseFormat:
+        range: Concept
+        required: false
+        multivalued: false
+      responseGuidance:
+        range: string
+        required: false
+        multivalued: false
+  CriterionAssessment:
+    class_uri: ramo:CriterionAssessment
+    title: Criterion assessment
+    description: The result of assessing a subject against one stated criterion.
+    slots:
+    - criterion
+    - booleanResult
+    - numericResult
+    slot_usage:
+      criterion:
+        range: Criterion
+        required: true
+        multivalued: false
+      booleanResult:
+        range: boolean
+        required: false
+        multivalued: false
+      numericResult:
+        range: decimal
+        required: false
+        multivalued: false
+    is_a: Thing
+    close_mappings:
+    - cav:Score
+  Evidence:
+    class_uri: cv:Evidence
+    title: Evidence
+    description: Evidence used to substantiate whether a requirement is met.
+  InformationRequirement:
+    class_uri: cv:InformationRequirement
+    title: InformationRequirement
+    description: A requirement for information.
+  Constraint:
+    class_uri: cv:Constraint
+    title: Constraint
+    description: A constraint on an information concept.
+  Decision:
+    class_uri: ramo:Decision
+    title: Decision
+    description: A formal determination concerning a defined subject and scope.
+    slots:
+    - scope
+    - outcome
+    - rationale
+    - informedByEvaluation
+    - basedOnDecision
+    - consideredVersion
+    slot_usage:
+      scope:
+        range: Thing
+        required: true
+        multivalued: true
+      outcome:
+        range: Concept
+        required: true
+        multivalued: false
+      rationale:
+        range: string
+        required: false
+        multivalued: false
+      informedByEvaluation:
+        range: AccessEvaluation
+        required: false
+        multivalued: true
+      basedOnDecision:
+        range: Decision
+        required: false
+        multivalued: true
+      consideredVersion:
+        range: Revision
+        required: false
+        multivalued: false
+    is_a: Thing
+    abstract: true
+  AccessDecision:
+    class_uri: ramo:AccessDecision
+    title: Access decision
+    description: A formal decision on whether access is granted for the request or
+      items concerned.
+    slots:
+    - scope
+    - outcome
+    - informedByEvaluation
+    - responsibleAgent
+    - recordedAt
+    - rationale
+    - decisionCondition
+    - consideredVersion
+    - basedOnDecision
+    slot_usage:
+      scope:
+        range: Thing
+        required: true
+        multivalued: true
+      outcome:
+        range: Concept
+        required: true
+        multivalued: false
+      informedByEvaluation:
+        range: AccessEvaluation
+        required: false
+        multivalued: true
+      responsibleAgent:
+        range: Agent
+        required: true
+        multivalued: true
+      recordedAt:
+        range: datetime
+        required: true
+        multivalued: false
+      rationale:
+        range: string
+        required: false
+        multivalued: false
+      decisionCondition:
+        range: Thing
+        required: false
+        multivalued: true
+      consideredVersion:
+        range: Revision
+        required: false
+        multivalued: false
+      basedOnDecision:
+        range: Decision
+        required: false
+        multivalued: true
+    is_a: Decision
+  FundingDecision:
+    class_uri: ramo:FundingDecision
+    title: Funding decision
+    description: A formal decision on whether financial support is awarded for the
+      scope concerned.
+    slots:
+    - scope
+    - outcome
+    - fundingSource
+    - amountAwarded
+    - externalApprovalReference
+    - referenceIssuer
+    - dateIssued
+    - informedByEvaluation
+    - rationale
+    - basedOnDecision
+    - consideredVersion
+    - currency
+    slot_usage:
+      scope:
+        range: Thing
+        required: true
+        multivalued: true
+      outcome:
+        range: Concept
+        required: true
+        multivalued: false
+      fundingSource:
+        range: FundingSource
+        required: false
+        multivalued: false
+      amountAwarded:
+        range: decimal
+        required: false
+        multivalued: false
+      externalApprovalReference:
+        range: string
+        required: false
+        multivalued: false
+      referenceIssuer:
+        range: Agent
+        required: false
+        multivalued: false
+      dateIssued:
+        range: datetime
+        required: false
+        multivalued: false
+      informedByEvaluation:
+        range: AccessEvaluation
+        required: false
+        multivalued: true
+      rationale:
+        range: string
+        required: false
+        multivalued: false
+      basedOnDecision:
+        range: Decision
+        required: false
+        multivalued: true
+      consideredVersion:
+        range: Revision
+        required: false
+        multivalued: false
+      currency:
+        range: string
+        required: false
+        multivalued: false
+        ifabsent: string(EUR)
+    is_a: Decision
+  FundingSource:
+    class_uri: evorao:FundingSource
+    title: FundingSource
+    description: Reference to a source of financial support.
+  Quotation:
+    class_uri: frapo:Quotation
+    title: Quotation
+    description: A quotation for goods or services.
+    slots:
+    - requestedItem
+    - estimatedCostLine
+    - consideredVersion
+    - currency
+    - identifier
+    - version
+    - issuer
+    - validityPeriod
+    - revisionHistory
+    slot_usage:
+      requestedItem:
+        range: RequestedItem
+        required: true
+        multivalued: true
+      estimatedCostLine:
+        range: CostComponent
+        required: true
+        multivalued: true
+      consideredVersion:
+        range: Revision
+        required: false
+        multivalued: false
+      currency:
+        range: string
+        required: false
+        multivalued: false
+        ifabsent: string(EUR)
+      identifier:
+        range: string
+        required: true
+        multivalued: false
+      version:
+        range: string
+        required: true
+        multivalued: false
+      issuer:
+        range: Agent
+        required: true
+        multivalued: false
+      validityPeriod:
+        range: Interval
+        required: false
+        multivalued: false
+      revisionHistory:
+        range: Revision
+        required: false
+        multivalued: true
+  CostComponent:
+    class_uri: ramo:CostComponent
+    title: Cost component
+    description: A separately identifiable charge with a stated purpose and scope.
+    slots:
+    - costType
+    - scope
+    - amount
+    - costBasis
+    - currency
+    slot_usage:
+      costType:
+        range: Concept
+        required: true
+        multivalued: false
+      scope:
+        range: Thing
+        required: false
+        multivalued: true
+      amount:
+        range: decimal
+        required: false
+        multivalued: false
+      costBasis:
+        range: Concept
+        required: false
+        multivalued: false
+      currency:
+        range: string
+        required: false
+        multivalued: false
+        ifabsent: string(EUR)
+    is_a: Thing
+  Invoice:
+    class_uri: frapo:Invoice
+    title: Invoice
+    description: An invoice for goods or services.
+    slots:
+    - identifier
+    - billedItemOrProvision
+    - finalCostLine
+    - currency
+    - billedParty
+    - issueDate
+    - issuer
+    slot_usage:
+      identifier:
+        range: string
+        required: true
+        multivalued: false
+      billedItemOrProvision:
+        range: Thing
+        required: true
+        multivalued: true
+      finalCostLine:
+        range: CostComponent
+        required: true
+        multivalued: true
+      currency:
+        range: string
+        required: false
+        multivalued: false
+        ifabsent: string(EUR)
+      billedParty:
+        range: Agent
+        required: false
+        multivalued: false
+      issueDate:
+        range: date
+        required: true
+        multivalued: false
+      issuer:
+        range: Agent
+        required: true
+        multivalued: false
+  Agreement:
+    class_uri: ramo:Agreement
+    title: Agreement
+    description: An agreement between parties concerning one or more specified objects
+      or activities.
+    slots:
+    - agreementType
+    - agreementDocument
+    - supplyingParty
+    - receivingParty
+    - contactPerson
+    - coveredRecord
+    - otherCoveredObject
+    - qualificationDocument
+    - templateUsed
+    - status
+    - effectiveDate
+    - agreementPeriod
+    - version
+    - revisionHistory
+    slot_usage:
+      agreementType:
+        range: Concept
+        required: false
+        multivalued: false
+      agreementDocument:
+        range: File
+        required: false
+        multivalued: true
+      supplyingParty:
+        range: Agent
+        required: false
+        multivalued: false
+      receivingParty:
+        range: Agent
+        required: false
+        multivalued: false
+      contactPerson:
+        range: Person
+        required: false
+        multivalued: true
+      coveredRecord:
+        range: Thing
+        required: false
+        multivalued: true
+      otherCoveredObject:
+        range: string
+        required: false
+        multivalued: true
+      qualificationDocument:
+        range: File
+        required: false
+        multivalued: true
+      templateUsed:
+        range: File
+        required: false
+        multivalued: false
+      status:
+        range: Concept
+        required: false
+        multivalued: false
+      effectiveDate:
+        range: date
+        required: false
+        multivalued: false
+      agreementPeriod:
+        range: Interval
+        required: false
+        multivalued: false
+      version:
+        range: string
+        required: false
+        multivalued: false
+      revisionHistory:
+        range: Revision
+        required: false
+        multivalued: true
+    is_a: Thing
+  Message:
+    class_uri: ramo:Message
+    title: Message
+    description: A communication intended to convey information to a recipient.
+    slots:
+    - sender
+    - recipient
+    - sentAt
+    - body
+    - attachment
+    slot_usage:
+      sender:
+        range: UserAccount
+        required: true
+        multivalued: false
+      recipient:
+        range: UserAccount
+        required: false
+        multivalued: true
+      sentAt:
+        range: datetime
+        required: false
+        multivalued: false
+      body:
+        range: string
+        required: false
+        multivalued: false
+      attachment:
+        range: File
+        required: false
+        multivalued: true
+    is_a: Thing
+    close_mappings:
+    - https://schema.org/Message
+  File:
+    class_uri: evorao:File
+    title: File
+    description: A file referenced in an access case or profile.
+    slots:
+    - qualificationHolder
+    slot_usage:
+      qualificationHolder:
+        range: Agent
+        required: false
+        multivalued: true
+  AccessProvision:
+    class_uri: ramo:AccessProvision
+    title: Access provision
+    description: The delivery or performance of access to one or more requested resources.
+    slots:
+    - accessRequest
+    - fulfilledItem
+    - provider
+    - status
+    - actualPeriod
+    - deliveredOutput
+    - actualCostLine
+    - agreement
+    - proofOfDelivery
+    - resultingPublication
+    - providerFeedback
+    - materialConcerned
+    - costComponent
+    - materialDescription
+    slot_usage:
+      accessRequest:
+        range: AccessRequest
+        required: true
+        multivalued: false
+      fulfilledItem:
+        range: RequestedItem
+        required: true
+        multivalued: true
+      provider:
+        range: Provider
+        required: true
+        multivalued: false
+      status:
+        range: Concept
+        required: false
+        multivalued: true
+      actualPeriod:
+        range: Interval
+        required: false
+        multivalued: false
+      deliveredOutput:
+        range: Output
+        required: false
+        multivalued: true
+      actualCostLine:
+        range: CostComponent
+        required: false
+        multivalued: true
+      agreement:
+        range: Agreement
+        required: false
+        multivalued: true
+      proofOfDelivery:
+        range: File
+        required: false
+        multivalued: true
+      resultingPublication:
+        range: Doi
+        required: false
+        multivalued: true
+      providerFeedback:
+        range: ProviderFeedback
+        required: false
+        multivalued: true
+      materialConcerned:
+        range: Thing
+        required: false
+        multivalued: true
+      costComponent:
+        range: CostComponent
+        required: false
+        multivalued: true
+      materialDescription:
+        range: string
+        required: false
+        multivalued: true
+    is_a: Thing
+  Output:
+    class_uri: ramo:Output
+    title: Output
+    description: A result produced or supplied in the course of an activity.
+    slots:
+    - title
+    - description
+    - content
+    - file
+    - externalReferenceIRI
+    - externalReferenceRecord
+    slot_usage:
+      title:
+        range: string
+        required: false
+        multivalued: false
+      description:
+        range: string
+        required: false
+        multivalued: false
+      content:
+        range: string
+        required: false
+        multivalued: false
+      file:
+        range: File
+        required: false
+        multivalued: true
+      externalReferenceIRI:
+        range: externalIri
+        required: false
+        multivalued: true
+      externalReferenceRecord:
+        range: ExternalRelatedReference
+        required: false
+        multivalued: true
+    is_a: Thing
+  UserFeedback:
+    class_uri: ramo:UserFeedback
+    title: User feedback
+    description: Feedback supplied by a user about access they received.
+    slots:
+    - feedbackTarget
+    - reviewAuthor
+    - reviewDate
+    - body
+    slot_usage:
+      feedbackTarget:
+        range: Thing
+        required: true
+        multivalued: true
+      reviewAuthor:
+        range: UserAccount
+        required: true
+        multivalued: false
+      reviewDate:
+        range: date_or_datetime
+        required: true
+        multivalued: false
+      body:
+        range: string
+        required: false
+        multivalued: false
+    is_a: Thing
+  ProviderFeedback:
+    class_uri: ramo:ProviderFeedback
+    title: Provider feedback
+    description: Feedback supplied by a provider about access it delivered.
+    slots:
+    - reviewAuthor
+    - recordedAt
+    - body
+    slot_usage:
+      reviewAuthor:
+        range: UserAccount
+        required: false
+        multivalued: false
+      recordedAt:
+        range: datetime
+        required: false
+        multivalued: false
+      body:
+        range: string
+        required: false
+        multivalued: false
+    is_a: Thing
+  Concept:
+    class_uri: skos:Concept
+    title: Concept
+    description: An identified term from a controlled vocabulary.
+  Doi:
+    class_uri: evorao:Doi
+    title: Doi
+    description: Reference to an identified DOI record.
+  AlternateName:
+    class_uri: evorao:AlternateName
+    title: AlternateName
+    description: Reference to an alternate name record.
+  Interval:
+    class_uri: time:Interval
+    title: Interval
+    description: A temporal entity with an extent or duration.
+    slots:
+    - hasBeginning
+    - hasEnd
+    slot_usage:
+      hasBeginning:
+        range: Instant
+        required: false
+        multivalued: false
+      hasEnd:
+        range: Instant
+        required: false
+        multivalued: false
+  ExternalRelatedReference:
+    class_uri: evorao:ExternalRelatedReference
+    title: External related reference
+    description: A reference that permits to retrieve an item from an external provider.
+  Instant:
+    class_uri: time:Instant
+    title: Time instant
+    description: A temporal entity with zero extent or duration.
+    slots:
+    - inXSDDate
+    - inXSDDateTimeStamp
+    slot_usage:
+      inXSDDate:
+        range: date
+        required: false
+        multivalued: false
+      inXSDDateTimeStamp:
+        range: timestampWithOffset
+        required: false
+        multivalued: false
+slots:
+  identifier:
+    slot_uri: dct:identifier
+    title: identifier
+    description: An unambiguous reference to the resource within a given context.
+  userAccount:
+    slot_uri: ramo:userAccount
+    title: user account
+    description: Account under which the submission was made.
+  requestedItem:
+    slot_uri: ramo:requestedItem
+    title: requested item
+    description: A requested line item included in or covered by the record.
+  projectContext:
+    slot_uri: ramo:projectContext
+    title: project context
+    description: Project information that explains the purpose of the request.
+  submittedAt:
+    slot_uri: dct:dateSubmitted
+    title: submitted at
+    description: Date and time when the resource was submitted.
+  preferredPeriod:
+    slot_uri: ramo:preferredPeriod
+    title: preferred period
+    description: The time interval preferred for a planned activity.
+  applicationMotivation:
+    slot_uri: ramo:applicationMotivation
+    title: application motivation
+    description: Why the requested services support this project; distinct from the
+      general project summary.
+  status:
+    slot_uri: ramo:status
+    title: status
+    description: The current operational or administrative state of the resource.
+  parentRequest:
+    slot_uri: ramo:parentRequest
+    title: parent request
+    description: The request of which this request forms a part.
+    broad_mappings:
+    - dct:isPartOf
+    inverse: subRequest
+  subRequest:
+    slot_uri: ramo:subRequest
+    title: subrequest
+    description: A subsidiary request forming part of this request.
+    broad_mappings:
+    - dct:hasPart
+    inverse: parentRequest
+  provider:
+    slot_uri: ramo:provider
+    title: provider
+    description: An organisation providing the resource or access concerned.
+  createdAt:
+    slot_uri: dct:created
+    title: created at
+    description: Date and time when the resource was first created.
+  modified:
+    slot_uri: dct:modified
+    title: modified
+    description: Date and time when the described resource was modified.
+  modifiedBy:
+    slot_uri: ramo:modifiedBy
+    title: modified by
+    description: Account responsible for the recorded modification.
+  revisionHistory:
+    slot_uri: ramo:revisionHistory
+    title: revision history
+    description: A recorded revision from which an earlier state of the resource can
+      be retrieved or reconstructed.
+  message:
+    slot_uri: ramo:message
+    title: message
+    description: Message linked to this record.
+  attachment:
+    slot_uri: ramo:attachment
+    title: attachment
+    description: File attached to this record.
+  qualificationDocument:
+    slot_uri: ramo:qualificationDocument
+    title: qualification document
+    description: Reusable file documenting qualification or authorisation.
+  agreement:
+    slot_uri: ramo:agreement
+    title: agreement
+    description: Agreement associated with this record; the agreement identifies its
+      coverage.
+  proofOfDelivery:
+    slot_uri: ramo:proofOfDelivery
+    title: proof of delivery
+    description: A file documenting delivery of the resource or performance of the
+      activity.
+  costComponent:
+    slot_uri: ramo:costComponent
+    title: cost component
+    description: A separately identified charge associated with the resource or activity.
+  fundingRequested:
+    slot_uri: ramo:fundingRequested
+    title: funding requested
+    description: Whether financial support is requested.
+  preferredFundingSource:
+    slot_uri: ramo:preferredFundingSource
+    title: preferred funding source
+    description: A source of financial support preferred by the applicant.
+  assignedFundingSource:
+    slot_uri: ramo:assignedFundingSource
+    title: assigned funding source
+    description: Funding source selected for consideration by the receiving infrastructure,
+      not an award.
+  fundingFallback:
+    slot_uri: ramo:fundingFallback
+    title: funding fallback
+    description: The applicant's stated preference if funding is refused; it does
+      not itself trigger a workflow.
+  accessChannel:
+    slot_uri: ramo:accessChannel
+    title: accessChannel
+    description: Channel via which the request was received.
+  quotation:
+    slot_uri: ramo:quotation
+    title: quotation
+    description: A quotation setting out the proposed terms or price.
+  invoice:
+    slot_uri: ramo:invoice
+    title: invoice
+    description: An invoice associated with the resource or transaction.
+  requestedResource:
+    slot_uri: ramo:requestedResource
+    title: Requested resource IRI
+    description: IRI of the resource requested.
+    broad_mappings:
+    - dct:references
+  assignedProvider:
+    slot_uri: ramo:assignedProvider
+    title: assigned provider
+    description: Provider assigned to deliver this requested item.
+  estimatedCost:
+    slot_uri: ramo:estimatedCost
+    title: estimated cost
+    description: Estimated cost of the whole requested line, including quantity, before
+      funding is applied.
+  finalCost:
+    slot_uri: ramo:finalCost
+    title: final cost
+    description: Agreed cost of the whole requested line before applying any funding.
+      Not the amount already paid.
+  quantity:
+    slot_uri: ramo:quantity
+    title: quantity
+    description: Number of units requested, using the unit defined for the offer.
+  offerVersionAtSubmission:
+    slot_uri: ramo:offerVersionAtSubmission
+    title: offer version at submission
+    description: Immutable reference to the complete offer description that applied
+      when the request was submitted.
+    broad_mappings:
+    - dct:references
+  fundedAmount:
+    slot_uri: ramo:fundedAmount
+    title: funded amount
+    description: Amount of agreed funding applied to the whole line, in the same currency
+      as the final cost.
+  amountPayable:
+    slot_uri: ramo:amountPayable
+    title: amount payable
+    description: Amount the user is expected to pay for the line after funding, where
+      recorded. Not the amount already paid.
+  currency:
+    slot_uri: frapo:hasCurrencyCode
+    title: currency
+    description: Currency used for monetary amounts on this record, expressed as a
+      three-letter ISO 4217 code.
+  specificNeed:
+    slot_uri: ramo:specificNeed
+    title: specific need
+    description: A need or adaptation expressed for the resource or activity concerned.
+  requestSpecificRequirement:
+    slot_uri: ramo:requestSpecificRequirement
+    title: request-specific requirement
+    description: A structured information requirement for this requested item.
+  offerDescriptionAtSubmission:
+    slot_uri: ramo:offerDescriptionAtSubmission
+    title: offer description at submission
+    description: Complete description of the offer as submitted, held with the request.
+  title:
+    slot_uri: dct:title
+    title: title
+    description: A name given to the resource.
+  description:
+    slot_uri: dct:description
+    title: description
+    description: An account of the nature or content of the resource.
+  participatingOrganisation:
+    slot_uri: ramo:participatingOrganisation
+    title: participating organisation
+    description: Organisation responsible for, or participating in, the project.
+  projectPeriod:
+    slot_uri: ramo:projectPeriod
+    title: period
+    description: The planned or actual time interval of the project.
+  projectFunding:
+    slot_uri: ramo:projectFunding
+    title: project funding
+    description: A source funding the applicant's project, distinct from funding requested
+      for access.
+  relatedPublication:
+    slot_uri: ramo:relatedPublication
+    title: related publication
+    description: Publication relevant to the project, referenced by DOI; not necessarily
+      a result of this access.
+  projectLead:
+    slot_uri: ramo:projectLead
+    title: project lead
+    description: Person responsible for the project.
+  intendedUse:
+    slot_uri: ramo:intendedUse
+    title: intended use
+    description: The purpose for which access is requested, including the research
+      or application area concerned.
+  intendedUseDetails:
+    slot_uri: ramo:intendedUseDetails
+    title: intended-use details
+    description: Detail to accompany a term or explain an intended use not yet in
+      the vocabulary.
+  alternateName:
+    slot_uri: evorao:alternateName
+    title: alternate name
+    description: An alternative name for the resource, such as an acronym.
+  iri:
+    slot_uri: evorao:iri
+    title: iri
+    description: Identifiers or links that refer to this same project, rather than
+      to a different project or funder.
+  channelType:
+    slot_uri: ramo:channelType
+    title: channel type
+    description: How a request can be made. An ordering API is a machine-to-machine
+      channel, not the access page for a person.
+  endpointURL:
+    slot_uri: ramo:endpointURL
+    title: endpoint URL
+    description: The URL used to reach the channel. For an API, this is distinct from
+      the interface description and the human-facing catalogue page.
+  operatedBy:
+    slot_uri: ramo:operatedBy
+    title: operated by
+    description: The agent responsible for operating the resource.
+  interfaceDescription:
+    slot_uri: ramo:interfaceDescription
+    title: interface description
+    description: Where a compatible system can read the ordering API contract. This
+      is distinct from the endpoint that receives requests.
+  exchangeProfile:
+    slot_uri: ramo:exchangeProfile
+    title: exchange profile
+    description: Versioned description of the exchange rules supported by the channel.
+  version:
+    slot_uri: dcat:version
+    title: version
+    description: A name or identifier distinguishing a particular version of a resource.
+  previousVersion:
+    slot_uri: dcat:previousVersion
+    title: previous version
+    description: The preceding version of the same resource in a revision sequence.
+  changeSummary:
+    slot_uri: ramo:changeSummary
+    title: change summary
+    description: A brief description of what changed and, if known, why.
+  preservedState:
+    slot_uri: ramo:preservedState
+    title: preserved state
+    description: Content captured at a particular revision, or the information needed
+      to reconstruct that content.
+  firstName:
+    slot_uri: foaf:firstName
+    title: first name
+    description: The first name of a person.
+  lastName:
+    slot_uri: foaf:lastName
+    title: last name
+    description: The last name of a person.
+  memberOf:
+    slot_uri: org:memberOf
+    title: member of / affiliated with
+    description: Organisation of which the person is a member.
+  accountHolder:
+    slot_uri: sioc:account_of
+    title: account holder
+    description: The person who holds the account.
+  role:
+    slot_uri: sioc:has_function
+    title: role
+    description: Role assigned to an account.
+  userProfile:
+    slot_uri: ramo:userProfile
+    title: user profile
+    description: Profile containing supplementary information associated with the
+      account.
+  email:
+    slot_uri: evorao:email
+    title: email
+    description: The email address.
+  researcherStatus:
+    slot_uri: ramo:researcherStatus
+    title: researcher status
+    description: Career or researcher category, when needed to assess or report access.
+  scientificBackground:
+    slot_uri: ramo:scientificBackground
+    title: scientific background
+    description: Relevant areas of background or expertise where needed; does not
+      duplicate basic identity.
+  permission:
+    slot_uri: sioca:has_permission
+    title: permission
+    description: Action type that this role may perform.
+  scope:
+    slot_uri: ramo:scope
+    title: scope
+    description: The resource or resources to which the subject applies.
+  label:
+    slot_uri: rdfs:label
+    title: label
+    description: Human-readable label for the resource.
+  member:
+    slot_uri: ramo:member
+    title: member
+    description: Account of a member of the evaluation panel.
+  evaluates:
+    slot_uri: ramo:evaluates
+    title: evaluates
+    description: The whole request or selected requested items assessed in this record.
+  issuedBy:
+    slot_uri: ramo:issuedBy
+    title: issued by
+    description: Account that issues the evaluation.
+  evaluationPanel:
+    slot_uri: ramo:evaluationPanel
+    title: evaluation panel
+    description: The panel involved in the assessment.
+  considersCriterion:
+    slot_uri: ramo:considersCriterion
+    title: considers criterion
+    description: A stated judgement rule considered in this evaluation.
+  conclusion:
+    slot_uri: ramo:conclusion
+    title: conclusion
+    description: The recommendation, such as eligible, ineligible or more information
+      needed.
+  rationale:
+    slot_uri: ramo:rationale
+    title: rationale
+    description: The reason given for a recorded conclusion or decision.
+  basedOnEvaluation:
+    slot_uri: ramo:basedOnEvaluation
+    title: based on evaluation
+    description: Earlier, separately retained evaluations used to reach this conclusion.
+      A collective conclusion is another Access evaluation, not a replacement for
+      its individual inputs.
+  conclusionMethod:
+    slot_uri: ramo:conclusionMethod
+    title: conclusion method
+    description: How a collective conclusion was reached, such as consensus, majority
+      vote or arbitration.
+  dateIssued:
+    slot_uri: dct:issued
+    title: date issued
+    description: Date and time when the record was formally issued.
+  criterionAssessment:
+    slot_uri: ramo:criterionAssessment
+    title: criterion assessment
+    description: A result recorded for one assessment criterion.
+  consideredVersion:
+    slot_uri: ramo:consideredVersion
+    title: considered version
+    description: The specific revision taken into account when preparing this record.
+  fundingSourceUnderReview:
+    slot_uri: ramo:fundingSourceUnderReview
+    title: funding source under review
+    description: Source being considered when the evaluation concerns access funding.
+  evidenceConsidered:
+    slot_uri: ramo:evidenceConsidered
+    title: evidence considered
+    description: Evidence actually used in this assessment; an attachment is not automatically
+      evidence.
+  conclusionText:
+    slot_uri: ramo:conclusionText
+    title: conclusion (text)
+    description: Recommendation recorded in words rather than as a controlled term.
+  conclusionMethodText:
+    slot_uri: ramo:conclusionMethodText
+    title: conclusion method (text)
+    description: Description of how the conclusion was reached when no controlled
+      term is used.
+  criterionLabelAndDefinition:
+    slot_uri: ramo:criterionLabelAndDefinition
+    title: label and definition
+    description: What is assessed and how to interpret it.
+  responseFormat:
+    slot_uri: ramo:responseFormat
+    title: response format
+    description: Form of response expected for the criterion, such as a Boolean answer
+      or a numeric rating.
+  responseGuidance:
+    slot_uri: ramo:responseGuidance
+    title: response guidance
+    description: Meaning of true and false, or bounds and direction of the rating
+      scale used for this criterion in the stated method.
+  criterion:
+    slot_uri: cav:assignedTo
+    title: criterion
+    description: Reference to the question or rule being assessed.
+  booleanResult:
+    slot_uri: ramo:booleanResult
+    title: Boolean result
+    description: True or false as defined by the criterion.
+  numericResult:
+    slot_uri: ramo:numericResult
+    title: numeric result
+    description: Number on the scale defined for the criterion.
+  outcome:
+    slot_uri: ramo:outcome
+    title: outcome
+    description: The formal result recorded for the matter decided.
+  informedByEvaluation:
+    slot_uri: ramo:informedByEvaluation
+    title: informed by evaluation
+    description: Evaluation taken into account in reaching this decision.
+  basedOnDecision:
+    slot_uri: ramo:basedOnDecision
+    title: based on decision
+    description: Earlier decision taken into account. No rule for combining outcomes
+      is implied.
+  responsibleAgent:
+    slot_uri: ramo:responsibleAgent
+    title: responsible Agent
+    description: Person, organisation or panel responsible in the decision-maker role.
+  recordedAt:
+    slot_uri: ramo:recordedAt
+    title: recorded at
+    description: Date and time at which the information was recorded.
+  decisionCondition:
+    slot_uri: ramo:decisionCondition
+    title: condition
+    description: Condition attached to approval or provision.
+  fundingSource:
+    slot_uri: ramo:fundingSource
+    title: funding source
+    description: Source to which the decision applies.
+  amountAwarded:
+    slot_uri: ramo:amountAwarded
+    title: amount awarded
+    description: Amount awarded if known, distinct from the amount invoiced or paid.
+  externalApprovalReference:
+    slot_uri: ramo:externalApprovalReference
+    title: external approval reference
+    description: Reference assigned by an external funder or decision issuer.
+  referenceIssuer:
+    slot_uri: ramo:referenceIssuer
+    title: reference issuer
+    description: Who issued the external approval reference; not necessarily the infrastructure
+      handling the request.
+  estimatedCostLine:
+    slot_uri: ramo:estimatedCostLine
+    title: estimated cost line
+    description: An itemised estimate identifying the charge and what it covers.
+  issuer:
+    slot_uri: ramo:issuer
+    title: issuer
+    description: Agent responsible for issuing the record.
+  validityPeriod:
+    slot_uri: ramo:validityPeriod
+    title: validity period
+    description: The interval during which the resource is valid.
+  costType:
+    slot_uri: ramo:costType
+    title: cost type
+    description: What the cost is for, such as shipping, travel or accommodation.
+  amount:
+    slot_uri: ramo:amount
+    title: amount
+    description: Monetary amount for this cost component on the stated cost basis.
+  costBasis:
+    slot_uri: ramo:costBasis
+    title: cost basis
+    description: For example estimated, quoted, invoiced, paid or borne by the provider;
+      do not treat these as equivalent.
+  billedItemOrProvision:
+    slot_uri: ramo:billedItemOrProvision
+    title: billed provision/item
+    description: Provision or requested items being billed.
+  finalCostLine:
+    slot_uri: ramo:finalCostLine
+    title: final cost line
+    description: A repeatable billed cost line for an item or Service, shipping, travel,
+      or another stated component.
+  billedParty:
+    slot_uri: ramo:billedParty
+    title: billed party
+    description: Who is being billed. This might be the user or an infrastructure
+      that arranged the access.
+  issueDate:
+    slot_uri: dct:issued
+    title: issue date
+    description: Date on which the document was formally issued.
+  agreementType:
+    slot_uri: ramo:agreementType
+    title: agreement type
+    description: Kind of agreement, such as a service agreement or material transfer
+      agreement.
+  agreementDocument:
+    slot_uri: ramo:agreementDocument
+    title: document
+    description: A file containing the agreement.
+  supplyingParty:
+    slot_uri: ramo:supplyingParty
+    title: supplying party
+    description: Contracting party supplying what the agreement covers. This can be
+      the user rather than the catalogue provider.
+  receivingParty:
+    slot_uri: ramo:receivingParty
+    title: receiving party
+    description: Contracting party receiving what the agreement covers.
+  contactPerson:
+    slot_uri: ramo:contactPerson
+    title: contact person
+    description: Person to contact about the matter described.
+  coveredRecord:
+    slot_uri: ramo:coveredRecord
+    title: covered records
+    description: Link the items or provisions actually covered, or the whole request
+      if it all applies. Items and provisions can show that link in reverse; it need
+      not be entered twice.
+  otherCoveredObject:
+    slot_uri: ramo:otherCoveredObject
+    title: other covered object
+    description: Name, description or external reference for an object covered by
+      the agreement but not linked as a record.
+  templateUsed:
+    slot_uri: ramo:templateUsed
+    title: template used
+    description: The exact version used to generate the document. A local default
+      can be changed. The template is not the agreement file.
+  effectiveDate:
+    slot_uri: ramo:effectiveDate
+    title: effective date
+    description: Date on which the resource takes effect.
+  agreementPeriod:
+    slot_uri: ramo:agreementPeriod
+    title: agreement period
+    description: Interval during which the agreement applies, if known.
+  sender:
+    slot_uri: ramo:sender
+    title: sender
+    description: Account that sent the message.
+  recipient:
+    slot_uri: ramo:recipient
+    title: recipient
+    description: Account to which the message is addressed.
+  sentAt:
+    slot_uri: ramo:sentAt
+    title: sent at
+    description: When the message was sent.
+  body:
+    slot_uri: ramo:body
+    title: body
+    description: Textual content of the communication or feedback.
+  qualificationHolder:
+    slot_uri: ramo:qualificationHolder
+    title: qualification holder
+    description: Person or organisation whose qualification or authorisation the file
+      documents.
+  accessRequest:
+    slot_uri: ramo:accessRequest
+    title: access request
+    description: Request for which the access is provided.
+  fulfilledItem:
+    slot_uri: ramo:fulfilledItem
+    title: fulfilled item
+    description: Requested item whose fulfilment is documented by this Provision record.
+  actualPeriod:
+    slot_uri: ramo:actualPeriod
+    title: actual period
+    description: The interval during which the activity took place.
+  deliveredOutput:
+    slot_uri: ramo:deliveredOutput
+    title: delivered output
+    description: A result actually delivered through this access, such as a report
+      or data file, rather than a result merely expected from the offer.
+  actualCostLine:
+    slot_uri: ramo:actualCostLine
+    title: actual cost line
+    description: Final cost line for an item or Service, shipping, travel, or another
+      stated component.
+  resultingPublication:
+    slot_uri: ramo:resultingPublication
+    title: resulting publication
+    description: A DOI reference for a publication arising from the access, distinct
+      from a publication cited as background.
+  providerFeedback:
+    slot_uri: ramo:providerFeedback
+    title: provider feedback
+    description: Feedback from the provider about this provision, distinct from the
+      requester's feedback.
+  materialConcerned:
+    slot_uri: ramo:materialConcerned
+    title: material concerned
+    description: Item used, received, analysed or supplied in this particular provision
+      where the generic offer could not specify it. A catalogue link is not required
+      for external material.
+  materialDescription:
+    slot_uri: ramo:materialDescription
+    title: material description
+    description: Local name, description or reference for material used, received,
+      analysed or supplied during this particular provision.
+  content:
+    slot_uri: ramo:content
+    title: content
+    description: Content of the result when it can be supplied directly as text.
+  file:
+    slot_uri: ramo:file
+    title: file
+    description: File containing or carrying the content described.
+  externalReferenceIRI:
+    slot_uri: ramo:externalReferenceIRI
+    title: external reference
+    description: IRI identifying a delivered result kept elsewhere.
+  externalReferenceRecord:
+    slot_uri: ramo:externalReferenceRecord
+    title: external reference record
+    description: Structured reference to a result held elsewhere.
+  feedbackTarget:
+    slot_uri: ramo:feedbackTarget
+    title: feedback target
+    description: The Access request, one or more Requested items, a Provision record,
+      or the catalogue Product or Service that the end user reviews.
+  reviewAuthor:
+    slot_uri: ramo:reviewAuthor
+    title: review author
+    description: Account that provided the feedback.
+  reviewDate:
+    slot_uri: ramo:reviewDate
+    title: review date
+    description: Date or date-time when the review was created.
+  hasBeginning:
+    slot_uri: time:hasBeginning
+    title: has beginning
+    description: Beginning of a temporal entity.
+  hasEnd:
+    slot_uri: time:hasEnd
+    title: has end
+    description: End of a temporal entity.
+  inXSDDate:
+    slot_uri: time:inXSDDate
+    title: in XSD date
+    description: Position of an instant expressed as a date.
+  inXSDDateTimeStamp:
+    slot_uri: time:inXSDDateTimeStamp
+    title: in XSD date-time-stamp
+    description: Position of an instant expressed as a timestamp with a timezone.
+types:
+  externalIri:
+    typeof: uri
+    uri: rdfs:Resource
+    description: An external RDF IRI, not a string or a blank node.
+  timestampWithOffset:
+    typeof: datetime
+    uri: xsd:dateTimeStamp
+enums:
+  KnownAccessChannelType:
+    permissible_values:
+      Ordering API:
+        meaning: ramo:orderingAPI
+        description: Controlled example for machine submission. The list is extensible;
+          other access channel types are valid.
+        title: Ordering API
+  ManagedAccountState:
+    permissible_values:
+      active:
+        meaning: ramo:active
+        description: A managed account enabled by its infrastructure.
+        title: Active
+      blocked:
+        meaning: ramo:blocked
+        description: A managed account disabled by its infrastructure.
+        title: Blocked
+  FundingFallbackChoice:
+    permissible_values:
+      continue without funding:
+        meaning: ramo:continueWithoutFunding
+        description: The applicant is willing to proceed without the requested funding.
+        title: Continue without funding
+      withdraw if not funded:
+        meaning: ramo:withdrawIfNotFunded
+        description: The applicant wishes to withdraw the affected request or item
+          if funding is refused.
+        title: Withdraw if not funded

@@ -1,34 +1,76 @@
-name: Validate RAMO staging
+name: Build and verify RAMO staging
 on:
   push:
     branches: [staging]
 permissions:
   contents: read
+concurrency:
+  group: ramo-staging
+  cancel-in-progress: false
 jobs:
-  alpha:
+  staging:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      IMAGE: evoratools/schemasheets@sha256:d26f2f2a0f5c42dd256f7613ded282c53746fb6b1db5596e7cd3a8b91e387986
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - name: Rebuild reviewed source (offline)
+      - name: Identify pending authoring sync
+        id: request
         run: |
-          mkdir -p "$RUNNER_TEMP/ramo-build"
-          docker run --rm --network none --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD:/src:ro" -v "$RUNNER_TEMP/ramo-build:/out" evoratools/schemasheets@sha256:d26f2f2a0f5c42dd256f7613ded282c53746fb6b1db5596e7cd3a8b91e387986 python -B /src/scripts/build.py /src/model/ramo.linkml.json /out
-      - name: Validate published candidate against rebuilt RDF and access examples
-        run: |
-          python -m venv "$RUNNER_TEMP/ramo-qa"
-          "$RUNNER_TEMP/ramo-qa/bin/pip" install 'pyshacl==0.30.1'
-          "$RUNNER_TEMP/ramo-qa/bin/python" qa/test_alpha.py ontology
-          "$RUNNER_TEMP/ramo-qa/bin/python" qa/compare.py ontology "$RUNNER_TEMP/ramo-build"
-      - name: Verify authoring Sheet against the committed source when configured
+          pending=false
+          if test -f sync/request.json; then
+            jq -e '(.sheet_revision|test("^[0-9]+$")) and (.public_input_sha256|test("^[0-9a-f]{64}$")) and (.schema_version|test("^[0-9]+[.][0-9]+[.][0-9]+$"))' sync/request.json >/dev/null
+            if ! cmp -s sync/request.json sync/built.json; then pending=true; fi
+          fi
+          echo "pending=$pending" >> "$GITHUB_OUTPUT"
+      - name: Test Sheet staging controls without credentials
+        run: node qa/test_publisher.cjs Gscript/publisher/Publisher.gs
+      - name: Import exactly the requested Sheet inputs (private export is not uploaded)
+        if: steps.request.outputs.pending == 'true'
         env:
           SHEET_ID: ${{ vars.RAMO_SHEET_ID }}
         run: |
-          if [ -z "$SHEET_ID" ]; then echo "::notice::Native Sheet comparison not configured. Only the committed source was validated."; exit 0; fi
-          [[ "$SHEET_ID" =~ ^[a-zA-Z0-9_-]+$ ]] || exit 1
-          work="$RUNNER_TEMP/ramo-sheet"
-          mkdir -p "$work"
-          curl --fail --silent --show-error --location --max-time 60 "https://docs.google.com/spreadsheets/d/$SHEET_ID/export?format=xlsx" -o "$work/source.xlsx"
-          if ! docker run --rm --network none --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD/scripts:/scripts:ro" -v "$work:/in" -w /in evoratools/schemasheets@sha256:d26f2f2a0f5c42dd256f7613ded282c53746fb6b1db5596e7cd3a8b91e387986 python -B /scripts/import_sheet.py >"$work/import.log" 2>&1; then echo "::error::Private source failed schema import. Inspect locally; no authoring rows published."; exit 1; fi
-          python qa/compare_source.py model/ramo.linkml.json "$work/ramo.linkml.json"
+          [[ "$SHEET_ID" =~ ^[a-zA-Z0-9_-]+$ ]] || { echo "::error::Set RAMO_SHEET_ID"; exit 1; }
+          w="$RUNNER_TEMP/authoring"; mkdir -p "$w"
+          curl -fsSL --max-time 60 "https://docs.google.com/spreadsheets/d/$SHEET_ID/export?format=xlsx" -o "$w/source.xlsx"
+          if ! docker run --rm --network none --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD:/src:ro" -v "$w:/in" -w /in "$IMAGE" python -B /src/scripts/import_sheet.py /src/sync/request.json >"$w/private.log" 2>&1; then echo "::error::Source changed, is not migrated, or failed import. Inspect privately; no build recorded."; exit 1; fi
+          cp "$w/ramo_schema.yaml" models/ramo_schema.yaml
+      - name: Build LinkML documentation, subsidiary formats and RDF offline
+        run: |
+          mkdir -p "$RUNNER_TEMP/generated"
+          docker run --rm --network none --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD:/src:ro" -v "$RUNNER_TEMP/generated:/out" "$IMAGE" python -B /src/scripts/generate.py /src/models/ramo_schema.yaml /out
+      - name: Validate release files
+        env:
+          PENDING: ${{ steps.request.outputs.pending }}
+        run: |
+          g="$RUNNER_TEMP/generated"
+          python -m venv "$RUNNER_TEMP/venv"; v="$RUNNER_TEMP/venv/bin"
+          "$v/pip" install 'pyshacl==0.30.1' 'graphql-core==3.2.6'
+          "$v/python" qa/test_alpha.py "$g/models"
+          "$v/python" -c 'from graphql import parse; import pathlib,sys; parse(pathlib.Path(sys.argv[1]).read_text())' "$g/models/subsidiary_models/graphql/ramo.graphql"
+          if [ "$PENDING" = true ]; then
+            rsync -a --delete "$g/docs/" docs/
+            rsync -a --delete "$g/models/owl/" models/owl/
+            rsync -a --delete "$g/models/subsidiary_models/" models/subsidiary_models/
+          else
+            "$v/python" qa/test_alpha.py models
+            "$v/python" qa/compare.py models "$g/models"
+            diff -qr --strip-trailing-cr docs "$g/docs"
+            diff -qr --strip-trailing-cr --exclude='*.ttl' models/subsidiary_models "$g/models/subsidiary_models"
+          fi
+      - name: Record a successful source revision on staging only
+        if: steps.request.outputs.pending == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$GITHUB_REF" = refs/heads/staging
+          jq -r .sheet_revision sync/request.json > metadata_version
+          cp sync/request.json sync/built.json
+          git add -- models docs metadata_version sync/built.json
+          git -c user.name='RAMO staging build' -c user.email='github-actions[bot]@users.noreply.github.com' commit -m "Build RAMO from Sheet revision $(cat metadata_version)"
+          gh auth setup-git
+          git push origin HEAD:refs/heads/staging

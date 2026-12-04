@@ -1,0 +1,396 @@
+# metamodel_version: 1.7.0
+# version: 0.1.0-alpha.1
+enum FundingFallbackChoice
+  {
+    continue_without_funding
+    withdraw_if_not_funded
+  }
+
+enum KnownAccessChannelType
+  {
+    Ordering_API
+  }
+
+enum ManagedAccountState
+  {
+    active
+    blocked
+  }
+
+type AccessChannel
+  {
+    channelType: Concept!
+    endpointURL: ExternalIri!
+    operatedBy: Agent!
+    interfaceDescription: ExternalIri
+    exchangeProfile: [ExternalIri]
+  }
+
+type AccessDecision
+  {
+    scope: String
+    outcome: String
+    informedByEvaluation: String
+    responsibleAgent: [Agent]!
+    recordedAt: Datetime!
+    rationale: String
+    decisionCondition: [Thing]
+    consideredVersion: String
+    basedOnDecision: String
+  }
+
+type AccessEvaluation
+  {
+    evaluates: [Thing]!
+    issuedBy: UserAccount
+    evaluationPanel: EvaluationPanel
+    considersCriterion: [Criterion]
+    conclusion: Concept
+    rationale: String
+    basedOnEvaluation: [AccessEvaluation]
+    conclusionMethod: Concept
+    dateIssued: Datetime
+    criterionAssessment: [CriterionAssessment]
+    consideredVersion: Revision
+    attachment: [File]
+    message: [Message]
+    fundingSourceUnderReview: FundingSource
+    evidenceConsidered: [Evidence]
+    conclusionText: String
+    conclusionMethodText: String
+  }
+
+type AccessProvision
+  {
+    accessRequest: AccessRequest!
+    fulfilledItem: [RequestedItem]!
+    provider: Provider!
+    status: [Concept]
+    actualPeriod: Interval
+    deliveredOutput: [Output]
+    actualCostLine: [CostComponent]
+    agreement: [Agreement]
+    proofOfDelivery: [File]
+    resultingPublication: [Doi]
+    providerFeedback: [ProviderFeedback]
+    materialConcerned: [Thing]
+    costComponent: [CostComponent]
+    materialDescription: [String]
+  }
+
+type AccessRequest
+  {
+    identifier: String!
+    userAccount: UserAccount!
+    requestedItem: [RequestedItem]!
+    projectContext: ProjectContext!
+    submittedAt: Datetime!
+    preferredPeriod: Interval
+    applicationMotivation: String
+    status: Concept
+    parentRequest: AccessRequest
+    subRequest: [AccessRequest]
+    provider: [Provider]!
+    createdAt: Datetime
+    modified: Datetime
+    modifiedBy: UserAccount
+    revisionHistory: [Revision]
+    message: [Message]
+    attachment: [File]
+    qualificationDocument: [File]
+    agreement: [Agreement]
+    proofOfDelivery: [File]
+    costComponent: [CostComponent]
+    fundingRequested: Boolean
+    preferredFundingSource: [FundingSource]
+    assignedFundingSource: [FundingSource]
+    fundingFallback: Concept
+    accessChannel: AccessChannel
+    quotation: [Quotation]
+    invoice: [Invoice]
+  }
+
+type Agent
+  {
+  }
+
+type Agreement
+  {
+    agreementType: Concept
+    agreementDocument: [File]
+    supplyingParty: Agent
+    receivingParty: Agent
+    contactPerson: [Person]
+    coveredRecord: [Thing]
+    otherCoveredObject: [String]
+    qualificationDocument: [File]
+    templateUsed: File
+    status: Concept
+    effectiveDate: Date
+    agreementPeriod: Interval
+    version: String
+    revisionHistory: [Revision]
+  }
+
+type AlternateName
+  {
+  }
+
+type Concept
+  {
+  }
+
+type Constraint
+  {
+  }
+
+type CostComponent
+  {
+    costType: Concept!
+    scope: [Thing]
+    amount: Decimal
+    costBasis: Concept
+    currency: String
+  }
+
+type Criterion
+  {
+    criterionLabelAndDefinition: String!
+    responseFormat: Concept
+    responseGuidance: String
+  }
+
+type CriterionAssessment
+  {
+    criterion: Criterion!
+    booleanResult: Boolean
+    numericResult: Decimal
+  }
+
+interface Decision
+  {
+    scope: [Thing]!
+    outcome: Concept!
+    rationale: String
+    informedByEvaluation: [AccessEvaluation]
+    basedOnDecision: [Decision]
+    consideredVersion: Revision
+  }
+
+type Doi
+  {
+  }
+
+type EvaluationPanel
+  {
+    title: String!
+    member: [UserAccount]!
+    identifier: String
+  }
+
+type Evidence
+  {
+  }
+
+type ExternalRelatedReference
+  {
+  }
+
+type File
+  {
+    qualificationHolder: [Agent]
+  }
+
+type FundingDecision
+  {
+    scope: String
+    outcome: String
+    fundingSource: FundingSource
+    amountAwarded: Decimal
+    externalApprovalReference: String
+    referenceIssuer: Agent
+    dateIssued: Datetime
+    informedByEvaluation: String
+    rationale: String
+    basedOnDecision: String
+    consideredVersion: String
+    currency: String
+  }
+
+type FundingSource
+  {
+  }
+
+type InformationRequirement
+  {
+  }
+
+type Instant
+  {
+    inXSDDate: Date
+    inXSDDateTimeStamp: TimestampWithOffset
+  }
+
+type Interval
+  {
+    hasBeginning: Instant
+    hasEnd: Instant
+  }
+
+type Invoice
+  {
+    identifier: String!
+    billedItemOrProvision: [Thing]!
+    finalCostLine: [CostComponent]!
+    currency: String
+    billedParty: Agent
+    issueDate: Date!
+    issuer: Agent!
+  }
+
+type Message
+  {
+    sender: UserAccount!
+    recipient: [UserAccount]
+    sentAt: Datetime
+    body: String
+    attachment: [File]
+  }
+
+type Organization
+  {
+  }
+
+type Output
+  {
+    title: String
+    description: String
+    content: String
+    file: [File]
+    externalReferenceIRI: [ExternalIri]
+    externalReferenceRecord: [ExternalRelatedReference]
+  }
+
+type Permission
+  {
+    label: String!
+    description: String!
+  }
+
+type Person
+  {
+    firstName: String
+    lastName: String
+    memberOf: [Organization]
+  }
+
+type ProjectContext
+  {
+    title: String!
+    description: String!
+    participatingOrganisation: [Organization]
+    projectPeriod: Interval
+    projectFunding: [FundingSource]
+    relatedPublication: [Doi]
+    projectLead: Person
+    intendedUse: [Concept]
+    intendedUseDetails: String
+    alternateName: [AlternateName]
+    iri: [Uri]
+  }
+
+type Provider
+  {
+  }
+
+type ProviderFeedback
+  {
+    reviewAuthor: UserAccount
+    recordedAt: Datetime
+    body: String
+  }
+
+type Quotation
+  {
+    requestedItem: [RequestedItem]!
+    estimatedCostLine: [CostComponent]!
+    consideredVersion: Revision
+    currency: String
+    identifier: String!
+    version: String!
+    issuer: Agent!
+    validityPeriod: Interval
+    revisionHistory: [Revision]
+  }
+
+type RequestedItem
+  {
+    requestedResource: ExternalIri!
+    preferredFundingSource: [FundingSource]
+    assignedProvider: [Provider]
+    status: [Concept]
+    estimatedCost: Decimal
+    finalCost: Decimal
+    quantity: Decimal
+    offerVersionAtSubmission: ExternalIri
+    fundingRequested: Boolean
+    assignedFundingSource: [FundingSource]
+    agreement: [Agreement]
+    proofOfDelivery: [File]
+    fundingFallback: Concept
+    costComponent: [CostComponent]
+    fundedAmount: Decimal
+    amountPayable: Decimal
+    currency: String
+    specificNeed: [String]
+    requestSpecificRequirement: [InformationRequirement]
+    offerDescriptionAtSubmission: String
+  }
+
+type Revision
+  {
+    version: String!
+    previousVersion: Revision
+    modified: Datetime!
+    modifiedBy: UserAccount
+    changeSummary: String
+    preservedState: Thing!
+  }
+
+type Role
+  {
+    title: String!
+    permission: [Permission]!
+    scope: [Thing]!
+  }
+
+type Thing
+  {
+  }
+
+type UserAccount
+  {
+    accountHolder: Person!
+    role: [Role]
+    status: Concept
+    userProfile: UserProfile
+    email: String
+  }
+
+type UserFeedback
+  {
+    feedbackTarget: [Thing]!
+    reviewAuthor: UserAccount!
+    reviewDate: DateOrDatetime!
+    body: String
+  }
+
+type UserProfile
+  {
+    attachment: [File]
+    qualificationDocument: [File]
+    researcherStatus: Concept
+    scientificBackground: [Concept]
+  }
+
+
