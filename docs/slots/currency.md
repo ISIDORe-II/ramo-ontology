@@ -23,10 +23,10 @@ Alias: currency
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
 | [CostComponent](../classes/CostComponent.md) | A separately identifiable charge with a stated purpose and scope |  yes  |
-| [Quotation](../classes/Quotation.md) | A quotation for goods or services |  yes  |
-| [Invoice](../classes/Invoice.md) | An invoice for goods or services |  yes  |
 | [RequestedItem](../classes/RequestedItem.md) | A line in an access request identifying one requested resource |  yes  |
+| [Invoice](../classes/Invoice.md) | An invoice for goods or services |  yes  |
 | [FundingDecision](../classes/FundingDecision.md) | A formal decision on whether financial support is awarded for the scope conce... |  yes  |
+| [Quotation](../classes/Quotation.md) | A quotation for goods or services |  yes  |
 
 
 

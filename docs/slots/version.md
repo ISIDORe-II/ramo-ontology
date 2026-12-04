@@ -23,8 +23,8 @@ Alias: version
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
 | [Agreement](../classes/Agreement.md) | An agreement between parties concerning one or more specified objects or acti... |  yes  |
-| [Quotation](../classes/Quotation.md) | A quotation for goods or services |  yes  |
 | [Revision](../classes/Revision.md) | An identifiable state of a resource, preserved so that its content can be ret... |  yes  |
+| [Quotation](../classes/Quotation.md) | A quotation for goods or services |  yes  |
 
 
 

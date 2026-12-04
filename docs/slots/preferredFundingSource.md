@@ -22,8 +22,8 @@ Alias: preferredFundingSource
 
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
-| [RequestedItem](../classes/RequestedItem.md) | A line in an access request identifying one requested resource |  yes  |
 | [AccessRequest](../classes/AccessRequest.md) | A request for access to one or more resources |  yes  |
+| [RequestedItem](../classes/RequestedItem.md) | A line in an access request identifying one requested resource |  yes  |
 
 
 

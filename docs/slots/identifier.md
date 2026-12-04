@@ -22,10 +22,10 @@ Alias: identifier
 
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
-| [Invoice](../classes/Invoice.md) | An invoice for goods or services |  yes  |
-| [AccessRequest](../classes/AccessRequest.md) | A request for access to one or more resources |  yes  |
-| [EvaluationPanel](../classes/EvaluationPanel.md) | An identified group of people that assesses a matter collectively |  yes  |
 | [Quotation](../classes/Quotation.md) | A quotation for goods or services |  yes  |
+| [EvaluationPanel](../classes/EvaluationPanel.md) | An identified group of people that assesses a matter collectively |  yes  |
+| [AccessRequest](../classes/AccessRequest.md) | A request for access to one or more resources |  yes  |
+| [Invoice](../classes/Invoice.md) | An invoice for goods or services |  yes  |
 
 
 

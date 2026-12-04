@@ -22,9 +22,9 @@ Alias: body
 
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
-| [ProviderFeedback](../classes/ProviderFeedback.md) | Feedback supplied by a provider about access it delivered |  yes  |
-| [Message](../classes/Message.md) | A communication intended to convey information to a recipient |  yes  |
 | [UserFeedback](../classes/UserFeedback.md) | Feedback supplied by a user about access they received |  yes  |
+| [Message](../classes/Message.md) | A communication intended to convey information to a recipient |  yes  |
+| [ProviderFeedback](../classes/ProviderFeedback.md) | Feedback supplied by a provider about access it delivered |  yes  |
 
 
 

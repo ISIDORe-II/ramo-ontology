@@ -22,9 +22,9 @@ Alias: informedByEvaluation
 
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
-| [AccessDecision](../classes/AccessDecision.md) | A formal decision on whether access is granted for the request or items conce... |  yes  |
 | [Decision](../classes/Decision.md) | A formal determination concerning a defined subject and scope |  yes  |
 | [FundingDecision](../classes/FundingDecision.md) | A formal decision on whether financial support is awarded for the scope conce... |  yes  |
+| [AccessDecision](../classes/AccessDecision.md) | A formal decision on whether access is granted for the request or items conce... |  yes  |
 
 
 

@@ -22,9 +22,9 @@ Alias: costComponent
 
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
-| [RequestedItem](../classes/RequestedItem.md) | A line in an access request identifying one requested resource |  yes  |
-| [AccessRequest](../classes/AccessRequest.md) | A request for access to one or more resources |  yes  |
 | [AccessProvision](../classes/AccessProvision.md) | The delivery or performance of access to one or more requested resources |  yes  |
+| [AccessRequest](../classes/AccessRequest.md) | A request for access to one or more resources |  yes  |
+| [RequestedItem](../classes/RequestedItem.md) | A line in an access request identifying one requested resource |  yes  |
 
 
 

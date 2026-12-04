@@ -22,8 +22,8 @@ Alias: modifiedBy
 
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
-| [AccessRequest](../classes/AccessRequest.md) | A request for access to one or more resources |  yes  |
 | [Revision](../classes/Revision.md) | An identifiable state of a resource, preserved so that its content can be ret... |  yes  |
+| [AccessRequest](../classes/AccessRequest.md) | A request for access to one or more resources |  yes  |
 
 
 

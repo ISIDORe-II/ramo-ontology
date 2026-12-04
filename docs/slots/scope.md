@@ -25,8 +25,8 @@ Alias: scope
 | [CostComponent](../classes/CostComponent.md) | A separately identifiable charge with a stated purpose and scope |  yes  |
 | [Decision](../classes/Decision.md) | A formal determination concerning a defined subject and scope |  yes  |
 | [AccessDecision](../classes/AccessDecision.md) | A formal decision on whether access is granted for the request or items conce... |  yes  |
-| [Role](../classes/Role.md) | What an account may do, within a stated scope |  yes  |
 | [FundingDecision](../classes/FundingDecision.md) | A formal decision on whether financial support is awarded for the scope conce... |  yes  |
+| [Role](../classes/Role.md) | What an account may do, within a stated scope |  yes  |
 
 
 

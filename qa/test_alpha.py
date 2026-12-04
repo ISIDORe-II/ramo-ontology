@@ -1,11 +1,13 @@
 """Validate actual generated Turtle with pySHACL. Input fixtures are synthetic."""
 from pathlib import Path
-from rdflib import Graph, Namespace, Literal, RDF, OWL, SKOS, XSD
+from rdflib import Graph, Namespace, Literal, RDF, RDFS, OWL, SKOS, XSD
 from pyshacl import validate
 import sys
 base=Path(sys.argv[1])
 o=Graph().parse(base/'owl/ramo.owl.ttl');sh=Graph().parse(base/'subsidiary_models/shacl/ramo.shacl.ttl')
 R=Namespace('https://w3id.org/ramo/');S=Namespace('http://rdfs.org/sioc/ns#');F=Namespace('http://xmlns.com/foaf/0.1/');T=Namespace('http://www.w3.org/2006/time#');E=Namespace('urn:example:')
+assert (R.requestedResource,RDFS.label,Literal("Requested resource IRI",lang="en")) in o
+assert (R.requestedResource,RDFS.comment,Literal("IRI of the resource requested.",lang="en")) in o
 def fixture():
  g=Graph()
  for a,p in ((E.alex,E.alexPerson),(E.lee,E.leePerson)):

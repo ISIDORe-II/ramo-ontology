@@ -17,30 +17,27 @@ enum ManagedAccountState
     blocked
   }
 
-type AccessChannel
-  {
+type AccessChannel {
     channelType: Concept!
     endpointURL: ExternalIri!
     operatedBy: Agent!
     interfaceDescription: ExternalIri
     exchangeProfile: [ExternalIri]
-  }
+}
 
-type AccessDecision
-  {
-    scope: String
-    outcome: String
-    informedByEvaluation: String
+type AccessDecision {
+    scope: [Thing]!
+    outcome: Concept!
+    informedByEvaluation: [AccessEvaluation]
     responsibleAgent: [Agent]!
     recordedAt: Datetime!
     rationale: String
     decisionCondition: [Thing]
-    consideredVersion: String
-    basedOnDecision: String
-  }
+    consideredVersion: Revision
+    basedOnDecision: [Decision]
+}
 
-type AccessEvaluation
-  {
+type AccessEvaluation {
     evaluates: [Thing]!
     issuedBy: UserAccount
     evaluationPanel: EvaluationPanel
@@ -58,10 +55,9 @@ type AccessEvaluation
     evidenceConsidered: [Evidence]
     conclusionText: String
     conclusionMethodText: String
-  }
+}
 
-type AccessProvision
-  {
+type AccessProvision {
     accessRequest: AccessRequest!
     fulfilledItem: [RequestedItem]!
     provider: Provider!
@@ -76,10 +72,9 @@ type AccessProvision
     materialConcerned: [Thing]
     costComponent: [CostComponent]
     materialDescription: [String]
-  }
+}
 
-type AccessRequest
-  {
+type AccessRequest {
     identifier: String!
     userAccount: UserAccount!
     requestedItem: [RequestedItem]!
@@ -108,14 +103,11 @@ type AccessRequest
     accessChannel: AccessChannel
     quotation: [Quotation]
     invoice: [Invoice]
-  }
+}
 
-type Agent
-  {
-  }
+scalar Agent
 
-type Agreement
-  {
+type Agreement {
     agreementType: Concept
     agreementDocument: [File]
     supplyingParty: Agent
@@ -130,42 +122,33 @@ type Agreement
     agreementPeriod: Interval
     version: String
     revisionHistory: [Revision]
-  }
+}
 
-type AlternateName
-  {
-  }
+scalar AlternateName
 
-type Concept
-  {
-  }
+scalar Concept
 
-type Constraint
-  {
-  }
+scalar Constraint
 
-type CostComponent
-  {
+type CostComponent {
     costType: Concept!
     scope: [Thing]
     amount: Decimal
     costBasis: Concept
     currency: String
-  }
+}
 
-type Criterion
-  {
+type Criterion {
     criterionLabelAndDefinition: String!
     responseFormat: Concept
     responseGuidance: String
-  }
+}
 
-type CriterionAssessment
-  {
+type CriterionAssessment {
     criterion: Criterion!
     booleanResult: Boolean
     numericResult: Decimal
-  }
+}
 
 interface Decision
   {
@@ -177,68 +160,52 @@ interface Decision
     consideredVersion: Revision
   }
 
-type Doi
-  {
-  }
+scalar Doi
 
-type EvaluationPanel
-  {
+type EvaluationPanel {
     title: String!
     member: [UserAccount]!
     identifier: String
-  }
+}
 
-type Evidence
-  {
-  }
+scalar Evidence
 
-type ExternalRelatedReference
-  {
-  }
+scalar ExternalRelatedReference
 
-type File
-  {
+type File {
     qualificationHolder: [Agent]
-  }
+}
 
-type FundingDecision
-  {
-    scope: String
-    outcome: String
+type FundingDecision {
+    scope: [Thing]!
+    outcome: Concept!
     fundingSource: FundingSource
     amountAwarded: Decimal
     externalApprovalReference: String
     referenceIssuer: Agent
     dateIssued: Datetime
-    informedByEvaluation: String
+    informedByEvaluation: [AccessEvaluation]
     rationale: String
-    basedOnDecision: String
-    consideredVersion: String
+    basedOnDecision: [Decision]
+    consideredVersion: Revision
     currency: String
-  }
+}
 
-type FundingSource
-  {
-  }
+scalar FundingSource
 
-type InformationRequirement
-  {
-  }
+scalar InformationRequirement
 
-type Instant
-  {
+type Instant {
     inXSDDate: Date
     inXSDDateTimeStamp: TimestampWithOffset
-  }
+}
 
-type Interval
-  {
+type Interval {
     hasBeginning: Instant
     hasEnd: Instant
-  }
+}
 
-type Invoice
-  {
+type Invoice {
     identifier: String!
     billedItemOrProvision: [Thing]!
     finalCostLine: [CostComponent]!
@@ -246,46 +213,39 @@ type Invoice
     billedParty: Agent
     issueDate: Date!
     issuer: Agent!
-  }
+}
 
-type Message
-  {
+type Message {
     sender: UserAccount!
     recipient: [UserAccount]
     sentAt: Datetime
     body: String
     attachment: [File]
-  }
+}
 
-type Organization
-  {
-  }
+scalar Organization
 
-type Output
-  {
+type Output {
     title: String
     description: String
     content: String
     file: [File]
     externalReferenceIRI: [ExternalIri]
     externalReferenceRecord: [ExternalRelatedReference]
-  }
+}
 
-type Permission
-  {
+type Permission {
     label: String!
     description: String!
-  }
+}
 
-type Person
-  {
+type Person {
     firstName: String
     lastName: String
     memberOf: [Organization]
-  }
+}
 
-type ProjectContext
-  {
+type ProjectContext {
     title: String!
     description: String!
     participatingOrganisation: [Organization]
@@ -297,21 +257,17 @@ type ProjectContext
     intendedUseDetails: String
     alternateName: [AlternateName]
     iri: [Uri]
-  }
+}
 
-type Provider
-  {
-  }
+scalar Provider
 
-type ProviderFeedback
-  {
+type ProviderFeedback {
     reviewAuthor: UserAccount
     recordedAt: Datetime
     body: String
-  }
+}
 
-type Quotation
-  {
+type Quotation {
     requestedItem: [RequestedItem]!
     estimatedCostLine: [CostComponent]!
     consideredVersion: Revision
@@ -321,10 +277,9 @@ type Quotation
     issuer: Agent!
     validityPeriod: Interval
     revisionHistory: [Revision]
-  }
+}
 
-type RequestedItem
-  {
+type RequestedItem {
     requestedResource: ExternalIri!
     preferredFundingSource: [FundingSource]
     assignedProvider: [Provider]
@@ -345,52 +300,53 @@ type RequestedItem
     specificNeed: [String]
     requestSpecificRequirement: [InformationRequirement]
     offerDescriptionAtSubmission: String
-  }
+}
 
-type Revision
-  {
+type Revision {
     version: String!
     previousVersion: Revision
     modified: Datetime!
     modifiedBy: UserAccount
     changeSummary: String
     preservedState: Thing!
-  }
+}
 
-type Role
-  {
+type Role {
     title: String!
     permission: [Permission]!
     scope: [Thing]!
-  }
+}
 
-type Thing
-  {
-  }
+scalar Thing
 
-type UserAccount
-  {
+type UserAccount {
     accountHolder: Person!
     role: [Role]
     status: Concept
     userProfile: UserProfile
     email: String
-  }
+}
 
-type UserFeedback
-  {
+type UserFeedback {
     feedbackTarget: [Thing]!
     reviewAuthor: UserAccount!
     reviewDate: DateOrDatetime!
     body: String
-  }
+}
 
-type UserProfile
-  {
+type UserProfile {
     attachment: [File]
     qualificationDocument: [File]
     researcherStatus: Concept
     scientificBackground: [Concept]
-  }
+}
 
 
+scalar Date
+scalar DateOrDatetime
+scalar Datetime
+scalar Decimal
+scalar Decision
+scalar ExternalIri
+scalar TimestampWithOffset
+scalar Uri

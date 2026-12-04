@@ -22,8 +22,8 @@ Alias: reviewAuthor
 
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
-| [ProviderFeedback](../classes/ProviderFeedback.md) | Feedback supplied by a provider about access it delivered |  yes  |
 | [UserFeedback](../classes/UserFeedback.md) | Feedback supplied by a user about access they received |  yes  |
+| [ProviderFeedback](../classes/ProviderFeedback.md) | Feedback supplied by a provider about access it delivered |  yes  |
 
 
 

@@ -22,9 +22,9 @@ Alias: revisionHistory
 
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
-| [AccessRequest](../classes/AccessRequest.md) | A request for access to one or more resources |  yes  |
-| [Quotation](../classes/Quotation.md) | A quotation for goods or services |  yes  |
 | [Agreement](../classes/Agreement.md) | An agreement between parties concerning one or more specified objects or acti... |  yes  |
+| [Quotation](../classes/Quotation.md) | A quotation for goods or services |  yes  |
+| [AccessRequest](../classes/AccessRequest.md) | A request for access to one or more resources |  yes  |
 
 
 

@@ -23,9 +23,9 @@ Alias: attachment
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
 | [AccessEvaluation](../classes/AccessEvaluation.md) | An individual or collective assessment of the possibilities or conditions of ... |  yes  |
-| [UserProfile](../classes/UserProfile.md) | Supplementary information associated with an account, distinct from the ident... |  yes  |
-| [AccessRequest](../classes/AccessRequest.md) | A request for access to one or more resources |  yes  |
 | [Message](../classes/Message.md) | A communication intended to convey information to a recipient |  yes  |
+| [AccessRequest](../classes/AccessRequest.md) | A request for access to one or more resources |  yes  |
+| [UserProfile](../classes/UserProfile.md) | Supplementary information associated with an account, distinct from the ident... |  yes  |
 
 
 

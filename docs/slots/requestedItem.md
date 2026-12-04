@@ -22,8 +22,8 @@ Alias: requestedItem
 
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
-| [AccessRequest](../classes/AccessRequest.md) | A request for access to one or more resources |  yes  |
 | [Quotation](../classes/Quotation.md) | A quotation for goods or services |  yes  |
+| [AccessRequest](../classes/AccessRequest.md) | A request for access to one or more resources |  yes  |
 
 
 

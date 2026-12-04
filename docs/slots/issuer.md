@@ -22,8 +22,8 @@ Alias: issuer
 
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
-| [Invoice](../classes/Invoice.md) | An invoice for goods or services |  yes  |
 | [Quotation](../classes/Quotation.md) | A quotation for goods or services |  yes  |
+| [Invoice](../classes/Invoice.md) | An invoice for goods or services |  yes  |
 
 
 
