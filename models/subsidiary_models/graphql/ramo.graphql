@@ -182,11 +182,11 @@ type ExternalRelatedReference {
 }
 
 type File {
-    qualificationHolder: [Agent]
     name: String!
     description: String
     contentUrl: Uri!
     format: String!
+    qualificationHolder: [Agent]
 }
 
 type FundingDecision {

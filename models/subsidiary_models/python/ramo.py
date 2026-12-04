@@ -1450,8 +1450,8 @@ class File(YAMLRoot):
     name: str = None
     contentUrl: Union[str, URI] = None
     format: str = None
-    qualificationHolder: Optional[Union[Union[dict, Agent], list[Union[dict, Agent]]]] = empty_list()
     description: Optional[str] = None
+    qualificationHolder: Optional[Union[Union[dict, Agent], list[Union[dict, Agent]]]] = empty_list()
 
     def __post_init__(self, *_: str, **kwargs: Any):
         if self._is_empty(self.name):
@@ -1469,12 +1469,12 @@ class File(YAMLRoot):
         if not isinstance(self.format, str):
             self.format = str(self.format)
 
+        if self.description is not None and not isinstance(self.description, str):
+            self.description = str(self.description)
+
         if not isinstance(self.qualificationHolder, list):
             self.qualificationHolder = [self.qualificationHolder] if self.qualificationHolder is not None else []
         self.qualificationHolder = [v if isinstance(v, Agent) else Agent(**as_dict(v)) for v in self.qualificationHolder]
-
-        if self.description is not None and not isinstance(self.description, str):
-            self.description = str(self.description)
 
         super().__post_init__(**kwargs)
 
@@ -1753,6 +1753,31 @@ class Interval(YAMLRoot):
 
 
 @dataclass(repr=False)
+class Instant(YAMLRoot):
+    """
+    A temporal entity with zero extent or duration
+    """
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = TIME["Instant"]
+    class_class_curie: ClassVar[str] = "time:Instant"
+    class_name: ClassVar[str] = "Instant"
+    class_model_uri: ClassVar[URIRef] = RAMO.Instant
+
+    inXSDDate: Optional[Union[str, XSDDate]] = None
+    inXSDDateTimeStamp: Optional[Union[str, TimestampWithOffset]] = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self.inXSDDate is not None and not isinstance(self.inXSDDate, XSDDate):
+            self.inXSDDate = XSDDate(self.inXSDDate)
+
+        if self.inXSDDateTimeStamp is not None and not isinstance(self.inXSDDateTimeStamp, TimestampWithOffset):
+            self.inXSDDateTimeStamp = TimestampWithOffset(self.inXSDDateTimeStamp)
+
+        super().__post_init__(**kwargs)
+
+
+@dataclass(repr=False)
 class ExternalRelatedReference(YAMLRoot):
     """
     A reference that permits to retrieve an item from an external provider.
@@ -1789,31 +1814,6 @@ class ExternalRelatedReference(YAMLRoot):
             self.MissingRequiredField("referenceProviderName")
         if not isinstance(self.referenceProviderName, str):
             self.referenceProviderName = str(self.referenceProviderName)
-
-        super().__post_init__(**kwargs)
-
-
-@dataclass(repr=False)
-class Instant(YAMLRoot):
-    """
-    A temporal entity with zero extent or duration
-    """
-    _inherited_slots: ClassVar[list[str]] = []
-
-    class_class_uri: ClassVar[URIRef] = TIME["Instant"]
-    class_class_curie: ClassVar[str] = "time:Instant"
-    class_name: ClassVar[str] = "Instant"
-    class_model_uri: ClassVar[URIRef] = RAMO.Instant
-
-    inXSDDate: Optional[Union[str, XSDDate]] = None
-    inXSDDateTimeStamp: Optional[Union[str, TimestampWithOffset]] = None
-
-    def __post_init__(self, *_: str, **kwargs: Any):
-        if self.inXSDDate is not None and not isinstance(self.inXSDDate, XSDDate):
-            self.inXSDDate = XSDDate(self.inXSDDate)
-
-        if self.inXSDDateTimeStamp is not None and not isinstance(self.inXSDDateTimeStamp, TimestampWithOffset):
-            self.inXSDDateTimeStamp = TimestampWithOffset(self.inXSDDateTimeStamp)
 
         super().__post_init__(**kwargs)
 
@@ -2183,6 +2183,15 @@ slots.externalApprovalReference = Slot(uri=RAMO.externalApprovalReference, name=
 slots.referenceIssuer = Slot(uri=RAMO.referenceIssuer, name="referenceIssuer", curie=RAMO.curie('referenceIssuer'),
                    model_uri=RAMO.referenceIssuer, domain=None, range=Optional[str])
 
+slots.grantNumber = Slot(uri=EVORAO.grantNumber, name="grantNumber", curie=EVORAO.curie('grantNumber'),
+                   model_uri=RAMO.grantNumber, domain=None, range=Optional[str])
+
+slots.funder = Slot(uri=EVORAO.funder, name="funder", curie=EVORAO.curie('funder'),
+                   model_uri=RAMO.funder, domain=None, range=Optional[str])
+
+slots.eligibilityCriteria = Slot(uri=EVORAO.eligibilityCriteria, name="eligibilityCriteria", curie=EVORAO.curie('eligibilityCriteria'),
+                   model_uri=RAMO.eligibilityCriteria, domain=None, range=Optional[str])
+
 slots.estimatedCostLine = Slot(uri=RAMO.estimatedCostLine, name="estimatedCostLine", curie=RAMO.curie('estimatedCostLine'),
                    model_uri=RAMO.estimatedCostLine, domain=None, range=Optional[str])
 
@@ -2254,6 +2263,15 @@ slots.sentAt = Slot(uri=RAMO.sentAt, name="sentAt", curie=RAMO.curie('sentAt'),
 
 slots.body = Slot(uri=RAMO.body, name="body", curie=RAMO.curie('body'),
                    model_uri=RAMO.body, domain=None, range=Optional[str])
+
+slots.name = Slot(uri=FOAF.name, name="name", curie=FOAF.curie('name'),
+                   model_uri=RAMO.name, domain=None, range=Optional[str])
+
+slots.contentUrl = Slot(uri=EVORAO.contentUrl, name="contentUrl", curie=EVORAO.curie('contentUrl'),
+                   model_uri=RAMO.contentUrl, domain=None, range=Optional[str])
+
+slots.format = Slot(uri=EVORAO.format, name="format", curie=EVORAO.curie('format'),
+                   model_uri=RAMO.format, domain=None, range=Optional[str])
 
 slots.qualificationHolder = Slot(uri=RAMO.qualificationHolder, name="qualificationHolder", curie=RAMO.curie('qualificationHolder'),
                    model_uri=RAMO.qualificationHolder, domain=None, range=Optional[str])
@@ -2329,24 +2347,6 @@ slots.referenceProviderPrefix = Slot(uri=EVORAO.referenceProviderPrefix, name="r
 
 slots.referenceProviderName = Slot(uri=EVORAO.referenceProviderName, name="referenceProviderName", curie=EVORAO.curie('referenceProviderName'),
                    model_uri=RAMO.referenceProviderName, domain=None, range=Optional[str])
-
-slots.name = Slot(uri=FOAF.name, name="name", curie=FOAF.curie('name'),
-                   model_uri=RAMO.name, domain=None, range=Optional[str])
-
-slots.contentUrl = Slot(uri=EVORAO.contentUrl, name="contentUrl", curie=EVORAO.curie('contentUrl'),
-                   model_uri=RAMO.contentUrl, domain=None, range=Optional[str])
-
-slots.format = Slot(uri=EVORAO.format, name="format", curie=EVORAO.curie('format'),
-                   model_uri=RAMO.format, domain=None, range=Optional[str])
-
-slots.grantNumber = Slot(uri=EVORAO.grantNumber, name="grantNumber", curie=EVORAO.curie('grantNumber'),
-                   model_uri=RAMO.grantNumber, domain=None, range=Optional[str])
-
-slots.funder = Slot(uri=EVORAO.funder, name="funder", curie=EVORAO.curie('funder'),
-                   model_uri=RAMO.funder, domain=None, range=Optional[str])
-
-slots.eligibilityCriteria = Slot(uri=EVORAO.eligibilityCriteria, name="eligibilityCriteria", curie=EVORAO.curie('eligibilityCriteria'),
-                   model_uri=RAMO.eligibilityCriteria, domain=None, range=Optional[str])
 
 slots.AccessRequest_identifier = Slot(uri=DCT.identifier, name="AccessRequest_identifier", curie=DCT.curie('identifier'),
                    model_uri=RAMO.AccessRequest_identifier, domain=AccessRequest, range=str)
@@ -2903,9 +2903,6 @@ slots.Message_body = Slot(uri=RAMO.body, name="Message_body", curie=RAMO.curie('
 slots.Message_attachment = Slot(uri=RAMO.attachment, name="Message_attachment", curie=RAMO.curie('attachment'),
                    model_uri=RAMO.Message_attachment, domain=Message, range=Optional[Union[Union[dict, "File"], list[Union[dict, "File"]]]])
 
-slots.File_qualificationHolder = Slot(uri=RAMO.qualificationHolder, name="File_qualificationHolder", curie=RAMO.curie('qualificationHolder'),
-                   model_uri=RAMO.File_qualificationHolder, domain=File, range=Optional[Union[Union[dict, Agent], list[Union[dict, Agent]]]])
-
 slots.File_name = Slot(uri=FOAF.name, name="File_name", curie=FOAF.curie('name'),
                    model_uri=RAMO.File_name, domain=File, range=str)
 
@@ -2917,6 +2914,9 @@ slots.File_contentUrl = Slot(uri=EVORAO.contentUrl, name="File_contentUrl", curi
 
 slots.File_format = Slot(uri=EVORAO.format, name="File_format", curie=EVORAO.curie('format'),
                    model_uri=RAMO.File_format, domain=File, range=str)
+
+slots.File_qualificationHolder = Slot(uri=RAMO.qualificationHolder, name="File_qualificationHolder", curie=RAMO.curie('qualificationHolder'),
+                   model_uri=RAMO.File_qualificationHolder, domain=File, range=Optional[Union[Union[dict, Agent], list[Union[dict, Agent]]]])
 
 slots.AccessProvision_accessRequest = Slot(uri=RAMO.accessRequest, name="AccessProvision_accessRequest", curie=RAMO.curie('accessRequest'),
                    model_uri=RAMO.AccessProvision_accessRequest, domain=AccessProvision, range=Union[dict, AccessRequest])
@@ -3011,6 +3011,12 @@ slots.Interval_hasBeginning = Slot(uri=TIME.hasBeginning, name="Interval_hasBegi
 slots.Interval_hasEnd = Slot(uri=TIME.hasEnd, name="Interval_hasEnd", curie=TIME.curie('hasEnd'),
                    model_uri=RAMO.Interval_hasEnd, domain=Interval, range=Optional[Union[dict, "Instant"]])
 
+slots.Instant_inXSDDate = Slot(uri=TIME.inXSDDate, name="Instant_inXSDDate", curie=TIME.curie('inXSDDate'),
+                   model_uri=RAMO.Instant_inXSDDate, domain=Instant, range=Optional[Union[str, XSDDate]])
+
+slots.Instant_inXSDDateTimeStamp = Slot(uri=TIME.inXSDDateTimeStamp, name="Instant_inXSDDateTimeStamp", curie=TIME.curie('inXSDDateTimeStamp'),
+                   model_uri=RAMO.Instant_inXSDDateTimeStamp, domain=Instant, range=Optional[Union[str, TimestampWithOffset]])
+
 slots.ExternalRelatedReference_reference = Slot(uri=EVORAO.reference, name="ExternalRelatedReference_reference", curie=EVORAO.curie('reference'),
                    model_uri=RAMO.ExternalRelatedReference_reference, domain=ExternalRelatedReference, range=str)
 
@@ -3022,9 +3028,3 @@ slots.ExternalRelatedReference_referenceProviderPrefix = Slot(uri=EVORAO.referen
 
 slots.ExternalRelatedReference_referenceProviderName = Slot(uri=EVORAO.referenceProviderName, name="ExternalRelatedReference_referenceProviderName", curie=EVORAO.curie('referenceProviderName'),
                    model_uri=RAMO.ExternalRelatedReference_referenceProviderName, domain=ExternalRelatedReference, range=str)
-
-slots.Instant_inXSDDate = Slot(uri=TIME.inXSDDate, name="Instant_inXSDDate", curie=TIME.curie('inXSDDate'),
-                   model_uri=RAMO.Instant_inXSDDate, domain=Instant, range=Optional[Union[str, XSDDate]])
-
-slots.Instant_inXSDDateTimeStamp = Slot(uri=TIME.inXSDDateTimeStamp, name="Instant_inXSDDateTimeStamp", curie=TIME.curie('inXSDDateTimeStamp'),
-                   model_uri=RAMO.Instant_inXSDDateTimeStamp, domain=Instant, range=Optional[Union[str, TimestampWithOffset]])

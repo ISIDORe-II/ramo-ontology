@@ -4,7 +4,7 @@ RAMO is an implementation-oriented ontology designed to provide an interoperable
 
 Developed in ISIDORe II, RAMO describes the request, its evaluation, decisions and provision. A requested resource is identified by its IRI; a catalogue does not need to use EVORAO to exchange a request.
 
-**Staging candidate: 0.1.0-alpha.1.** Browse the [term reference](docs/index.md) or start with [Access request](docs/classes/AccessRequest.md). This branch is for review. The W3ID redirect, production documentation site and portal submission are not prerequisites for reviewing it and have not been activated by this build.
+**Version 0.1.0-alpha.1.** Browse the [term reference](docs/index.md) or start with [Access request](docs/classes/AccessRequest.md).
 
 | Use | File |
 | --- | --- |
@@ -19,6 +19,6 @@ Definitions for reused terms are credited to their respective publishers in the 
 
 ## Source and versions
 
-The RAMO Google Sheet is the authoring source. Each staging sync records the maintainer's reason in its **Log** tab. After a successful build, `metadata_version` identifies the Google Drive revision recorded for the submitted edits; `sync/built.json` also records the fingerprint checked by the importer. These appear after the **first actual Sheet sync**. The initial alpha came from a reviewed snapshot, so no Drive revision is claimed for it. The ontology version is separate: the Sheet's model version plus the current alpha suffix.
+The RAMO Google Sheet is the authoring source. Each staging sync records the maintainer's reason in its **Log** tab. After a successful build, `metadata_version` identifies the Google Drive revision recorded for the submitted edits; `sync/built.json` also records the fingerprint checked by the importer. Together they identify the inputs to the published build. The ontology version is separate: the Sheet's model version plus the current alpha suffix.
 
 The [maintainer guide](CONTRIBUTING.md) covers the menu, generation, validation and the planned W3ID landing page. Original RAMO material is made available under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/); referenced terms retain their own identifiers and provenance.

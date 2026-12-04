@@ -1198,16 +1198,12 @@ classes:
     description: Digital document or record stored in a specific format that contains
       data or information.
     slots:
-    - qualificationHolder
     - name
     - description
     - contentUrl
     - format
+    - qualificationHolder
     slot_usage:
-      qualificationHolder:
-        range: Agent
-        required: false
-        multivalued: true
       name:
         range: string
         required: true
@@ -1225,6 +1221,10 @@ classes:
         range: string
         required: true
         multivalued: false
+      qualificationHolder:
+        range: Agent
+        required: false
+        multivalued: true
     see_also:
     - https://github.com/EVORA-project/evora-ontology/blob/5a1c6f4a0700581d9d539a29ab3576bed6cd504e/models/evora_schema.yaml
   AccessProvision:
@@ -1442,6 +1442,24 @@ classes:
         multivalued: false
     see_also:
     - https://www.w3.org/2006/time.ttl
+  Instant:
+    class_uri: time:Instant
+    title: Time instant
+    description: A temporal entity with zero extent or duration
+    slots:
+    - inXSDDate
+    - inXSDDateTimeStamp
+    slot_usage:
+      inXSDDate:
+        range: date
+        required: false
+        multivalued: false
+      inXSDDateTimeStamp:
+        range: timestampWithOffset
+        required: false
+        multivalued: false
+    see_also:
+    - https://www.w3.org/2006/time.ttl
   ExternalRelatedReference:
     class_uri: evorao:ExternalRelatedReference
     title: External related reference
@@ -1470,24 +1488,6 @@ classes:
         multivalued: false
     see_also:
     - https://github.com/EVORA-project/evora-ontology/blob/5a1c6f4a0700581d9d539a29ab3576bed6cd504e/models/evora_schema.yaml
-  Instant:
-    class_uri: time:Instant
-    title: Time instant
-    description: A temporal entity with zero extent or duration
-    slots:
-    - inXSDDate
-    - inXSDDateTimeStamp
-    slot_usage:
-      inXSDDate:
-        range: date
-        required: false
-        multivalued: false
-      inXSDDateTimeStamp:
-        range: timestampWithOffset
-        required: false
-        multivalued: false
-    see_also:
-    - https://www.w3.org/2006/time.ttl
 slots:
   identifier:
     slot_uri: dct:identifier
@@ -1996,6 +1996,27 @@ slots:
     title: reference issuer
     description: Who issued the external approval reference; not necessarily the infrastructure
       handling the request.
+  grantNumber:
+    slot_uri: evorao:grantNumber
+    title: grant number
+    description: A formal reference or agreement number assigned by the funding body.
+    see_also:
+    - https://github.com/EVORA-project/evora-ontology/blob/5a1c6f4a0700581d9d539a29ab3576bed6cd504e/models/evora_schema.yaml
+  funder:
+    slot_uri: evorao:funder
+    title: funder
+    description: The organization providing the financial support.
+    see_also:
+    - https://github.com/EVORA-project/evora-ontology/blob/5a1c6f4a0700581d9d539a29ab3576bed6cd504e/models/evora_schema.yaml
+  eligibilityCriteria:
+    slot_uri: evorao:eligibilityCriteria
+    title: eligibility criteria
+    description: Conditions under which individuals or organisations may benefit from
+      the financial mechanism, including access rules, eligibility requirements, or
+      geographical/institutional restrictions. May be expressed as text or as a link
+      to a formal eligibility statement.
+    see_also:
+    - https://github.com/EVORA-project/evora-ontology/blob/5a1c6f4a0700581d9d539a29ab3576bed6cd504e/models/evora_schema.yaml
   estimatedCostLine:
     slot_uri: ramo:estimatedCostLine
     title: estimated cost line
@@ -2103,6 +2124,26 @@ slots:
     slot_uri: ramo:body
     title: body
     description: Textual content of the communication or feedback.
+  name:
+    slot_uri: foaf:name
+    title: name
+    description: A name for some thing.
+    see_also:
+    - https://xmlns.com/foaf/spec/index.rdf
+  contentUrl:
+    slot_uri: evorao:contentUrl
+    title: content URL
+    description: The web address or location where the file content is stored and
+      can be accessed or downloaded.
+    see_also:
+    - https://github.com/EVORA-project/evora-ontology/blob/5a1c6f4a0700581d9d539a29ab3576bed6cd504e/models/evora_schema.yaml
+  format:
+    slot_uri: evorao:format
+    title: format
+    description: The file type or format that indicates how the data within the file
+      is structured.
+    see_also:
+    - https://github.com/EVORA-project/evora-ontology/blob/5a1c6f4a0700581d9d539a29ab3576bed6cd504e/models/evora_schema.yaml
   qualificationHolder:
     slot_uri: ramo:qualificationHolder
     title: qualification holder
@@ -2227,47 +2268,6 @@ slots:
     slot_uri: evorao:referenceProviderName
     title: reference provider name
     description: The name for the reference provider.
-    see_also:
-    - https://github.com/EVORA-project/evora-ontology/blob/5a1c6f4a0700581d9d539a29ab3576bed6cd504e/models/evora_schema.yaml
-  name:
-    slot_uri: foaf:name
-    title: name
-    description: A name for some thing.
-    see_also:
-    - https://xmlns.com/foaf/spec/index.rdf
-  contentUrl:
-    slot_uri: evorao:contentUrl
-    title: content URL
-    description: The web address or location where the file content is stored and
-      can be accessed or downloaded.
-    see_also:
-    - https://github.com/EVORA-project/evora-ontology/blob/5a1c6f4a0700581d9d539a29ab3576bed6cd504e/models/evora_schema.yaml
-  format:
-    slot_uri: evorao:format
-    title: format
-    description: The file type or format that indicates how the data within the file
-      is structured.
-    see_also:
-    - https://github.com/EVORA-project/evora-ontology/blob/5a1c6f4a0700581d9d539a29ab3576bed6cd504e/models/evora_schema.yaml
-  grantNumber:
-    slot_uri: evorao:grantNumber
-    title: grant number
-    description: A formal reference or agreement number assigned by the funding body.
-    see_also:
-    - https://github.com/EVORA-project/evora-ontology/blob/5a1c6f4a0700581d9d539a29ab3576bed6cd504e/models/evora_schema.yaml
-  funder:
-    slot_uri: evorao:funder
-    title: funder
-    description: The organization providing the financial support.
-    see_also:
-    - https://github.com/EVORA-project/evora-ontology/blob/5a1c6f4a0700581d9d539a29ab3576bed6cd504e/models/evora_schema.yaml
-  eligibilityCriteria:
-    slot_uri: evorao:eligibilityCriteria
-    title: eligibility criteria
-    description: Conditions under which individuals or organisations may benefit from
-      the financial mechanism, including access rules, eligibility requirements, or
-      geographical/institutional restrictions. May be expressed as text or as a link
-      to a formal eligibility statement.
     see_also:
     - https://github.com/EVORA-project/evora-ontology/blob/5a1c6f4a0700581d9d539a29ab3576bed6cd504e/models/evora_schema.yaml
 types:

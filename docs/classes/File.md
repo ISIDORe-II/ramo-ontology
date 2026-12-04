@@ -50,11 +50,11 @@ URI: [evorao:File](https://w3id.org/evorao/File)
 
 | Name | Cardinality and Range | Description | Inheritance |
 | ---  | --- | --- | --- |
-| [qualificationHolder](../slots/qualificationHolder.md) | * <br/> [Agent](../classes/Agent.md) | Person or organisation whose qualification or authorisation the file document... | direct |
 | [name](../slots/name.md) | 1 <br/> [String](../types/String.md) | A name for some thing | direct |
 | [description](../slots/description.md) | 0..1 _recommended_ <br/> [String](../types/String.md) | An account of the resource | direct |
 | [contentUrl](../slots/contentUrl.md) | 1 <br/> [Uri](../types/Uri.md) | The web address or location where the file content is stored and can be acces... | direct |
 | [format](../slots/format.md) | 1 <br/> [String](../types/String.md) | The file type or format that indicates how the data within the file is struct... | direct |
+| [qualificationHolder](../slots/qualificationHolder.md) | * <br/> [Agent](../classes/Agent.md) | Person or organisation whose qualification or authorisation the file document... | direct |
 
 
 
@@ -132,17 +132,12 @@ from_schema: https://w3id.org/ramo/
 see_also:
 - https://github.com/EVORA-project/evora-ontology/blob/5a1c6f4a0700581d9d539a29ab3576bed6cd504e/models/evora_schema.yaml
 slots:
-- qualificationHolder
 - name
 - description
 - contentUrl
 - format
+- qualificationHolder
 slot_usage:
-  qualificationHolder:
-    name: qualificationHolder
-    range: Agent
-    required: false
-    multivalued: true
   name:
     name: name
     range: string
@@ -164,6 +159,11 @@ slot_usage:
     range: string
     required: true
     multivalued: false
+  qualificationHolder:
+    name: qualificationHolder
+    range: Agent
+    required: false
+    multivalued: true
 class_uri: evorao:File
 
 ```
@@ -181,11 +181,6 @@ from_schema: https://w3id.org/ramo/
 see_also:
 - https://github.com/EVORA-project/evora-ontology/blob/5a1c6f4a0700581d9d539a29ab3576bed6cd504e/models/evora_schema.yaml
 slot_usage:
-  qualificationHolder:
-    name: qualificationHolder
-    range: Agent
-    required: false
-    multivalued: true
   name:
     name: name
     range: string
@@ -207,22 +202,12 @@ slot_usage:
     range: string
     required: true
     multivalued: false
-attributes:
   qualificationHolder:
     name: qualificationHolder
-    description: Person or organisation whose qualification or authorisation the file
-      documents.
-    title: qualification holder
-    from_schema: https://w3id.org/ramo/
-    rank: 1000
-    slot_uri: ramo:qualificationHolder
-    alias: qualificationHolder
-    owner: File
-    domain_of:
-    - File
     range: Agent
     required: false
     multivalued: true
+attributes:
   name:
     name: name
     description: A name for some thing.
@@ -294,6 +279,21 @@ attributes:
     range: string
     required: true
     multivalued: false
+  qualificationHolder:
+    name: qualificationHolder
+    description: Person or organisation whose qualification or authorisation the file
+      documents.
+    title: qualification holder
+    from_schema: https://w3id.org/ramo/
+    rank: 1000
+    slot_uri: ramo:qualificationHolder
+    alias: qualificationHolder
+    owner: File
+    domain_of:
+    - File
+    range: Agent
+    required: false
+    multivalued: true
 class_uri: evorao:File
 
 ```
